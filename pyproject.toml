@@ -1,7 +1,7 @@
 [project]
-name = "postop"
+name = "consult-it"
 version = "0.1.0"
-description = "Add your description here"
+description = "Voice-first clinical recovery and consultation companion."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

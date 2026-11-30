@@ -1,4 +1,4 @@
-"""Postop API: the voice agent's call endpoints, the doctors' API and pages.
+"""Consult-it API: the voice agent's call endpoints, the doctors' API and pages.
 
 Run locally with `uv run fastapi dev` (see `[tool.fastapi]` in pyproject.toml).
 """
@@ -24,7 +24,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Postop",
+    title="Consult-it",
     summary="Voice recovery helpline for discharged patients, driven by their care plans.",
     lifespan=lifespan,
     max_body_size=1_000_000,

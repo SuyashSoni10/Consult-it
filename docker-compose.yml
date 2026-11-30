@@ -9,13 +9,13 @@ services:
   db:
     image: postgres:18          # 18+: the schema uses uuidv7()
     environment:
-      POSTGRES_USER: postop
-      POSTGRES_PASSWORD: postop
-      POSTGRES_DB: postop
+      POSTGRES_USER: consult_it
+      POSTGRES_PASSWORD: consult_it
+      POSTGRES_DB: consult_it
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postop -d postop"]
+      test: ["CMD-SHELL", "pg_isready -U consult_it -d consult_it"]
       interval: 2s
       timeout: 3s
       retries: 30
@@ -28,7 +28,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://postop:postop@db:5432/postop
+      DATABASE_URL: postgresql://consult_it:consult_it@db:5432/consult_it
       HOSPITAL_NAME: ${HOSPITAL_NAME:-Main hospital}
       LLM_PROVIDER: ${LLM_PROVIDER:-groq}
       AGENT_MODEL: ${AGENT_MODEL:-}

@@ -122,7 +122,7 @@ def build_agent(model: BaseChatModel | None = None, checkpointer: BaseCheckpoint
         middleware=middleware,
         context_schema=CallContext,
         checkpointer=checkpointer or InMemorySaver(),
-        name="postop_voice_agent",
+        name="consult_it_voice_agent",
     )
 
 

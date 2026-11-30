@@ -1,4 +1,4 @@
-# Postop: FastAPI app (voice agent, doctors' pages, call simulator).
+# Consult-it: FastAPI app (voice agent, doctors' pages, call simulator).
 FROM python:3.13-slim
 
 COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /usr/local/bin/uv
