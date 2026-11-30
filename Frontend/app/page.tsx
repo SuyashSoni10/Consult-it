@@ -1,5 +1,6 @@
-import VoiceCareApp from '@/components/voice-care-app'
+import { redirect } from 'next/navigation'
 
-export default function Page() {
-  return <VoiceCareApp />
+// The clinic dashboard is the home page.
+export default function Home() {
+  redirect('/doctor')
 }

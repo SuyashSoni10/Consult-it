@@ -1,5 +1,3 @@
-export type AppMode = 'doctor' | 'patient' | 'call'
-export type DoctorView = 'patients' | 'consult' | 'detail' | 'alerts'
 export type Language = 'en' | 'hi'
 export type SpeechMode = 'gnani' | 'browser' | 'off'
 

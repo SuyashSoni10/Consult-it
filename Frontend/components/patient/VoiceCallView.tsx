@@ -1,7 +1,18 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { ChevronDown, HeartPulse, Mic, Phone, Send, ShieldCheck, Volume2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import {
+  AlertTriangle,
+  ChevronDown,
+  HeartPulse,
+  Mic,
+  Phone,
+  PhoneOff,
+  RotateCcw,
+  Send,
+  ShieldCheck,
+  Volume2,
+} from 'lucide-react'
 import { useVoiceCapture } from '@/hooks/useVoiceCapture'
 import {
   endVoiceCall,
@@ -30,6 +41,101 @@ interface VoiceCallViewProps {
   onCallEnded: () => void
 }
 
+interface EndedInfo {
+  who: string
+  duration: string
+  byAgent: boolean
+  summary: string | null
+  summaryPending: boolean
+}
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+
+const SPEECH_LABEL: Record<SpeechMode, string> = {
+  gnani: 'Gnani voice',
+  browser: 'Browser voice',
+  off: 'Text only',
+}
+
+function systemTone(text: string): 'alert' | 'summary' | 'info' {
+  if (text.startsWith('Alert raised') || text.startsWith('Transfer requested')) return 'alert'
+  if (text.startsWith('Summary:')) return 'summary'
+  return 'info'
+}
+
+/** Summaries come back as "- point" lines; show those as a list, anything else as text. */
+function SummaryText({ text }: { text: string }) {
+  const lines = text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+  const bullets = lines.length > 1 && lines.every((l) => /^[-•*]\s/.test(l))
+  if (!bullets) return <p className="vc-ended-summary">{text}</p>
+  return (
+    <ul className="vc-ended-summary">
+      {lines.map((l, i) => (
+        <li key={i}>{l.replace(/^[-•*]\s+/, '')}</li>
+      ))}
+    </ul>
+  )
+}
+
+function Thread({
+  entries,
+  thinking = false,
+  onReplay,
+}: {
+  entries: TranscriptEntry[]
+  thinking?: boolean
+  onReplay?: (text: string) => void
+}) {
+  return (
+    <>
+      {entries.map((m, idx) => {
+        if (m.role === 'system') {
+          const tone = systemTone(m.text)
+          return (
+            <div key={idx} className={`vc-system vc-system-${tone}`}>
+              {tone === 'alert' && <AlertTriangle size={14} />}
+              <span>{m.text}</span>
+            </div>
+          )
+        }
+        const mine = m.role === 'patient'
+        return (
+          <div key={idx} className={`vc-msg ${mine ? 'vc-msg-patient' : 'vc-msg-agent'}`}>
+            <div className="vc-msg-head">
+              <span>{mine ? 'Caller' : 'Helpline'}</span>
+              {m.meta && mine && <span className="vc-msg-meta">{m.meta}</span>}
+              <time>{m.timestamp}</time>
+            </div>
+            <div className="vc-bubble">
+              <p>{m.text}</p>
+              {!mine && onReplay && (
+                <button type="button" className="vc-replay" onClick={() => onReplay(m.text)} aria-label="Play this reply">
+                  <Volume2 size={14} />
+                </button>
+              )}
+            </div>
+          </div>
+        )
+      })}
+      {thinking && (
+        <div className="vc-msg vc-msg-agent">
+          <div className="vc-msg-head">
+            <span>Helpline</span>
+          </div>
+          <div className="vc-bubble vc-typing" aria-label="The helpline is thinking">
+            <i />
+            <i />
+            <i />
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+
 export function VoiceCallView({
   patients,
   capabilities,
@@ -53,12 +159,16 @@ export function VoiceCallView({
   const [typedText, setTypedText] = useState('')
   const [transcript, setTranscript] = useState<TranscriptEntry[]>([])
   const [contextSnapshot, setContextSnapshot] = useState<CallContextSnapshot | null>(null)
-  const [showContext, setShowContext] = useState(false)
   const [isSpeaking, setIsSpeaking] = useState(false)
+  const [ended, setEnded] = useState<EndedInfo | null>(null)
+
+  const threadRef = useRef<HTMLDivElement>(null)
 
   const effectiveLang = callLang.startsWith('hi') ? 'hi' : 'en'
   const t = PATIENT_COPY[effectiveLang]
   const voice = useVoiceCapture(languageOverride || callLang, speechMode)
+  const patient = patients.find((p) => p.code === patientCode) ?? null
+  const callerName = patient?.name ?? patientCode ?? 'Unidentified caller'
 
   useEffect(() => {
     setSelectedCode(initialPatientCode)
@@ -74,8 +184,21 @@ export function VoiceCallView({
     return () => stopSpeaking()
   }, [])
 
+  // Keep the newest message in view.
+  useEffect(() => {
+    const el = threadRef.current
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  }, [transcript.length, busy])
+
   const formatTimer = () =>
     `${String(Math.floor(callSeconds / 60)).padStart(2, '0')}:${String(callSeconds % 60).padStart(2, '0')}`
+
+  const replay = (text: string) =>
+    void speakReply(text, callLang, {
+      speechMode,
+      onStart: () => setIsSpeaking(true),
+      onEnd: () => setIsSpeaking(false),
+    })
 
   const refreshContext = async (activeCallId: string) => {
     try {
@@ -130,6 +253,8 @@ export function VoiceCallView({
         ...prev,
         { role: 'system', text: 'Call ended by safety / agent rule.', timestamp: ts },
       ])
+      const who = patients.find((p) => p.code === res.patient_code)?.name ?? res.patient_code ?? 'Unidentified caller'
+      setEnded({ who, duration: ts, byAgent: true, summary: null, summaryPending: false })
       setCallId(null)
       onCallEnded()
     }
@@ -141,6 +266,9 @@ export function VoiceCallView({
     setTranscript([])
     setContextSnapshot(null)
     setCallSeconds(0)
+    setCaption('')
+    setPatientCode(null)
+    setEnded(null)
 
     try {
       const code = selectedCode.trim() || null
@@ -210,7 +338,7 @@ export function VoiceCallView({
             role: 'patient',
             text: audioReply.transcript || '(unclear speech)',
             timestamp: formatTimer(),
-            meta: 'Gnani STT',
+            meta: 'Voice',
           },
         ])
         await handleAgentResponse(audioReply, audioReply.audio_b64)
@@ -232,180 +360,216 @@ export function VoiceCallView({
     stopSpeaking()
     if (!callId) return
     const activeId = callId
+    setEnded({ who: callerName, duration: formatTimer(), byAgent: false, summary: null, summaryPending: true })
+    setCallError(null)
     setCallId(null)
     try {
-      const ended = await endVoiceCall(activeId, 'completed')
-      if (ended.summary) {
-        setTranscript((prev) => [
-          ...prev,
-          { role: 'system', text: `Summary: ${ended.summary}`, timestamp: formatTimer() },
-        ])
-      }
+      const done = await endVoiceCall(activeId, 'completed')
+      setEnded((prev) => (prev ? { ...prev, summary: done.summary ?? null, summaryPending: false } : prev))
     } catch {
       // Call may already be ended
+      setEnded((prev) => (prev ? { ...prev, summaryPending: false } : prev))
     }
     onCallEnded()
   }
 
-  return (
-    <main className={`call-stage ${callId ? 'active-call' : ''}`}>
-      {!callId ? (
-        <div className="dialer-card" style={{ maxWidth: 480 }}>
-          <div className="dialer-brand">
-            <span className="brand-mark">
-              <HeartPulse size={19} />
-            </span>
-            <div>
-              <strong>{capabilities?.hospital_name ?? 'Consult-it Helpline'}</strong>
-              <small>{t.callTitle}</small>
-            </div>
-          </div>
+  const errorText = callError || voice.error
 
-          <div className="dialer-title">
-            <span className="eyebrow">REAL BACKEND CALL SESSION</span>
-            <h1>{t.enterCaseCall}</h1>
-            <p>{t.callSub}</p>
-          </div>
-
-          <div className="patient-login-form" style={{ textAlign: 'left' }}>
-            <label className="field-label">
-              Caller / Patient
-              <select value={selectedCode} onChange={(e) => setSelectedCode(e.target.value)}>
-                <option value="">Unknown caller (agent asks for Patient ID)</option>
-                {patients.map((p) => (
-                  <option key={p.code} value={p.code}>
-                    {p.name} · {p.code} {p.conditions.length > 0 ? `· ${p.conditions.join(', ')}` : ''}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {!selectedCode && (
-              <label className="field-label">
-                Caller phone number <span className="optional">Optional caller-ID</span>
-                <input
-                  value={callerNumber}
-                  onChange={(e) => setCallerNumber(e.target.value)}
-                  placeholder="+91 00000 10002"
-                />
-              </label>
-            )}
-
-            <div className="field-grid">
-              <label className="field-label">
-                Direction
-                <select value={direction} onChange={(e) => setDirection(e.target.value as 'inbound' | 'outbound')}>
-                  <option value="inbound">Inbound (patient calls)</option>
-                  <option value="outbound" disabled={!selectedCode}>
-                    Outbound (check-in call)
-                  </option>
-                </select>
-              </label>
-              <label className="field-label">
-                Language
-                <select value={languageOverride} onChange={(e) => setLanguageOverride(e.target.value as '' | 'en' | 'hi')}>
-                  <option value="">Patient default</option>
-                  <option value="en">English (en)</option>
-                  <option value="hi">Hindi (hi)</option>
-                </select>
-              </label>
-            </div>
-
-            <label className="field-label">
-              Speech engine
-              <select value={speechMode} onChange={(e) => onSpeechModeChange(e.target.value as SpeechMode)}>
-                {capabilities?.speech_ready && <option value="gnani">Gnani Vachana STT + TTS</option>}
-                <option value="browser">Browser Speech (Chrome) + Text</option>
-                <option value="off">Text only (silent)</option>
-              </select>
-            </label>
-          </div>
-
-          {(callError || voice.error) && <div className="inline-error-box">{callError || voice.error}</div>}
-
-          <button type="button" className="call-button" onClick={() => void handleStartCall()} disabled={busy}>
-            <Phone size={20} /> {busy ? 'Connecting…' : t.callButton}
-          </button>
-
-          <p className="dialer-foot">
-            <ShieldCheck size={14} /> Connected to POST /voice/calls and LangChain rule engine.
-          </p>
-        </div>
-      ) : (
-        <div className="active-call-content">
-          <div className="call-top">
-            <span className="live-dot" /> CONNECTED <span>·</span>{' '}
-            {(capabilities?.hospital_name ?? 'CONSULT-IT HELPLINE').toUpperCase()}
-          </div>
-
-          <div className="call-person">
-            <div className={`voice-orb ${isSpeaking || voice.isListening ? 'orb-speaking' : ''}`}>
-              <span />
-              <span />
-              <span />
-              <HeartPulse size={32} />
-            </div>
-            <h1>{patientCode ?? 'Unidentified Caller'}</h1>
-            <span className="call-timer">{formatTimer()}</span>
-            <span className="call-case">
-              {direction.toUpperCase()} · {callLang.toUpperCase()} · {speechMode.toUpperCase()}
-            </span>
-          </div>
-
-          <div className="live-caption">
-            <span>{voice.isListening ? 'LISTENING' : busy ? 'THINKING' : 'AGENT REPLY'}</span>
-            <p>{voice.isListening ? voice.liveText || t.listeningCaption : caption}</p>
-            <button
-              type="button"
-              onClick={() =>
-                void speakReply(caption, callLang, {
-                  speechMode,
-                  onStart: () => setIsSpeaking(true),
-                  onEnd: () => setIsSpeaking(false),
-                })
-              }
-            >
-              <Volume2 size={15} /> Replay spoken message
-            </button>
-          </div>
-
-          {transcript.length > 0 && (
-            <div
-              className="surface-card"
-              style={{ width: '100%', maxHeight: 200, overflowY: 'auto', marginBottom: 14, textAlign: 'left' }}
-            >
-              {transcript.map((m, idx) => (
-                <p key={idx} className="transcript-line" style={{ fontSize: 13, marginBottom: 6 }}>
-                  <strong>{m.role.toUpperCase()}:</strong> {m.text}
-                </p>
-              ))}
-            </div>
+  if (!callId) {
+    return (
+      <main className="call-stage">
+        <div className="vc-dialer">
+          {ended && (
+            <section className="vc-ended" aria-live="polite">
+              <div className="vc-ended-head">
+                <span className="vc-ended-icon">
+                  <PhoneOff size={16} />
+                </span>
+                <div>
+                  <strong>Call with {ended.who} ended</strong>
+                  <small>
+                    Duration {ended.duration}
+                    {ended.byAgent ? ' · ended by the helpline (safety rule)' : ''}
+                  </small>
+                </div>
+              </div>
+              {ended.summaryPending ? (
+                <p className="vc-ended-summary vc-muted">Writing the call summary for the care team…</p>
+              ) : ended.summary ? (
+                <SummaryText text={ended.summary} />
+              ) : null}
+              {transcript.length > 0 && (
+                <details className="vc-ended-transcript">
+                  <summary>
+                    <ChevronDown size={14} /> Transcript ({plural(transcript.filter((m) => m.role !== 'system').length, 'message')})
+                  </summary>
+                  <div className="vc-thread vc-thread-light">
+                    <Thread entries={transcript} />
+                  </div>
+                </details>
+              )}
+            </section>
           )}
 
-          {(callError || voice.error) && <div className="inline-error-box">{callError || voice.error}</div>}
+          <div className="dialer-card">
+            <div className="dialer-brand">
+              <span className="brand-mark">
+                <HeartPulse size={19} />
+              </span>
+              <div>
+                <strong>{capabilities?.hospital_name ?? 'Consult-it Helpline'}</strong>
+                <small>{t.callTitle}</small>
+              </div>
+            </div>
 
-          {speechMode !== 'off' && (
+            <div className="dialer-title">
+              <h1>{ended ? 'Start another call' : t.enterCaseCall}</h1>
+              <p>{t.callSub}</p>
+            </div>
+
+            <div className="vc-form">
+              <label className="field-label">
+                Who is calling?
+                <select value={selectedCode} onChange={(e) => setSelectedCode(e.target.value)}>
+                  <option value="">Unknown caller (agent asks for Patient ID)</option>
+                  {patients.map((p) => (
+                    <option key={p.code} value={p.code}>
+                      {p.name} · {p.code} {p.conditions.length > 0 ? `· ${p.conditions.join(', ')}` : ''}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              {!selectedCode && (
+                <label className="field-label">
+                  Caller phone number <span className="optional">optional</span>
+                  <input
+                    value={callerNumber}
+                    onChange={(e) => setCallerNumber(e.target.value)}
+                    placeholder="+91 00000 10002"
+                  />
+                </label>
+              )}
+
+              <div className="field-grid">
+                <label className="field-label">
+                  Call type
+                  <select value={direction} onChange={(e) => setDirection(e.target.value as 'inbound' | 'outbound')}>
+                    <option value="inbound">Patient calls in</option>
+                    <option value="outbound" disabled={!selectedCode}>
+                      Check-in call to patient
+                    </option>
+                  </select>
+                </label>
+                <label className="field-label">
+                  Language
+                  <select value={languageOverride} onChange={(e) => setLanguageOverride(e.target.value as '' | 'en' | 'hi')}>
+                    <option value="">Patient&apos;s language</option>
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                  </select>
+                </label>
+              </div>
+
+              <label className="field-label">
+                Voice
+                <select value={speechMode} onChange={(e) => onSpeechModeChange(e.target.value as SpeechMode)}>
+                  {capabilities?.speech_ready && <option value="gnani">Gnani voice (speech in and out)</option>}
+                  <option value="browser">Browser voice (Chrome)</option>
+                  <option value="off">Text only, no audio</option>
+                </select>
+              </label>
+            </div>
+
+            {errorText && <div className="inline-error-box">{errorText}</div>}
+
             <button
               type="button"
-              className={`speak-zone ${voice.isListening ? 'speaking' : ''}`}
+              className="call-button"
+              data-start-call
+              onClick={() => void handleStartCall()}
               disabled={busy}
-              onClick={() => void handleSpeakTurn()}
             >
-              <span>
-                <Mic size={29} />
-              </span>
-              <strong>{voice.isListening ? 'Listening… Tap to send' : busy ? 'Processing…' : t.tapToSpeak}</strong>
-              <small>
-                {speechMode === 'gnani'
-                  ? '16kHz WAV -> Gnani STT + TTS'
-                  : 'Chrome Web Speech -> POST /voice/calls/{id}/turns'}
-              </small>
+              <Phone size={20} /> {busy ? 'Connecting…' : t.callButton}
             </button>
+
+            <p className="dialer-foot">
+              <ShieldCheck size={14} /> Calls are transcribed and shared with the care team.
+            </p>
+          </div>
+        </div>
+      </main>
+    )
+  }
+
+  const status = voice.isListening
+    ? { key: 'listening', label: 'Listening', text: voice.liveText || t.listeningCaption }
+    : busy
+      ? { key: 'thinking', label: 'Thinking', text: 'The helpline is preparing a reply…' }
+      : isSpeaking
+        ? { key: 'speaking', label: 'Speaking', text: 'The helpline is talking. Tap the mic to interrupt.' }
+        : {
+            key: 'idle',
+            label: 'Your turn',
+            text: speechMode === 'off' ? 'Type what the caller says below.' : 'Tap the mic and speak, or type below.',
+          }
+
+  return (
+    <main className="call-stage active-call" data-call-active>
+      <div className="vc-call">
+        <section className="vc-panel" aria-label="Call controls">
+          <header className="vc-topbar">
+            <span className="vc-connected">
+              <span className="live-dot" /> Connected · {capabilities?.hospital_name ?? 'Consult-it helpline'}
+            </span>
+            <span className="vc-timer">{formatTimer()}</span>
+          </header>
+
+          <div className="vc-person">
+            <div className={`vc-orb ${isSpeaking || voice.isListening ? 'vc-orb-active' : ''}`}>
+              <span />
+              <span />
+              <HeartPulse size={30} />
+            </div>
+            <h1>{callerName}</h1>
+            <p className="vc-person-sub">
+              {patient
+                ? [patient.code, patient.conditions[0]].filter(Boolean).join(' · ')
+                : 'The helpline will ask for the Patient ID'}
+            </p>
+            <div className="vc-chips">
+              <span>{direction === 'inbound' ? 'Patient calling in' : 'Check-in call'}</span>
+              <span>{effectiveLang === 'hi' ? 'हिन्दी' : 'English'}</span>
+              <span>{SPEECH_LABEL[speechMode]}</span>
+            </div>
+          </div>
+
+          <div className={`vc-status vc-status-${status.key}`} aria-live="polite">
+            <span className="vc-status-label">
+              <i /> {status.label}
+            </span>
+            <p>{status.text}</p>
+          </div>
+
+          {errorText && <div className="vc-error">{errorText}</div>}
+
+          {speechMode !== 'off' && (
+            <div className="vc-mic-wrap">
+              <button
+                type="button"
+                className={`vc-mic ${voice.isListening ? 'vc-mic-on' : ''}`}
+                disabled={busy}
+                onClick={() => void handleSpeakTurn()}
+                aria-label={voice.isListening ? 'Stop and send' : t.tapToSpeak}
+              >
+                <Mic size={30} />
+              </button>
+              <span>{voice.isListening ? 'Tap to send' : busy ? 'Please wait…' : t.tapToSpeak}</span>
+            </div>
           )}
 
           <form
-            className="drawer-text-row"
-            style={{ width: '100%', marginTop: 10 }}
+            className="vc-compose"
             onSubmit={(e) => {
               e.preventDefault()
               if (!typedText.trim() || busy) return
@@ -417,61 +581,60 @@ export function VoiceCallView({
             <input
               value={typedText}
               onChange={(e) => setTypedText(e.target.value)}
-              placeholder="Type what the caller says…"
+              placeholder={speechMode === 'off' ? 'Type what the caller says…' : 'Or type a message…'}
               disabled={busy}
+              aria-label="Message"
             />
-            <button type="submit" className="icon-btn" aria-label="Send turn" disabled={busy}>
-              <Send size={15} />
+            <button type="submit" aria-label="Send message" disabled={busy || !typedText.trim()}>
+              <Send size={16} />
             </button>
           </form>
 
-          <button type="button" className="end-call" onClick={() => void handleEndCall()}>
-            <Phone size={18} /> {t.endCall}
-          </button>
-
-          {contextSnapshot && (
-            <div style={{ width: '100%', marginTop: 12, textAlign: 'left' }}>
-              <button
-                type="button"
-                className="text-action"
-                style={{ color: '#e2e8f0' }}
-                onClick={() => setShowContext((prev) => !prev)}
-              >
-                <ChevronDown size={14} /> {showContext ? 'Hide' : 'Show'} agent context (debug)
+          <div className="vc-actions">
+            {speechMode !== 'off' && (
+              <button type="button" className="vc-secondary" onClick={() => replay(caption)} disabled={!caption}>
+                <RotateCcw size={15} /> Replay
               </button>
-              {showContext && (
-                <pre
-                  style={{
-                    marginTop: 8,
-                    padding: 10,
-                    borderRadius: 8,
-                    background: 'rgba(15, 23, 42, 0.85)',
-                    color: '#cbd5e1',
-                    fontSize: 11,
-                    maxHeight: 220,
-                    overflow: 'auto',
-                  }}
-                >
-                  {JSON.stringify(
-                    {
-                      identified: contextSnapshot.identified,
-                      language: contextSnapshot.language,
-                      spoken_rules: contextSnapshot.spoken_rules,
-                      episodes: contextSnapshot.episodes,
-                    },
-                    null,
-                    2,
-                  )}
-                </pre>
-              )}
-            </div>
-          )}
+            )}
+            <button type="button" className="vc-end" onClick={() => void handleEndCall()}>
+              <PhoneOff size={17} /> {t.endCall}
+            </button>
+          </div>
 
-          <p className="call-safety">
-            <ShieldCheck size={14} /> Emergency number: {capabilities?.emergency_number ?? '108'}
+          <p className="vc-safety">
+            <ShieldCheck size={14} /> In an emergency, call {capabilities?.emergency_number ?? '108'}
           </p>
-        </div>
-      )}
+        </section>
+
+        <section className="vc-conversation" aria-label="Conversation">
+          <header>
+            <strong>Conversation</strong>
+            <small>{plural(transcript.filter((m) => m.role !== 'system').length, 'message')}</small>
+          </header>
+          <div className="vc-thread" ref={threadRef}>
+            <Thread entries={transcript} thinking={busy} onReplay={speechMode !== 'off' ? replay : undefined} />
+          </div>
+          {contextSnapshot && (
+            <details className="vc-debug">
+              <summary>
+                <ChevronDown size={14} /> Agent context (debug)
+              </summary>
+              <pre>
+                {JSON.stringify(
+                  {
+                    identified: contextSnapshot.identified,
+                    language: contextSnapshot.language,
+                    spoken_rules: contextSnapshot.spoken_rules,
+                    episodes: contextSnapshot.episodes,
+                  },
+                  null,
+                  2,
+                )}
+              </pre>
+            </details>
+          )}
+        </section>
+      </div>
     </main>
   )
 }

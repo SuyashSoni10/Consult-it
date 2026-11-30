@@ -1,9 +1,13 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { AppShell } from '@/components/app-shell'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Consult-it | Connected care, between visits',
+  title: {
+    default: 'Consult-it | Connected care, between visits',
+    template: '%s · Consult-it',
+  },
   description: 'A voice-first healthcare companion keeping doctors and patients connected between appointments.',
   generator: 'v0.app',
   icons: {
@@ -41,7 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        {children}
+        <AppShell>{children}</AppShell>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
