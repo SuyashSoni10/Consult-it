@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.1",
+  "id": "caesarean-section",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "caesarean-section",
+    "name": "Recovery after caesarean section",
+    "aliases": ["C-section", "caesarean", "cesarean", "LSCS", "operation delivery", "सिजेरियन", "ऑपरेशन से डिलीवरी"],
+    "category": "obstetric",
+    "codes": [{"system": "icd10", "code": "O82", "display": "Delivery by caesarean section"}],
+    "summary": {
+      "text": "A caesarean section is an operation to deliver a baby through a cut in the tummy and womb. Most women go home after 1 or 2 days and need to take things easy for several weeks.",
+      "spoken": "A caesarean is an operation to deliver your baby through a cut in your tummy. Most women go home after one or two days, and need to take things easy for several weeks."
+    },
+    "population": {"sex": ["female"]}
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "procedure",
+  "duration_days": 90,
+  "source_documents": ["doc.042", "doc.043", "doc.044"],
+
+  "variant_groups": [
+    {
+      "id": "cs.closure",
+      "name": "Skin closure",
+      "question": "Was the skin closed with dissolving stitches, or with stitches or staples that need removing?",
+      "options": [
+        {"id": "cs.closure.dissolvable", "name": "Dissolving stitches"},
+        {"id": "cs.closure.removable", "name": "Removable stitches or staples"}
+      ]
+    }
+  ],
+
+  "milestones": [
+    {
+      "id": "cs.ms.wound_healed",
+      "name": "Wound healed",
+      "description": "The wound has closed and healed, confirmed by the midwife, nurse or doctor.",
+      "confirmation": "clinician",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [9], "quote": "Gentle sports, such as swimming, can be started when your wound is healed."}]
+    },
+    {
+      "id": "cs.ms.postnatal_check",
+      "name": "Six-week postnatal check done",
+      "description": "The doctor has checked that everything is healing well.",
+      "typical": {"start": {"offset_days": 42}, "end": {"offset_days": 49}},
+      "confirmation": "clinician",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [9], "quote": "It is important that you attend a six week postnatal appointment."}]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "cs.ph.early",
+      "name": "First two weeks",
+      "window": {"end": {"offset_days": 14}},
+      "risk": "high",
+      "summary": "The wound is sore and may be slightly red. You need help at home and plenty of rest.",
+      "goals": ["Rest, and accept help at home", "Walk a little every day", "Check the wound every day"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.043", "pages": [4], "quote": "It is common for your wound to be slightly red and feel uncomfortable for 1 to 2 weeks."},
+        {"document": "doc.044", "pages": [8], "quote": "You will need someone to help you at home for at least two weeks."}
+      ]
+    },
+    {
+      "id": "cs.ph.healing",
+      "name": "Weeks 2 to 6",
+      "window": {"start": {"offset_days": 14}, "end": {"offset_days": 42}},
+      "risk": "moderate",
+      "summary": "Pain eases, but lifting, energetic exercise and other strenuous activities still have to wait.",
+      "goals": ["Keep walking every day", "Do your pelvic floor exercises", "Go to your six-week check"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.042", "pages": [3], "quote": "Only start to do these things again when you feel able to do so and do not find them uncomfortable. This may not be for 6 weeks or so."}]
+    },
+    {
+      "id": "cs.ph.late",
+      "name": "Weeks 6 to 12",
+      "window": {"start": {"offset_days": 42}},
+      "risk": "low",
+      "summary": "Light housework and lifting can start again, but heavy lifting waits until three months.",
+      "goals": ["Build up activity gradually", "Avoid heavy lifting until three months"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [8], "quote": "You may begin light housework and lifting after this time, but you should avoid heavy lifting for three months."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "cs.wound.clean",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Gently clean and dry the wound every day. Wear loose, comfortable clothes and cotton underwear.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.042", "pages": [1], "quote": "gently clean and dry the wound every day wear loose, comfortable clothes and cotton underwear"}]
+    },
+    {
+      "id": "cs.wound.dressing",
+      "topic": "wound_care",
+      "directive": "dont",
+      "statement": "Do not remove the dressing yourself. Your midwife or nurse removes it, usually between 2 days and a week after the operation, depending on the type of dressing.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.044", "pages": [8], "quote": "Please do not attempt to remove your dressing yourself."},
+        {"document": "doc.044", "pages": [8], "quote": "with some being removed after 48 hours and others staying in place for up to a week"}
+      ]
+    },
+    {
+      "id": "cs.wound.underwear",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Once the dressing is off, wear underwear that sits above the scar so it does not rub.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.043", "pages": [4], "quote": "When your wound dressing is removed, try to wear underwear that sits above your scar."}]
+    },
+    {
+      "id": "cs.bath",
+      "topic": "bathing_hygiene",
+      "directive": "info",
+      "statement": "You can have a bath or shower, even while the dressing is on.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.043", "pages": [4], "quote": "While your wound dressing is on, you can have a bath or shower and move freely."}],
+      "review_notes": ["Dressings differ: some must be kept dry. Confirm, or override per patient."]
+    },
+    {
+      "id": "cs.pads",
+      "topic": "bathing_hygiene",
+      "directive": "do",
+      "statement": "Use period pads, not tampons, for bleeding after the birth.",
+      "rationale": "Tampons can carry infection into the vagina.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.042", "pages": [2], "quote": "Use period pads rather than tampons to reduce the risk of spreading infection into the vagina"}]
+    },
+    {
+      "id": "cs.expect.wound",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "It is common for the wound to be slightly red and uncomfortable for 1 to 2 weeks. The scar will be red at first and fades with time.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.043", "pages": [4], "quote": "It is common for your wound to be slightly red and feel uncomfortable for 1 to 2 weeks."}]
+    },
+    {
+      "id": "cs.expect.stitches",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "applies_when": {"variants_any": ["cs.closure.dissolvable"]},
+      "statement": "Dissolving stitches do not need removing. They start to dissolve after about ten days and are usually gone by six weeks.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [8], "quote": "The stitches start to dissolve after about ten days and have usually completely disappeared after six weeks."}]
+    },
+    {
+      "id": "cs.expect.bleeding",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Bleeding after the birth (lochia) is normal while the womb heals. It may seem to increase when you first stand up.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.044", "pages": [6], "quote": "It's normal for women to lose lochia (a combination of mucous, tissue and blood) after birth"},
+        {"document": "doc.044", "pages": [6], "quote": "you may find that your lochia appears to increase when you first stand up"}
+      ]
+    },
+    {
+      "id": "cs.expect.pain",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Most women have some discomfort for the first few days, and for some the pain lasts several weeks. About 1 in 10 women have ongoing scar or tummy pain in the first few months.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.042", "pages": [2], "quote": "Most women experience some discomfort for the first few days after a caesarean, and for some women the pain can last several weeks."},
+        {"document": "doc.044", "pages": [4], "quote": "experience ongoing scar or abdominal pain in the first few months following a caesarean section."}
+      ]
+    },
+    {
+      "id": "cs.walk",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Stay mobile and do gentle activities, such as a daily walk, but don't overdo it.",
+      "rationale": "Moving around lowers the risk of blood clots after a caesarean.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.042", "pages": [3], "quote": "Try to stay mobile and do gentle activities, such as going for a daily walk, while you're recovering to reduce the risk of blood clots"},
+        {"document": "doc.042", "pages": [3], "quote": "Be careful not to overexert yourself."},
+        {"document": "doc.043", "pages": [4], "quote": "Moving around soon after your operation can help to prevent DVT."}
+      ]
+    },
+    {
+      "id": "cs.getting_up",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "To get out of bed, roll onto your side first, then push yourself up to sitting with your arms.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.043", "pages": [3], "quote": "onto your side use your arms to help push your body up from a lying to sitting position"}]
+    },
+    {
+      "id": "cs.lift.six_weeks",
+      "topic": "lifting",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "For six weeks, do not lift anything except your baby. Older children are too heavy to lift, so ask family and friends for help.",
+      "progression": "cs.lifting",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.044", "pages": [8], "quote": "You are advised not to lift anything for six weeks."},
+        {"document": "doc.044", "pages": [8], "quote": "The exception to this is lifting your baby."},
+        {"document": "doc.044", "pages": [8], "quote": "toddlers are too heavy to lift"}
+      ]
+    },
+    {
+      "id": "cs.lift.three_months",
+      "topic": "lifting",
+      "directive": "caution",
+      "active": {"start": {"offset_days": 42}, "end": {"offset_days": 90}},
+      "statement": "After six weeks you can start light housework and light lifting, but avoid heavy lifting until three months after the operation. Carry equal loads in each hand.",
+      "progression": "cs.lifting",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.044", "pages": [8], "quote": "You may begin light housework and lifting after this time, but you should avoid heavy lifting for three months."},
+        {"document": "doc.044", "pages": [8], "quote": "try to carry equal loads in each hand"}
+      ]
+    },
+    {
+      "id": "cs.rest",
+      "topic": "sleep_rest",
+      "directive": "do",
+      "phases": ["cs.ph.early"],
+      "statement": "Rest for at least an hour every afternoon, and arrange for someone to help you at home for at least two weeks.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [8], "quote": "Try to rest for at least one hour every afternoon. You will need someone to help you at home for at least two weeks."}]
+    },
+    {
+      "id": "cs.diet",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Eat three meals a day with plenty of protein to help healing, and fibre such as fruit, vegetables and whole grains to prevent constipation.",
+      "rationale": "Constipation strains the tummy muscles while they heal.",
+      "examples": ["Protein: dal, paneer, milk, curd, nuts, eggs, fish or meat", "Fibre: fruit, vegetables, whole grains"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [8], "quote": "Try to eat three meals a day, containing plenty of protein such as meat, cheese, nuts, milk or fish to aid healing and help build you up."}],
+      "review_notes": ["The examples were adapted for Indian diets (dal, paneer, curd)."]
+    },
+    {
+      "id": "cs.drive",
+      "topic": "driving",
+      "directive": "caution",
+      "statement": "You can start driving when you feel comfortable. First, with the car not moving, press the brake hard as if doing an emergency stop. If that hurts, wait a few more days and try again. Start with short journeys.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.044", "pages": [9], "quote": "You may start driving when you feel comfortable"},
+        {"document": "doc.044", "pages": [9], "quote": "try putting your foot on the brake while the car is stationary, as if you were doing an emergency stop. If this is painful you should wait a few more days and try again."},
+        {"document": "doc.042", "pages": [1], "quote": "you will not be able to drive for a few weeks"}
+      ]
+    },
+    {
+      "id": "cs.exercise",
+      "topic": "exercise_sports",
+      "directive": "caution",
+      "statement": "Gentle sports such as swimming can start once the wound has healed. Avoid energetic exercise, such as aerobics, until you feel comfortable.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [9], "quote": "Gentle sports, such as swimming, can be started when your wound is healed. It is not advisable to undertake energetic exercise, such as aerobics, until you feel comfortable."}]
+    },
+    {
+      "id": "cs.pelvic_floor",
+      "topic": "exercise_sports",
+      "directive": "do",
+      "statement": "Do the pelvic floor exercises your midwife or physiotherapist shows you.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [6], "quote": "pelvic floor exercises which are important after having a baby"}]
+    },
+    {
+      "id": "cs.stockings",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "statement": "If you were given anti-embolism stockings, wear them day and night for at least 10 days, taking them off for no more than 30 minutes a day.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [7], "quote": "You should continue to wear the stockings for at least 10 days. They are to be worn day and night, with a maximum 30-minute break each day."}]
+    },
+    {
+      "id": "cs.sex",
+      "topic": "sexual_activity",
+      "directive": "info",
+      "statement": "You can have sex again when you feel comfortable; it will not damage the wound. Use contraception, because you can get pregnant again quickly.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.044", "pages": [9], "quote": "comfortable. It will not damage your wound"},
+        {"document": "doc.044", "pages": [9], "quote": "Contraception is important because fertility can return quickly."}
+      ]
+    },
+    {
+      "id": "cs.next_pregnancy",
+      "topic": "other",
+      "directive": "info",
+      "statement": "It is best to wait at least 12 months before your next pregnancy, so the scar in the womb can heal.",
+      "lifelong": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [9], "quote": "It is advisable to leave a 12 month gap between pregnancies."}]
+    },
+    {
+      "id": "cs.postnatal_check",
+      "topic": "follow_up_care",
+      "directive": "do",
+      "statement": "Go to your six-week postnatal check, where the doctor makes sure everything is healing well.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [9], "quote": "It is important that you attend a six week postnatal appointment."}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "cs.med.painkillers",
+      "directive": "do",
+      "drug_classes": ["paracetamol", "nsaid"],
+      "statement": "Keep paracetamol and ibuprofen at home and take them regularly, as advised, for as long as you need them.",
+      "rationale": "Regular pain relief lets you move around and care for your baby.",
+      "importance": "routine",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.042", "pages": [2], "quote": "You should make sure you have regular painkillers to take at home for as long as you need them"},
+        {"document": "doc.043", "pages": [4], "quote": "Please make sure that you have simple painkillers (paracetamol and ibuprofen) at home ready for when you leave hospital."}
+      ]
+    },
+    {
+      "id": "cs.med.breastfeeding",
+      "directive": "dont",
+      "applies_when": {"breastfeeding": true},
+      "drug_classes": ["salicylate", "opioid"],
+      "drugs": ["aspirin", "codeine"],
+      "statement": "While breastfeeding, do not take aspirin or codeine (including co-codamol) unless your doctor says so.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.042", "pages": [2], "quote": "Aspirin and the stronger painkiller codeine"},
+        {"document": "doc.042", "pages": [2], "quote": "is not usually recommended if you're breastfeeding"}
+      ]
+    },
+    {
+      "id": "cs.med.anticoagulant",
+      "directive": "do",
+      "applies_when": {"prescribed_drug_classes_any": ["anticoagulant"]},
+      "drug_classes": ["anticoagulant"],
+      "statement": "If you were given blood-thinning injections, take one every day for the whole course, at least 10 days, as you were shown.",
+      "rationale": "A caesarean raises the risk of blood clots in the legs.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.043", "pages": [4], "quote": "You need to have an injection 1 time each day for 10 days (or 6 weeks)."},
+        {"document": "doc.044", "pages": [7], "quote": "This will continue for a minimum of 10 days"}
+      ]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "cs.rf.lung_clot",
+      "name": "Suspected pulmonary embolism",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "chest_pain", "op": "present"},
+        {"parameter": "coughing_blood", "op": "present"},
+        {"parameter": "collapse", "op": "present"}
+      ]},
+      "description": "Severe difficulty breathing or shortness of breath, chest pain that is worse when breathing in, coughing up blood, or collapse.",
+      "lay_phrases": [
+        {"language": "en", "phrases": ["can't catch my breath", "chest hurts when I breathe", "coughing blood", "she fainted"]},
+        {"language": "hi", "phrases": ["सांस फूल रही है", "सीने में दर्द", "खांसी में खून", "बेहोश हो गई"]}
+      ],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These can be signs of a blood clot in the lungs, which is an emergency. Call an ambulance or go to the nearest hospital emergency right now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ये फेफड़ों में खून के थक्के के संकेत हो सकते हैं, जो एक इमरजेंसी है। अभी एम्बुलेंस बुलाएं या तुरंत नज़दीकी अस्पताल की इमरजेंसी में जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.044", "pages": [7], "quote": "difficulty in breathing or shortness of breath"},
+        {"document": "doc.044", "pages": [7], "quote": "coughing up blood-stained sputum"},
+        {"document": "doc.044", "pages": [7], "quote": "chest pain that is often worse when breathing in"},
+        {"document": "doc.044", "pages": [7], "quote": "If your symptoms are severe, please call 999 or attend your nearest emergency department immediately."}
+      ],
+      "review_notes": ["The source sends severe symptoms to emergency and milder ones to the maternity unit for advice. This rule treats all of them as emergency. Confirm."]
+    },
+    {
+      "id": "cs.rf.leg_clot",
+      "name": "Suspected deep vein thrombosis",
+      "tier": "contact_doctor",
+      "criteria": {"parameter": "calf_pain_or_swelling", "op": "present"},
+      "description": "Pain and swelling in the calf or thigh, heat or redness at the back of the leg, or difficulty putting weight on one leg.",
+      "lay_phrases": [{"language": "en", "phrases": ["my leg is swollen and painful", "calf hurts"]}, {"language": "hi", "phrases": ["पैर में सूजन और दर्द"]}],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 1,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "A painful or swollen leg after a caesarean can be a sign of a blood clot. Please call your midwife or doctor straight away."
+      },
+      "worsens_to": ["cs.rf.lung_clot"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.044", "pages": [7], "quote": "pain in the calf or thigh associated with swelling of the limb"},
+        {"document": "doc.044", "pages": [7], "quote": "heat or redness, particularly in the back of the leg, below the knee"},
+        {"document": "doc.042", "pages": [3], "quote": "swelling or pain in your lower leg"}
+      ]
+    },
+    {
+      "id": "cs.rf.heavy_bleeding",
+      "name": "Heavy vaginal bleeding",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [{"parameter": "vaginal_bleeding_pads_per_hour", "op": "gte", "value": 1, "unit": "{pads}/h"}, {"parameter": "passing_large_clots", "op": "present"}]},
+      "description": "Vaginal bleeding that is heavy.",
+      "lay_phrases": [{"language": "en", "phrases": ["bleeding a lot", "pads filling up fast", "big clots"]}, {"language": "hi", "phrases": ["बहुत ज़्यादा खून", "बड़े थक्के"]}],
+      "clarifying_questions": [{"ask": "How quickly are you soaking through pads?", "parameter": "vaginal_bleeding_pads_per_hour"}],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 1,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Heavy bleeding after a caesarean needs checking. Please call your midwife or doctor straight away."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.042", "pages": [3], "quote": "heavy vaginal bleeding"},
+        {"document": "doc.042", "pages": [2], "quote": "get medical advice if the bleeding is heavy"}
+      ],
+      "review_notes": ["Prototype: threshold set by Claude Code (no clinician review): 'heavy bleeding' = soaking a pad in an hour or less, or passing large clots.", 
+        "The sources do not define heavy bleeding. Set a threshold.",
+        "The sources say contact the midwife or GP straight away. Consider an emergency tier for very heavy bleeding (postpartum haemorrhage)."
+      ]
+    },
+    {
+      "id": "cs.rf.wound",
+      "name": "Wound infection or breakdown",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "wound_redness_spreading", "op": "present"},
+        {"parameter": "wound_discharge", "op": "in", "values": ["pus", "foul_smelling"]},
+        {"parameter": "wound_bleeding", "op": "present"},
+        {"parameter": "wound_opening", "op": "present"},
+        {"all_of": [
+          {"parameter": "body_temperature", "op": "gte", "value": 38.0, "unit": "Cel"},
+          {"parameter": "body_aches", "op": "present"}
+        ]}
+      ]},
+      "description": "The wound becomes more red, hot, swollen or painful, leaks pus or smelly fluid, bleeds, or starts to open; or you develop a temperature with flu-like symptoms.",
+      "lay_phrases": [{"language": "en", "phrases": ["wound is red and swollen", "pus from the stitches", "wound smells", "stitches opening"]}, {"language": "hi", "phrases": ["टांकों से मवाद", "घाव खुल रहा है", "घाव लाल और सूजा"]}],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 1,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "These can be signs of a wound infection or of the wound opening. Please call your midwife or doctor straight away."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.043", "pages": [5], "quote": "the wound becomes more red, painful and swollen foul-smelling fluid leaks from the wound you notice fresh bleeding from the wound the wound starts to open"},
+        {"document": "doc.044", "pages": [8], "quote": "your wound becomes hot, swollen, weepy, smelly or very painful"},
+        {"document": "doc.044", "pages": [8], "quote": "you develop a temperature and flu-like symptoms"},
+        {"document": "doc.042", "pages": [3], "quote": "a discharge of pus or foul-smelling fluid from your wound"}
+      ],
+      "review_notes": ["Prototype: threshold set by Claude Code (no clinician review): 'a temperature' = 38.0 C or higher.", "'Flu-like symptoms' is mapped to body aches. Confirm, and set the fever threshold."]
+    },
+    {
+      "id": "cs.rf.pain_urine_cough",
+      "name": "Severe pain, urinary symptoms or new cough",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "severe_pain", "op": "present"},
+        {"parameter": "leaking_urine", "op": "present"},
+        {"parameter": "urination_pain_burning", "op": "present"},
+        {"parameter": "new_cough", "op": "present"}
+      ]},
+      "description": "Severe pain, leaking urine, pain when passing urine, or a new cough.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 1,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "These symptoms can be signs of an infection after a caesarean. Please call your midwife or doctor straight away."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.042", "pages": [3], "quote": "straight away if you have any of the following symptoms after a caesarean: severe pain leaking urine pain when peeing heavy vaginal bleeding"}]
+    },
+    {
+      "id": "cs.rf.headache",
+      "name": "Headache after caesarean",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "headache_unrelieved", "op": "present"},
+        {"parameter": "severe_headache", "op": "present"},
+        {"all_of": [
+          {"parameter": "headache", "op": "present"},
+          {"any_of": [
+            {"parameter": "drowsiness_or_confusion", "op": "present"},
+            {"parameter": "nausea", "op": "present"}
+          ]}
+        ]}
+      ]},
+      "description": "A headache that does not clear with paracetamol or ibuprofen, a severe headache, or a headache with drowsiness or nausea.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 1,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "This kind of headache after a caesarean needs checking. Please call your maternity unit or doctor now for advice."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [8], "quote": "If your headache does not clear after using pain relief (such as paracetamol and ibuprofen), or if you feel the headache is severe or is associated with other symptoms such as drowsiness or nausea"}],
+      "review_notes": ["A severe headache after birth can also be a sign of pre-eclampsia, which the sources do not mention. Consider adding blood pressure and vision checks."]
+    },
+    {
+      "id": "cs.exp.bleeding",
+      "name": "Normal lochia",
+      "tier": "expected",
+      "criteria": {"parameter": "vaginal_bleeding", "op": "present"},
+      "description": "Bleeding after the birth that is not heavy.",
+      "action": {"kind": "reassure", "script": "Some bleeding after the birth is normal while the womb heals. Use pads, not tampons. Tell us if it becomes heavy."},
+      "self_care": ["Use period pads, not tampons"],
+      "worsens_to": ["cs.rf.heavy_bleeding"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [6], "quote": "It's normal for women to lose lochia (a combination of mucous, tissue and blood) after birth"}]
+    },
+    {
+      "id": "cs.exp.wound_sore",
+      "name": "Expected wound soreness",
+      "tier": "expected",
+      "phases": ["cs.ph.early"],
+      "criteria": {"parameter": "wound_slightly_red_or_sore", "op": "present"},
+      "description": "A wound that is slightly red and uncomfortable in the first two weeks, and not getting worse.",
+      "action": {"kind": "reassure", "script": "It is common for the wound to be a little red and sore for one to two weeks. Tell us if it gets more red, swollen or painful, or starts to leak."},
+      "self_care": ["Take your painkillers regularly", "Keep the wound clean and dry"],
+      "worsens_to": ["cs.rf.wound"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.043", "pages": [4], "quote": "It is common for your wound to be slightly red and feel uncomfortable for 1 to 2 weeks."}]
+    }
+  ],
+
+  "home_procedures": [
+    {
+      "id": "cs.proc.wound_check",
+      "name": "Daily wound check",
+      "purpose": "Spots signs of infection early.",
+      "performed_by": "self",
+      "phases": ["cs.ph.early"],
+      "frequency": {"every_hours": 24},
+      "steps": [
+        "Wash your hands.",
+        "Gently clean and dry the wound.",
+        "Look for redness that is spreading, swelling, leaking, a bad smell, fresh bleeding or any opening. Use a mirror or ask someone to help."
+      ],
+      "stop_and_call_if": ["cs.rf.wound"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.042", "pages": [1], "quote": "gently clean and dry the wound every day"},
+        {"document": "doc.042", "pages": [1], "quote": "watch out for signs of infection"}
+      ],
+      "review_notes": ["Steps 1 and 3 were written from the warning signs in the sources."]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "cs.evt.dressing_removal",
+      "type": "dressing_change",
+      "name": "Dressing removal",
+      "due": {"start": {"offset_days": 2}, "end": {"offset_days": 7}},
+      "location": "clinic",
+      "performed_by": "clinic_nurse",
+      "purpose": "Your midwife or nurse removes the dressing and checks the wound.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [8], "quote": "with some being removed after 48 hours and others staying in place for up to a week"}],
+      "review_notes": ["In the source the midwife does this, often at home. Set the local arrangement."]
+    },
+    {
+      "id": "cs.evt.stitch_removal",
+      "type": "suture_removal",
+      "name": "Stitch or staple removal",
+      "applies_when": {"variants_any": ["cs.closure.removable"]},
+      "due": {"start": {"offset_days": 5}, "end": {"offset_days": 7}},
+      "location": "clinic",
+      "performed_by": "clinic_nurse",
+      "purpose": "Non-dissolving stitches or staples are taken out.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.042", "pages": [2], "quote": "Non-dissolvable stitches or staples will usually be taken out by your midwife after 5 to 7 days."}]
+    },
+    {
+      "id": "cs.evt.postnatal_check",
+      "type": "follow_up_visit",
+      "name": "Six-week postnatal check",
+      "due": {"start": {"offset_days": 42}, "end": {"offset_days": 49}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "The doctor checks that everything is healing well. A good time to ask about returning to work and about contraception.",
+      "remind_before_hours": [72, 24],
+      "completes_milestone": "cs.ms.postnatal_check",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [9], "quote": "This follow- up enables your doctor to check that everything is healing well and that there are no problems."}]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "cs.ci.bleeding", "parameter": "vaginal_bleeding"},
+    {"id": "cs.ci.bleeding_rate", "parameter": "vaginal_bleeding_pads_per_hour", "required": false},
+    {"id": "cs.ci.wound_red", "parameter": "wound_redness_spreading"},
+    {"id": "cs.ci.wound_leak", "parameter": "wound_discharge"},
+    {"id": "cs.ci.temp", "parameter": "body_temperature"},
+    {"id": "cs.ci.leg", "parameter": "calf_pain_or_swelling"},
+    {"id": "cs.ci.breathing", "parameter": "breathing_difficulty"},
+    {"id": "cs.ci.pain", "parameter": "severe_pain"},
+    {"id": "cs.ci.urine", "parameter": "urination_pain_burning"},
+    {"id": "cs.ci.headache", "parameter": "headache"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "cs.sched.early",
+      "phases": ["cs.ph.early"],
+      "every_hours": 24,
+      "questions": ["cs.ci.bleeding", "cs.ci.bleeding_rate", "cs.ci.wound_red", "cs.ci.wound_leak", "cs.ci.temp", "cs.ci.leg", "cs.ci.breathing", "cs.ci.pain", "cs.ci.headache"],
+      "include_medication_check": true,
+      "remind_items": ["cs.walk", "cs.lift.six_weeks", "cs.med.anticoagulant", "cs.wound.clean"]
+    },
+    {
+      "id": "cs.sched.healing",
+      "phases": ["cs.ph.healing"],
+      "every_hours": 72,
+      "questions": ["cs.ci.bleeding", "cs.ci.wound_red", "cs.ci.leg", "cs.ci.pain", "cs.ci.urine"],
+      "remind_items": ["cs.lift.six_weeks", "cs.postnatal_check"]
+    },
+    {
+      "id": "cs.sched.late",
+      "phases": ["cs.ph.late"],
+      "every_hours": 168,
+      "questions": ["cs.ci.pain"],
+      "remind_items": ["cs.lift.three_months"]
+    }
+  ],
+
+  "faqs": [
+    {
+      "id": "cs.faq.lifting",
+      "questions": [
+        {"language": "en", "phrases": ["Can I lift my older child?", "When can I lift heavy things?"]},
+        {"language": "hi", "phrases": ["मैं भारी सामान कब उठा सकती हूँ?"]}
+      ],
+      "answer": "For six weeks, lift only your baby. Older children are too heavy, so ask family to help, though cuddles are fine. Light lifting can start after six weeks, and heavy lifting after three months.",
+      "refs": ["cs.lift.six_weeks", "cs.lift.three_months"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.044", "pages": [8], "quote": "toddlers are too heavy to lift"}]
+    },
+    {
+      "id": "cs.faq.bath",
+      "questions": [
+        {"language": "en", "phrases": ["Can I take a bath?", "Can water touch the stitches?"]},
+        {"language": "hi", "phrases": ["क्या मैं नहा सकती हूँ?", "क्या टांकों पर पानी लग सकता है?"]}
+      ],
+      "answer": "Yes, you can bath or shower, even with the dressing on. Pat the wound dry gently afterwards. Swimming should wait until the wound has healed.",
+      "refs": ["cs.bath", "cs.wound.clean", "cs.exercise"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.043", "pages": [4], "quote": "While your wound dressing is on, you can have a bath or shower and move freely."}]
+    }
+  ],
+
+  "agent_instructions": [
+    "Treat breathlessness, chest pain, coughing blood or collapse as an emergency, even if the patient plays it down.",
+    "Do not give advice about the baby's health. For any question about the baby, direct the patient to their paediatrician or midwife.",
+    "Ask about bleeding on every early call, and ask how fast pads are soaking if she mentions bleeding."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.042, doc.043 and doc.044", "author": "Claude Code"}]
+  }
+}

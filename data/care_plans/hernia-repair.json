@@ -1,0 +1,617 @@
+{
+  "schema_version": "1.1",
+  "id": "hernia-repair",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "hernia-repair",
+    "name": "Recovery after hernia repair",
+    "aliases": ["hernia operation", "inguinal hernia repair", "herniorrhaphy", "hernioplasty", "हर्निया का ऑपरेशन"],
+    "category": "surgical",
+    "codes": [{"system": "icd10", "code": "K40", "display": "Inguinal hernia"}],
+    "summary": {
+      "text": "A hernia repair fixes a weak spot in the wall of the tummy or groin, by open or keyhole surgery. Most people return to light activities within 2 weeks and fully recover in 4 to 6 weeks.",
+      "spoken": "A hernia repair fixes a weak spot in the tummy or groin. Most people are back to light activities within two weeks, and fully recovered in four to six weeks."
+    },
+    "population": {"age_years": {"min": 16}}
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "procedure",
+  "duration_days": 42,
+  "source_documents": ["doc.054", "doc.055", "doc.056", "doc.057"],
+
+  "variant_groups": [
+    {
+      "id": "hernia.approach",
+      "name": "Approach",
+      "question": "Was the repair keyhole (laparoscopic) or open?",
+      "options": [
+        {"id": "hernia.approach.laparoscopic", "name": "Keyhole (laparoscopic)"},
+        {"id": "hernia.approach.open", "name": "Open"}
+      ]
+    },
+    {
+      "id": "hernia.closure",
+      "name": "Wound closure",
+      "question": "How was the skin closed?",
+      "options": [
+        {"id": "hernia.closure.dissolvable", "name": "Dissolving stitches or skin glue"},
+        {"id": "hernia.closure.clips", "name": "Clips, staples or stitches that need removing"}
+      ]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "hernia.ph.first_days",
+      "name": "First 3 days",
+      "window": {"end": {"offset_days": 3}},
+      "risk": "moderate",
+      "summary": "Soreness, stiffness and tiredness are normal. Rest, but get up for short walks.",
+      "goals": ["Plenty of rest, with short walks", "Regular pain relief"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.054", "pages": [2], "quote": "Make sure you or your child gets plenty of rest the first 2 to 3 days after going home."}]
+    },
+    {
+      "id": "hernia.ph.healing",
+      "name": "Days 3 to 14",
+      "window": {"start": {"offset_days": 3}, "end": {"offset_days": 14}},
+      "risk": "low",
+      "summary": "Pain eases. Many people are back to desk work and light activities within 2 weeks.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.055", "pages": [7], "quote": "Most people make a full recovery from hernia repair within 4 to 6 weeks, with many being able to return to work and light activities within 2 weeks."}]
+    },
+    {
+      "id": "hernia.ph.return",
+      "name": "Weeks 2 to 6",
+      "window": {"start": {"offset_days": 14}},
+      "risk": "low",
+      "summary": "Build up activity. Lifting and strenuous exercise return between 4 and 6 weeks, depending on the operation.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.055", "pages": [7], "quote": "Avoid strenuous exercise for four weeks for laparoscopic surgery or six weeks for open surgery."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "hernia.expect",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Pain, soreness and stiffness at first are normal, especially when moving. Tiredness can last a few weeks. Pain after keyhole repair is usually gone by 3 to 4 weeks.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.054", "pages": [2], "quote": "You or your child may have pain, soreness, and stiffness at first, especially when moving about. This is normal."},
+        {"document": "doc.054", "pages": [2], "quote": "You or your child will also feel tired after surgery. This can last for a few weeks."},
+        {"document": "doc.055", "pages": [3], "quote": "almost always gone by the 3rd or 4th week after surgery"}
+      ]
+    },
+    {
+      "id": "hernia.expect.lump",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Many people feel a firm lump or hardness where the operation was, which can feel as if the hernia is still there. This is normal. Tingling, numbness and itching of the wound are also part of normal healing.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.055", "pages": [6], "quote": "Many patients will feel a firm lump and hardness around the surgery site. This may make it feel as if your hernia is still there. This is normal."},
+        {"document": "doc.057", "pages": [4], "quote": "You may notice tingling, numbness and itching of the wound, and a hard lumpy feeling as the new scar tissues form. This is normal healing."}
+      ]
+    },
+    {
+      "id": "hernia.expect.seroma",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "applies_when": {"variants_any": ["hernia.approach.laparoscopic"]},
+      "statement": "After keyhole repair, a soft fluid swelling can form where the hernia was, about a week after the operation. It can last for months but almost always goes away on its own.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.055", "pages": [3], "quote": "If it develops, it occurs about one week after surgery, and can last for months."},
+        {"document": "doc.055", "pages": [3], "quote": "Almost all reabsorb with time."}
+      ]
+    },
+    {
+      "id": "hernia.expect.swelling",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Bruising and swelling around the groin, and in men the scrotum, are common and can take 4 to 6 weeks to settle. A little bleeding or clear fluid from the wound in the first 48 hours is normal.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.054", "pages": [2], "quote": "Men may have swelling and pain in their testicles. There may be some bruising around the groin and testicular area."},
+        {"document": "doc.055", "pages": [4], "quote": "The swelling may take four to six weeks to settle down."},
+        {"document": "doc.055", "pages": [3], "quote": "The wound may ooze a little bit of blood or clear fluid for the first 48 hours"}
+      ]
+    },
+    {
+      "id": "hernia.rest_walk",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Rest well for the first 2 to 3 days and ask family for help, but don't stay in bed for long. Take short walks around the home and do gentle exercise as soon as you can.",
+      "rationale": "Moving around helps prevent blood clots and chest infections.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.054", "pages": [2], "quote": "Ask family and friends for help with daily activities while your movements are limited."},
+        {"document": "doc.055", "pages": [5], "quote": "gentle exercise is important as soon as you can to prevent complications such as formation of blood clot and chest infection"},
+        {"document": "doc.057", "pages": [2], "quote": "Gently moving around your home will help your blood circulation and help to prevent blood clots."}
+      ]
+    },
+    {
+      "id": "hernia.first_24h",
+      "topic": "driving",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 1}},
+      "statement": "For 24 hours after the anaesthetic, do not drive, drink alcohol, use power tools or sign important papers. A responsible adult should stay with you.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.056", "pages": [1], "quote": "For at least 24 hours after your procedure, do not"},
+        {"document": "doc.056", "pages": [1], "quote": "Drink alcohol or use recreational drugs for 24 hours"}
+      ]
+    },
+    {
+      "id": "hernia.cold_pack",
+      "topic": "pain_management",
+      "directive": "do",
+      "phases": ["hernia.ph.first_days"],
+      "statement": "Put a cold pack, wrapped in a towel, on the wound area for 15 to 20 minutes at a time during the first few days, to ease pain and swelling.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.054", "pages": [2], "quote": "Apply a cold compress to the incision area for 15 to 20 minutes at a time for the first few days."},
+        {"document": "doc.054", "pages": [2], "quote": "Wrap the compress or ice in a towel."}
+      ]
+    },
+    {
+      "id": "hernia.support_cough",
+      "topic": "pain_management",
+      "directive": "do",
+      "statement": "When you cough, sneeze or laugh, hold a folded towel or small pillow firmly over the wound. Do deep breathing and coughing exercises at home with the same support.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.056", "pages": [2], "quote": "When sneezing, laughing, or coughing, support your incision with a folded towel or small pillow."},
+        {"document": "doc.055", "pages": [6], "quote": "Do deep breathing and coughing exercises at home. To feel more comfortable, support your stomach with a pillow while you are doing these exercises."}
+      ]
+    },
+    {
+      "id": "hernia.wound",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Leave the dressing on for 48 hours and keep the area clean and dry. Steri-strips fall off in 7 to 10 days. Skin glue flakes off by itself in 7 to 14 days: don't pick or rub it.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.055", "pages": [6], "quote": "please leave your dressings on for 48 hours and keep the area clean and dry"},
+        {"document": "doc.055", "pages": [6], "quote": "Do not pick or rub it off but allow it to come away naturally."},
+        {"document": "doc.057", "pages": [4], "quote": "Do not pick at the glue as it will gently flake off after 10 to 14 days."}
+      ]
+    },
+    {
+      "id": "hernia.shower",
+      "topic": "bathing_hygiene",
+      "directive": "caution",
+      "statement": "You can shower from about 48 hours after the operation; pat the wound dry. No baths, swimming pools or hot tubs for at least two weeks.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.055", "pages": [6], "quote": "It is fine to shower starting around 48 hours after surgery but no baths, pools or hot tubs for at least two weeks."}],
+      "review_notes": ["The sources differ: shower after 24 hours (doc.057) or 48 hours (doc.055); no bath for 1 week (doc.054), 2 weeks (doc.055) or until healed (doc.056). This uses doc.055."]
+    },
+    {
+      "id": "hernia.diet",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Eat your normal diet, with plenty of fluids and high-fibre foods such as fruit and vegetables, to prevent constipation.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.055", "pages": [5], "quote": "You can resume a normal diet. Be sure to include a lot of fluids daily."},
+        {"document": "doc.056", "pages": [2], "quote": "Drink plenty of fluids, eat high fibre foods such as fruits and vegetables and if desired use a mild laxative or stool softener."}
+      ]
+    },
+    {
+      "id": "hernia.bowels",
+      "topic": "bowel_bladder",
+      "directive": "info",
+      "statement": "You should open your bowels within three days of the operation. A mild laxative or stool softener can help.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.056", "pages": [2], "quote": "You should have a bowel movement within three days after surgery."}]
+    },
+    {
+      "id": "hernia.lift.laparoscopic",
+      "topic": "lifting",
+      "directive": "dont",
+      "applies_when": {"variants_any": ["hernia.approach.laparoscopic"]},
+      "active": {"end": {"offset_days": 28}},
+      "statement": "Do not lift anything over 4.5 kg (about a 4-litre can of milk) for 4 weeks, or until your surgeon says it's fine. If lifting something hurts, stop until the discomfort has gone.",
+      "amount": {"max": 4.5, "unit": "kg", "spoken": "about four and a half kilos"},
+      "progression": "hernia.lifting",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.054", "pages": [3], "quote": "Do not lift anything over 10 pounds or 4.5 kilograms (about a gallon or a 4 liter jug of milk) for 4 to 6 weeks, or until your surgeon tells you it is OK."},
+        {"document": "doc.057", "pages": [4], "quote": "pain when you try and lift something, avoid lifting until this discomfort has fully gone."}
+      ],
+      "review_notes": ["Durations differ: 4 to 6 weeks (doc.054); 2 weeks for keyhole and 4 for open (doc.057). This uses 4 weeks for keyhole and 6 for open."]
+    },
+    {
+      "id": "hernia.lift.open",
+      "topic": "lifting",
+      "directive": "dont",
+      "applies_when": {"variants_any": ["hernia.approach.open"]},
+      "active": {"end": {"offset_days": 42}},
+      "statement": "Do not lift anything over 4.5 kg (about a 4-litre can of milk) for 6 weeks, or until your surgeon says it's fine. If lifting something hurts, stop until the discomfort has gone.",
+      "amount": {"max": 4.5, "unit": "kg", "spoken": "about four and a half kilos"},
+      "progression": "hernia.lifting",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.054", "pages": [3], "quote": "Do not lift anything over 10 pounds or 4.5 kilograms (about a gallon or a 4 liter jug of milk) for 4 to 6 weeks, or until your surgeon tells you it is OK."}],
+      "review_notes": ["See hernia.lift.laparoscopic about the differing durations."]
+    },
+    {
+      "id": "hernia.exercise",
+      "topic": "exercise_sports",
+      "directive": "dont",
+      "statement": "Avoid strenuous exercise for 4 weeks after keyhole repair, or 6 weeks after open repair. Check with your surgeon before going back to sports or other high-impact activities.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.055", "pages": [7], "quote": "Avoid strenuous exercise for four weeks for laparoscopic surgery or six weeks for open surgery."},
+        {"document": "doc.054", "pages": [3], "quote": "Check with your surgeon before returning to sports or other high-impact activities."}
+      ]
+    },
+    {
+      "id": "hernia.drive",
+      "topic": "driving",
+      "directive": "caution",
+      "statement": "Start driving again once you are free of pain and can do an emergency stop quickly and safely, usually within 1 to 2 weeks.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.057", "pages": [5], "quote": "Avoid driving until you are free of pain and feel comfortable to carry out an emergency stop quickly and safely. This is usually within 1 to 2 weeks."}]
+    },
+    {
+      "id": "hernia.drive_opioids",
+      "topic": "driving",
+      "directive": "dont",
+      "applies_when": {"prescribed_drug_classes_any": ["opioid"]},
+      "statement": "Do not drive while you are taking codeine or other opioid painkillers.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.054", "pages": [3], "quote": "Do not drive if you are taking narcotic pain medicines."},
+        {"document": "doc.055", "pages": [5], "quote": "so avoid driving while taking opioids"}
+      ]
+    },
+    {
+      "id": "hernia.work",
+      "topic": "work_school",
+      "directive": "info",
+      "statement": "A desk job can usually be resumed after a week or two. A heavy manual job usually needs about four weeks off.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.055", "pages": [7], "quote": "A desk job can usually be returned to after a week or two. A heavy manual job will require longer off work, usually around four weeks."}]
+    },
+    {
+      "id": "hernia.sex",
+      "topic": "sexual_activity",
+      "directive": "info",
+      "statement": "You can resume sexual activity when you feel ready.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.054", "pages": [3], "quote": "You may gradually resume normal activities, such as walking, driving, and sexual activity, when you are ready."}]
+    },
+    {
+      "id": "hernia.scrotal_support",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "applies_when": {"sex": ["male"]},
+      "statement": "If the scrotum is swollen or sore, well-fitting briefs or an athletic supporter give support. Ice packs, 20 minutes on and 20 minutes off, also help.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.054", "pages": [3], "quote": "Older boys and men may want to wear an athletic supporter if they have swelling or pain in the scrotum or testicles."},
+        {"document": "doc.055", "pages": [6], "quote": "Applying ice for 20 minutes on and 20 minutes off may help."}
+      ]
+    },
+    {
+      "id": "hernia.stockings",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "statement": "If you were given anti-embolism stockings, wear them until you are moving about normally.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.055", "pages": [5], "quote": "Your anti embolization stockings (TEDS) should be worn until you are fully mobile."}]
+    },
+    {
+      "id": "hernia.sun",
+      "topic": "wound_care",
+      "directive": "do",
+      "active": {"end": {"offset_days": 365}},
+      "statement": "Protect the scar from the sun for a year, so it fades better.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.054", "pages": [3], "quote": "Protect the incision area from the sun for 1 year to prevent noticeable scarring."}]
+    },
+    {
+      "id": "hernia.smoking",
+      "topic": "smoking_alcohol",
+      "directive": "do",
+      "statement": "Try to stay smoke-free after the operation.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.057", "pages": [2], "quote": "Try to stay smoke-free even after your surgery."}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "hernia.med.regular_pain_relief",
+      "directive": "do",
+      "drug_classes": ["paracetamol", "nsaid"],
+      "statement": "Take your pain relief regularly for the first 3 to 5 days, then reduce it gradually. Never take more than the daily dose on the label or prescription.",
+      "importance": "routine",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.055", "pages": [5], "quote": "You should take your pain medications regularly for 3-5 days."},
+        {"document": "doc.057", "pages": [3], "quote": "It is important to take your pain relief medicine on a regular basis for the first few days."}
+      ]
+    },
+    {
+      "id": "hernia.med.opioids",
+      "directive": "caution",
+      "drug_classes": ["opioid"],
+      "drugs": ["codeine"],
+      "statement": "Codeine and other opioids can cause drowsiness, dizziness, constipation and sickness. Use them only if you need something stronger, as little as possible, and take a mild laxative with plenty of fluids while on them.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.055", "pages": [5], "quote": "codeine is an opioid and can cause drowsiness, dizziness, light-headedness, constipation, nausea and vomiting, so avoid driving while taking opioids."},
+        {"document": "doc.055", "pages": [5], "quote": "Increased fluid intake and a mild laxative should be taken to prevent it from occurring."}
+      ]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "hernia.rf.emergency",
+      "name": "Chest pain, trouble breathing or severe abdominal pain",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "chest_pain", "op": "present"},
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "severe_abdominal_pain", "op": "present"}
+      ]},
+      "description": "Chest pain, trouble breathing, or prolonged, increasing or severe tummy pain.",
+      "lay_phrases": [{"language": "en", "phrases": ["chest hurts", "can't breathe properly", "stomach pain is very bad"]}, {"language": "hi", "phrases": ["सीने में दर्द", "सांस लेने में तकलीफ़", "पेट में तेज़ दर्द"]}],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These signs need medical care right away. Please go to the nearest hospital emergency now, or call an ambulance. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "इन संकेतों में तुरंत इलाज की ज़रूरत है। कृपया अभी नज़दीकी अस्पताल की इमरजेंसी में जाएं, या एम्बुलेंस बुलाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.056", "pages": [1], "quote": "Seek immediate medical care if you experience: prolonged, increased, or severe abdominal pain."},
+        {"document": "doc.056", "pages": [1], "quote": "Chest pain or trouble breathing"}
+      ]
+    },
+    {
+      "id": "hernia.rf.urine_retention",
+      "name": "Unable to pass urine",
+      "tier": "urgent_visit",
+      "criteria": {"all_of": [
+        {"parameter": "hours_since_last_urination", "op": "gte", "value": 8, "unit": "h"},
+        {"parameter": "difficulty_passing_urine", "op": "present"}
+      ]},
+      "description": "Unable to pass urine for eight hours and uncomfortable.",
+      "clarifying_questions": [{"ask": "When did you last pass urine?", "parameter": "hours_since_last_urination"}],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 2,
+        "contact": "nearest_emergency_department",
+        "notify_care_team": true,
+        "script": "Not being able to pass urine for eight hours needs treatment. Please go to the hospital emergency department now."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.056", "pages": [2], "quote": "Once at home, if you are unable to pass urine for eight hours and are uncomfortable, go to the emergency department."}]
+    },
+    {
+      "id": "hernia.rf.wound",
+      "name": "Wound bleeding or infection",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "wound_bleeding", "op": "present", "sustained_hours": 0.25},
+        {"parameter": "wound_redness_spreading", "op": "present"},
+        {"parameter": "wound_discharge", "op": "in", "values": ["pus", "foul_smelling"]}
+      ]},
+      "description": "Bleeding that doesn't stop after 10 minutes of firm pressure, increasing redness, warmth or swelling, or thick, yellow, green or bad-smelling drainage.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 4,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "These can be signs of a wound problem. Please contact your surgeon or doctor today."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.054", "pages": [3], "quote": "Incisions are bleeding, red or warm to the touch, or have a thick, yellow, green, or pus-like drainage"},
+        {"document": "doc.056", "pages": [1], "quote": "Pus or drainage with a foul odour from an incision site(s)"},
+        {"document": "doc.057", "pages": [3], "quote": "If the bleeding does not stop, please contact us immediately"}
+      ],
+      "review_notes": ["The sources say 'contact your surgeon' without a time frame (doc.057: 'immediately' for bleeding). 4 hours is assumed."]
+    },
+    {
+      "id": "hernia.rf.unwell",
+      "name": "Fever, persistent vomiting or other signs of being unwell",
+      "tier": "contact_doctor",
+      "active": {"start": {"offset_days": 1}},
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gte", "value": 38.3, "unit": "Cel"},
+        {"parameter": "feels_feverish", "op": "present"},
+        {"parameter": "persistent_vomiting", "op": "present", "sustained_hours": 24},
+        {"parameter": "dizziness_lightheaded", "op": "present", "sustained_hours": 72},
+        {"parameter": "severe_headache", "op": "present"},
+        {"parameter": "limb_numbness_weakness", "op": "present"},
+        {"parameter": "severe_pain", "op": "present"}
+      ]},
+      "description": "Fever of 38.3 °C (101 °F) or more, chills or shivering, vomiting for more than 24 hours, light-headedness that doesn't go away after a few days, a persistent or severe headache, new weakness, numbness or tingling in an arm or leg, or severe pain.",
+      "clarifying_questions": [{"ask": "Did you measure your temperature? What was it?", "parameter": "body_temperature"}],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 4,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Please contact your surgeon or doctor today so they can check you."
+      },
+      "worsens_to": ["hernia.rf.emergency"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.054", "pages": [3], "quote": "Chills, or fever of 101°F (38.3°C), or higher"},
+        {"document": "doc.054", "pages": [3], "quote": "Lightheadedness that does not go away after a few days"},
+        {"document": "doc.056", "pages": [1], "quote": "Nausea and vomiting lasting longer than 24 hours"},
+        {"document": "doc.056", "pages": [1], "quote": "Persistent or severe headache"},
+        {"document": "doc.056", "pages": [1], "quote": "Weakness, numbness, or tingling in your arms or legs"},
+        {"document": "doc.054", "pages": [3], "quote": "Severe pain or soreness"}
+      ],
+      "review_notes": [
+        "Fever thresholds differ: over 38 °C (doc.057), 38.3 °C (doc.054), over 38.5 °C after 48 hours (doc.055), and '101 °F or 38.9 °C' (doc.056, where the two numbers don't match). This uses 38.3 °C.",
+        "Weakness or numbness in a limb can mean a stroke. Consider an emergency tier."
+      ]
+    },
+    {
+      "id": "hernia.rf.urine_bowel_scrotum",
+      "name": "Urinary trouble, bowel changes or worsening scrotal swelling",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "difficulty_passing_urine", "op": "present"},
+        {"parameter": "hours_since_last_bowel_movement", "op": "gte", "value": 72, "unit": "h"},
+        {"parameter": "diarrhoea", "op": "present", "sustained_hours": 48},
+        {"parameter": "testicular_swelling_worsening", "op": "present"}
+      ]},
+      "description": "Trouble passing urine, no bowel movement for three days, ongoing diarrhoea, or swelling or pain in the scrotum that is getting worse.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 24,
+        "contact": "care_team",
+        "script": "Please contact your surgeon or doctor about this today or tomorrow."
+      },
+      "worsens_to": ["hernia.rf.urine_retention"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.054", "pages": [4], "quote": "Trouble urinating Swelling or pain in the testicles that is getting worse Ongoing diarrhea or constipation"},
+        {"document": "doc.056", "pages": [2], "quote": "You should have a bowel movement within three days after surgery."},
+        {"document": "doc.055", "pages": [6], "quote": "If the swelling increases, then a seroma should be considered which may need aspiration and contacting the surgeon is advised."}
+      ],
+      "review_notes": ["'Ongoing diarrhoea' has no duration in the source; 48 hours is assumed."]
+    },
+    {
+      "id": "hernia.sc.bleeding",
+      "name": "Small bleed from the wound",
+      "tier": "self_care",
+      "criteria": {"parameter": "wound_bleeding", "op": "present"},
+      "description": "Some bleeding from the wound.",
+      "action": {"kind": "self_care", "script": "Press firmly on the wound with a clean cloth or towel for ten minutes without lifting it."},
+      "self_care": ["Press firmly on the wound with a clean cloth or towel for 10 minutes"],
+      "if_no_better": {"after_hours": 0.25, "escalate_to": "hernia.rf.wound"},
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.057", "pages": [3], "quote": "If you notice any bleeding from the wound, press firmly on the area with a clean cloth or towel for 10 minutes."},
+        {"document": "doc.055", "pages": [6], "quote": "you should apply continuous pressure for about 10 minutes"}
+      ]
+    },
+    {
+      "id": "hernia.sc.shoulder_pain",
+      "name": "Gas pain after keyhole surgery",
+      "tier": "self_care",
+      "applies_when": {"variants_any": ["hernia.approach.laparoscopic"]},
+      "active": {"end": {"offset_days": 3}},
+      "criteria": {"parameter": "shoulder_tip_pain", "op": "present"},
+      "description": "Bloating, or shoulder or neck pain, in the first days after keyhole surgery, from the gas used during the operation.",
+      "action": {"kind": "self_care", "script": "Shoulder or neck pain is common for a couple of days after keyhole surgery. It comes from the gas used in the operation and passes on its own."},
+      "self_care": ["Lie down flat", "Put warmth on the shoulders or neck, not on the tummy", "Take your painkillers"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.056", "pages": [2], "quote": "It is common to experience some abdominal bloating, shoulder or neck discomfort in the first 48 hours after laparoscopic surgery."},
+        {"document": "doc.056", "pages": [2], "quote": "Lying down flat and applying warmth to the shoulders and / or neck (not abdomen) may aid in relieving any discomfort."}
+      ]
+    },
+    {
+      "id": "hernia.exp.lump_bruising",
+      "name": "Expected lump, bruising or scrotal swelling",
+      "tier": "expected",
+      "criteria": {"any_of": [
+        {"parameter": "lump_at_surgery_site", "op": "present"},
+        {"parameter": "wound_bruising", "op": "present"},
+        {"parameter": "scrotal_swelling", "op": "present"}
+      ]},
+      "description": "A firm lump at the operation site, bruising, or mild swelling of the scrotum or genitals.",
+      "action": {"kind": "reassure", "script": "A firm lump, bruising and some swelling are normal after a hernia repair and settle over a few weeks. Tell us if the swelling keeps getting bigger or more painful."},
+      "worsens_to": ["hernia.rf.urine_bowel_scrotum"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.055", "pages": [6], "quote": "It is expected that your scrotum may be slightly swollen or tender."},
+        {"document": "doc.055", "pages": [6], "quote": "Many patients will feel a firm lump and hardness around the surgery site."}
+      ]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "hernia.evt.clip_removal",
+      "type": "suture_removal",
+      "name": "Clip or stitch removal",
+      "applies_when": {"variants_any": ["hernia.closure.clips"]},
+      "due": {"start": {"offset_days": 7}, "end": {"offset_days": 14}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Clips, staples or non-dissolving stitches are removed.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.056", "pages": [2], "quote": "Clips (if present) will be removed in your surgeon or family doctor’s office."}],
+      "review_notes": ["The sources give no timing; 7 to 14 days is assumed."]
+    },
+    {
+      "id": "hernia.evt.follow_up",
+      "type": "follow_up_visit",
+      "name": "Follow-up with your surgeon",
+      "required": false,
+      "due": {"start": {"offset_days": 12}, "end": {"offset_days": 16}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "A check that the repair is healing well, if your surgeon has asked to see you.",
+      "booked_by": "patient",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.054", "pages": [3], "quote": "Usually, this visit is about 2 weeks after surgery."}],
+      "review_notes": ["doc.055 says follow-up is 'not normally required'. Marked optional."]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "hernia.ci.temp", "parameter": "body_temperature"},
+    {"id": "hernia.ci.wound_red", "parameter": "wound_redness_spreading"},
+    {"id": "hernia.ci.wound_leak", "parameter": "wound_discharge"},
+    {"id": "hernia.ci.urine", "parameter": "difficulty_passing_urine"},
+    {"id": "hernia.ci.bowels", "parameter": "hours_since_last_bowel_movement"},
+    {"id": "hernia.ci.pain", "parameter": "severe_pain"},
+    {"id": "hernia.ci.vomit", "parameter": "persistent_vomiting"},
+    {"id": "hernia.ci.scrotum", "parameter": "testicular_swelling_worsening", "applies_when": {"sex": ["male"]}}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "hernia.sched.early",
+      "phases": ["hernia.ph.first_days"],
+      "every_hours": 24,
+      "questions": ["hernia.ci.temp", "hernia.ci.wound_red", "hernia.ci.urine", "hernia.ci.bowels", "hernia.ci.pain", "hernia.ci.vomit", "hernia.ci.scrotum"],
+      "include_medication_check": true,
+      "remind_items": ["hernia.rest_walk", "hernia.med.regular_pain_relief"]
+    },
+    {
+      "id": "hernia.sched.later",
+      "phases": ["hernia.ph.healing", "hernia.ph.return"],
+      "every_hours": 120,
+      "questions": ["hernia.ci.temp", "hernia.ci.wound_red", "hernia.ci.wound_leak", "hernia.ci.pain", "hernia.ci.scrotum"],
+      "remind_items": ["hernia.lift.laparoscopic", "hernia.lift.open", "hernia.exercise"]
+    }
+  ],
+
+  "agent_instructions": [
+    "A firm lump at the repair site is normal and does not mean the hernia has come back. Reassure, unless it is growing or painful.",
+    "Ask men about scrotal swelling, and whether it is getting worse."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.054, doc.055, doc.056 and doc.057", "author": "Claude Code"}]
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.1",
+  "id": "sepsis",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "sepsis",
+    "name": "Recovery after sepsis",
+    "aliases": ["sepsis", "septicaemia", "blood infection", "सेप्सिस"],
+    "category": "medical",
+    "codes": [{"system": "icd10", "code": "A41.9", "display": "Sepsis, unspecified organism"}],
+    "summary": {
+      "text": "Sepsis is a dangerous reaction of the body's immune system to an infection. Many people recover completely, but recovery takes time, and some have ongoing effects on body and mind, called post-sepsis syndrome.",
+      "spoken": "Sepsis is a dangerous reaction of the body to an infection. Many people recover completely, but it takes time, and some people have effects on body and mind for a while."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "discharge",
+  "duration_days": 90,
+  "source_documents": ["doc.188", "doc.189", "doc.190"],
+
+  "phases": [
+    {
+      "id": "sepsis.ph.first_weeks",
+      "name": "First two weeks at home",
+      "window": {"end": {"offset_days": 14}},
+      "risk": "high",
+      "summary": "You may need help with daily activities. The risk of another infection, a blood clot, heart problems or stroke is higher in the months after sepsis.",
+      "goals": ["Build up activities slowly", "Go to your check-up 1 to 2 weeks after discharge"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.190", "pages": [2], "quote": "After sepsis, you are at higher risk of getting another infection, heart problems, blood clots, or stroke, especially in the months after discharge."}]
+    },
+    {
+      "id": "sepsis.ph.recovery",
+      "name": "Weeks 2 to 12",
+      "window": {"start": {"offset_days": 14}},
+      "risk": "moderate",
+      "summary": "About half of survivors recover fully within weeks or months. Others have post-sepsis symptoms that improve with time.",
+      "goals": ["Small weekly goals", "Seek help early for low mood or anxiety"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.189", "pages": [1], "quote": "Around half of sepsis survivors make a full recovery within a few weeks or maybe months."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "sepsis.expect",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "At home you may have breathlessness, weakness and tiredness, aches, poor sleep, dry or itchy skin, hair loss, brittle nails, weight loss, a poor appetite or food tasting different. You may also feel anxious, low, unmotivated or confused about what was real, or have flashbacks. These usually improve with time.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.188", "pages": [1], "quote": "upon returning home: Breathlessness Brittle nails Difficulty moving around Difficulty sleeping Dry and itchy skin that may peel General body pains or aches General to extreme weakness and fatigue Hair loss Weight loss, lack of appetite, food not tasting normal"},
+        {"document": "doc.188", "pages": [1], "quote": "Confusing reality (e.g., not sure what is real and what isn't) Depressed, angry, unmotivated Feeling anxious, more worried than usual Flashbacks, bad memories"}
+      ]
+    },
+    {
+      "id": "sepsis.expect.outlook",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Many people who survive sepsis recover completely and their lives return to normal. Some have longer-term effects, which generally improve with time.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.188", "pages": [2], "quote": "Many people who survive sepsis recover completely and their lives return to normal."}]
+    },
+    {
+      "id": "sepsis.activity",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Build up your activities slowly and rest when you are tired. Exercise if you feel up to it. Set small goals each week, such as having a bath, dressing yourself or walking up the stairs.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.188", "pages": [1], "quote": "Begin your rehabilitation by building up your activities slowly and rest when you are tired."},
+        {"document": "doc.188", "pages": [2], "quote": "Set small, achievable goals for yourself each week, such as taking a bath, dressing yourself or walking up the stairs"}
+      ]
+    },
+    {
+      "id": "sepsis.diet",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Eat a balanced diet to help rebuild your strength.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.188", "pages": [2], "quote": "Eat a balanced diet Exercise if you feel up to it"}]
+    },
+    {
+      "id": "sepsis.emotional",
+      "topic": "mental_wellbeing",
+      "directive": "do",
+      "statement": "Talk about your feelings with family and friends, and keep a journal of your thoughts, struggles and milestones. Ask family to fill in gaps in your memory of being ill. Learning about sepsis can help you understand what happened.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.188", "pages": [2], "quote": "Ask your family to fill in any gaps you may have in your memory about what happened to you"},
+        {"document": "doc.188", "pages": [2], "quote": "Record your thoughts, struggles and milestones in a journal"}
+      ]
+    },
+    {
+      "id": "sepsis.seek_help_early",
+      "topic": "mental_wellbeing",
+      "directive": "do",
+      "statement": "Sepsis often causes longer-term emotional effects, including stress disorders. Seek help early if you are struggling; it is easier to get support sooner.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.189", "pages": [3], "quote": "IT IS ADVISED TO SEEK HELP EARLY TO GET THE SUPPORT YOU NEED."}]
+    },
+    {
+      "id": "sepsis.medicines",
+      "topic": "medications",
+      "directive": "do",
+      "statement": "Make sure you can get and take all your usual medicines, and go through them with your care team when you go home.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.190", "pages": [2], "quote": "Make sure you can get and take all your usual medications."}]
+    },
+    {
+      "id": "sepsis.existing_conditions",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Conditions you already had, such as heart disease, kidney disease or diabetes, may get worse for a while after sepsis.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.190", "pages": [2], "quote": "disease, or diabetes, may temporarily get worse after sepsis."}]
+    },
+    {
+      "id": "sepsis.infection_again",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "statement": "Sepsis survivors are more likely to get sepsis again. If you have an infection that isn't getting better or is getting worse, act fast and get medical care straight away. Ask: could this be sepsis?",
+      "importance": "critical",
+      "mention_proactively": true,
+      "lifelong": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.188", "pages": [2], "quote": "If you or your loved one has an infection that's not getting better or is getting worse, act fast. Get medical care immediately."},
+        {"document": "doc.188", "pages": [2], "quote": "Sepsis survivors are at higher risk for getting sepsis again."}
+      ]
+    },
+    {
+      "id": "sepsis.caregivers",
+      "topic": "mental_wellbeing",
+      "directive": "info",
+      "statement": "Family members caring for someone after sepsis often feel anxious, tearful or very tired too. Carers should take time for themselves, eat and sleep well, and ask for help.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.189", "pages": [4], "quote": "It is important to take care of yourself. Take time out for yourself, talk about how you are feeling, eat well and get plenty of sleep."}]
+    },
+    {
+      "id": "sepsis.checkup_questions",
+      "topic": "follow_up_care",
+      "directive": "do",
+      "statement": "Write down questions to ask at your check-up, 1 to 2 weeks after leaving hospital.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.190", "pages": [2], "quote": "Make a list of questions to ask your provider when you go for a checkup 1-2 weeks after discharge."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "sepsis.rf.emergency",
+      "name": "Chest, breathing, heart, clot or stroke warning signs",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "chest_pain", "op": "present"},
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "racing_heart", "op": "present"},
+        {"parameter": "severe_headache", "op": "present"},
+        {"parameter": "one_sided_weakness", "op": "present"},
+        {"parameter": "face_droop", "op": "present"},
+        {"parameter": "slurred_speech", "op": "present"},
+        {"parameter": "calf_pain_or_swelling", "op": "present"}
+      ]},
+      "description": "Chest pain or pressure; shortness of breath or difficulty breathing; a fast or racing heart; a sudden severe headache; weakness on one side of the body; a drooping face; slurred speech or trouble talking; or pain, warmth and swelling in the legs.",
+      "lay_phrases": [{"language": "en", "phrases": ["chest feels tight", "can't breathe", "heart racing", "face looks crooked", "can't speak properly"]}, {"language": "hi", "phrases": ["सीने में दबाव", "सांस नहीं आ रही", "दिल तेज़ धड़क रहा", "मुंह टेढ़ा", "बोल नहीं पा रहे"]}],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These are emergency signs. Call an ambulance or go to the nearest hospital emergency right now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ये इमरजेंसी के संकेत हैं। अभी एम्बुलेंस बुलाएं या तुरंत नज़दीकी अस्पताल की इमरजेंसी में जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.190", "pages": [3], "quote": "Go to the emergency department or call 911 if you have: • Chest pain or chest pressure • Shortness of breath or difficulty breathing • Fast or racing heart rate • Sudden, severe headache • Weakness on one side of the body • Facial droop on one side of the face • Slurred speech / having trouble talking • Pain, warmth, and swelling in your legs"}],
+      "review_notes": ["doc.188 lists breathlessness as an expected recovery symptom; doc.190 treats shortness of breath as an emergency. Decide how to tell mild, improving breathlessness from new or worsening breathlessness."]
+    },
+    {
+      "id": "sepsis.rf.infection",
+      "name": "New infection, fever or confusion",
+      "tier": "urgent_visit",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gte", "value": 38, "unit": "Cel"},
+        {"parameter": "feels_feverish", "op": "present"},
+        {"parameter": "new_cough", "op": "present"},
+        {"parameter": "urination_pain_burning", "op": "present"},
+        {"parameter": "difficulty_passing_urine", "op": "present"},
+        {"parameter": "infection_site_worse", "op": "present"},
+        {"parameter": "drowsiness_or_confusion", "op": "present"}
+      ]},
+      "description": "Signs of a new infection or fever (a new cough, a new wound, pain or difficulty passing urine, or a fever that comes back), more redness, swelling or a bad smell at a known infection site, or confusion or unusual sleepiness.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 1,
+        "contact": "nearest_emergency_department",
+        "notify_care_team": true,
+        "script": "After sepsis, a new infection must be checked quickly. Please get medical help right away: go to the hospital now and say you have had sepsis before."
+      },
+      "worsens_to": ["sepsis.rf.emergency"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.190", "pages": [3], "quote": "Get medical help right away if you have: • Signs of infection or fever (new cough, new wound, new difficulty or pain while peeing, or new fever after your previous infection has gone away) • Increased redness, swelling, or a bad smell at a site of infection you already know about • Confusion or unusual sleepiness"}
+      ],
+      "review_notes": ["The fever threshold (38 °C) is not in the source.", "Confusion or unusual sleepiness may deserve the emergency tier."]
+    },
+    {
+      "id": "sepsis.rf.not_coping",
+      "name": "Not getting better or not coping",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "unable_to_cope", "op": "present"},
+        {"parameter": "post_sepsis_symptoms", "op": "present", "sustained_hours": 336}
+      ]},
+      "description": "Not getting better, still exhausted, finding it hard to cope, or recovery symptoms that persist or get worse.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 72,
+        "contact": "care_team",
+        "script": "Recovery after sepsis can be slow, and help is available. Please talk to your doctor or nurse in the next few days about how you are feeling."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.188", "pages": [2], "quote": "However, if you feel that you are not getting better, finding it difficult to cope, are continuing to be exhausted, or want more information, call a healthcare professional."},
+        {"document": "doc.189", "pages": [2], "quote": "If any of these symptoms persist or are worsening, it could be the physical or medical features of PSS. You should talk to your doctor or nurse."}
+      ],
+      "review_notes": ["'Persist' has no duration in the source; 2 weeks is assumed."]
+    },
+    {
+      "id": "sepsis.exp.recovery",
+      "name": "Post-sepsis recovery symptoms",
+      "tier": "expected",
+      "criteria": {"parameter": "post_sepsis_symptoms", "op": "present"},
+      "description": "Weakness, tiredness, aches, poor sleep, hair loss, brittle nails, dry skin, low appetite, poor concentration, anxiety or low mood after sepsis.",
+      "action": {"kind": "reassure", "script": "These changes are common after sepsis, and they usually improve with time. Rest, build up slowly, and tell us if they persist or get worse."},
+      "self_care": ["Build up activities slowly and rest when tired", "Talk about your feelings", "Keep a journal of your progress"],
+      "worsens_to": ["sepsis.rf.not_coping"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.188", "pages": [1], "quote": "General to extreme weakness and fatigue"}]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "sepsis.evt.checkup",
+      "type": "follow_up_visit",
+      "name": "Check-up after discharge",
+      "due": {"start": {"offset_days": 7}, "end": {"offset_days": 14}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Your doctor checks your recovery and answers your questions.",
+      "remind_before_hours": [48, 24],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.190", "pages": [2], "quote": "Make a list of questions to ask your provider when you go for a checkup 1-2 weeks after discharge."}]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "sepsis.ci.temp", "parameter": "body_temperature"},
+    {"id": "sepsis.ci.breathing", "parameter": "breathing_difficulty"},
+    {"id": "sepsis.ci.confusion", "parameter": "drowsiness_or_confusion"},
+    {"id": "sepsis.ci.infection_site", "parameter": "infection_site_worse"},
+    {"id": "sepsis.ci.recovery", "parameter": "post_sepsis_symptoms"},
+    {"id": "sepsis.ci.coping", "parameter": "unable_to_cope"},
+    {"id": "sepsis.ci.leg", "parameter": "calf_pain_or_swelling"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "sepsis.sched.first_weeks",
+      "phases": ["sepsis.ph.first_weeks"],
+      "every_hours": 48,
+      "questions": ["sepsis.ci.temp", "sepsis.ci.breathing", "sepsis.ci.confusion", "sepsis.ci.infection_site", "sepsis.ci.leg", "sepsis.ci.recovery"],
+      "include_medication_check": true,
+      "remind_items": ["sepsis.infection_again", "sepsis.activity"]
+    },
+    {
+      "id": "sepsis.sched.recovery",
+      "phases": ["sepsis.ph.recovery"],
+      "every_hours": 168,
+      "questions": ["sepsis.ci.temp", "sepsis.ci.recovery", "sepsis.ci.coping"],
+      "remind_items": ["sepsis.seek_help_early"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Any sign of a new infection after sepsis is urgent. Never reassure about fever, a new cough or urinary symptoms.",
+    "Ask about mood, sleep and coping as well as physical symptoms; emotional effects are common and often unspoken."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.188, doc.189 and doc.190", "author": "Claude Code"}]
+  }
+}

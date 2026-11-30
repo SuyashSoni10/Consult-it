@@ -1,0 +1,551 @@
+{
+  "schema_version": "1.1",
+  "id": "heart-attack",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "heart-attack",
+    "name": "Recovery after a heart attack",
+    "aliases": ["heart attack", "myocardial infarction", "MI", "STEMI", "NSTEMI", "दिल का दौरा", "हार्ट अटैक"],
+    "category": "medical",
+    "codes": [{"system": "icd10", "code": "I21", "display": "Acute myocardial infarction"}],
+    "summary": {
+      "text": "A heart attack happens when blood flow to part of the heart is blocked. The heart has a great capacity to heal: with medicines, a gradual return to activity and cardiac rehabilitation, most people get back to their normal activities.",
+      "spoken": "A heart attack happens when blood flow to part of the heart is blocked. The heart can heal well. With your medicines, slowly building up activity and cardiac rehab, most people get back to normal life."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "discharge",
+  "duration_days": 56,
+  "source_documents": ["doc.095", "doc.096", "doc.098", "doc.099"],
+
+  "phases": [
+    {
+      "id": "mi.ph.week_1",
+      "name": "Week 1 at home",
+      "window": {"end": {"offset_days": 7}},
+      "risk": "high",
+      "summary": "Keep the same slow routine as in hospital: light activities, short strolls and an afternoon rest.",
+      "goals": ["Get up and dressed every day", "Short strolls only", "Afternoon rest"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.098", "pages": [3], "quote": "On discharge from hospital, continue with the same routine and go at a slow pace."}]
+    },
+    {
+      "id": "mi.ph.weeks_2_4",
+      "name": "Weeks 2 to 4",
+      "window": {"start": {"offset_days": 7}, "end": {"offset_days": 28}},
+      "risk": "moderate",
+      "summary": "Build up daily walks and light jobs around the home, staying able to talk while active.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.098", "pages": [4], "quote": "Continue to increase the duration of your daily walk to 15 or 30 minutes."}]
+    },
+    {
+      "id": "mi.ph.weeks_5_8",
+      "name": "Weeks 5 to 8",
+      "window": {"start": {"offset_days": 28}},
+      "risk": "low",
+      "summary": "Recovery is almost complete. Cardiac rehab usually starts about now. Other exercise such as swimming or cycling can start gently.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.098", "pages": [4], "quote": "Your recovery period is almost complete."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "mi.expect.feelings",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Feeling tired, sad, anxious or as if you must be very careful is normal after a heart attack. These feelings go away for most people after 2 or 3 weeks; tiredness may last several weeks.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.095", "pages": [2], "quote": "You may feel sad. You may feel anxious and as though you have to be very careful about what you do. All of these feelings are normal. They go away for most people after 2 or 3 weeks."},
+        {"document": "doc.098", "pages": [4], "quote": "It is perfectly normal to feel tired when you are discharged from hospital. This may last several weeks."}
+      ]
+    },
+    {
+      "id": "mi.know_angina",
+      "topic": "self_monitoring",
+      "directive": "do",
+      "statement": "Know your angina symptoms: pressure, squeezing, burning or tightness in the chest, sometimes in the arms, shoulders, neck, jaw or back, with breathlessness, sweating or feeling sick. Know what to do when it happens, as your doctor explained.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.095", "pages": [2], "quote": "You may feel pressure, squeezing, burning, or tightness in your chest. You may also notice these symptoms in your arms, shoulders, neck, jaw, throat, or back."},
+        {"document": "doc.095", "pages": [2], "quote": "Know how to treat your chest pain when it happens."}
+      ]
+    },
+    {
+      "id": "mi.take_it_easy",
+      "topic": "sleep_rest",
+      "directive": "do",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "Take it easy for the first 4 to 6 weeks. Rest in the afternoon, go to bed early and get plenty of sleep. Get help with household chores if you can.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.095", "pages": [2], "quote": "Take it easy for the first 4 to 6 weeks after your heart attack. Avoid heavy lifting. Get some help with household chores if you can. Take 30 to 60 minutes to rest in the afternoon for first 4 to 6 weeks."}],
+      "review_notes": ["The afternoon rest is 30 to 60 minutes in doc.095 and 1 to 2 hours in doc.098."]
+    },
+    {
+      "id": "mi.talk_test",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "You should be able to talk comfortably while doing any activity, such as walking, setting the table or laundry. If you can't, stop. If any activity brings on chest pain, breathlessness or your heart attack symptoms, stop right away and tell your doctor.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.095", "pages": [2], "quote": "You should be able to talk comfortably when you are doing any activity, such as walking, setting the table, and doing laundry. If you cannot, stop the activity."},
+        {"document": "doc.099", "pages": [3], "quote": "If any activities cause chest pain, shortness of breath, or any of the symptoms you had before or during your heart attack, stop doing them right away. Tell your provider."}
+      ]
+    },
+    {
+      "id": "mi.week1",
+      "topic": "activity",
+      "directive": "do",
+      "phases": ["mi.ph.week_1"],
+      "statement": "In the first week: get up and dressed every day, do light activities like reading or TV, simple jobs like laying the table or making tea, and take short strolls of only a few minutes. You may use the stairs, but avoid unnecessary trips.",
+      "progression": "mi.walking",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [3], "quote": "Take a gentle stroll around the garden or a very short walk of no more than a few minutes."},
+        {"document": "doc.098", "pages": [3], "quote": "You may use the stairs at home but try to avoid unnecessary trips."}
+      ]
+    },
+    {
+      "id": "mi.week1_avoid",
+      "topic": "household_work",
+      "directive": "dont",
+      "phases": ["mi.ph.week_1"],
+      "statement": "In the first week don't drive, garden, play sport, sweep or make beds, lift, push or pull heavy things, stand for long, or do anything that makes you breathless.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.098", "pages": [3], "quote": "sports • vacuum or make beds • lift, push or drag heavy objects • stand for long periods • carry out any activity that makes you short of breath • bathe for two days if you have a groin wound"}],
+      "review_notes": ["doc.099 says making the bed is fine by the end of week two; doc.098 says no bed-making in week one. These agree if read by week."]
+    },
+    {
+      "id": "mi.walking_progression",
+      "topic": "activity",
+      "directive": "do",
+      "phases": ["mi.ph.weeks_2_4"],
+      "statement": "Walk every day on flat ground, at a gentle pace. Start at about 5 minutes and add about 5 minutes each week: 10 minutes in week 2, 15 in week 3, 20 in week 4, up to about 30 by week 6. Don't walk within an hour of a meal or in bitterly cold weather.",
+      "progression": "mi.walking",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.099", "pages": [2], "quote": "Week 1: about 5 minutes at a time Week 2: about 10 minutes at a time Week 3: about 15 minutes at a time Week 4: about 20 minutes at a time Week 5: about 25 minutes at a time Week 6: about 30 minutes at a time"},
+        {"document": "doc.098", "pages": [3], "quote": "Start by walking for five minutes and build up to ten minutes by the end of the week, preferably on flat ground and not within one hour of eating a meal."}
+      ]
+    },
+    {
+      "id": "mi.housework_progression",
+      "topic": "household_work",
+      "directive": "caution",
+      "phases": ["mi.ph.weeks_2_4", "mi.ph.weeks_5_8"],
+      "statement": "Build up housework slowly: light cooking and washing up in week one; light housework such as making the bed by week two; after four weeks, short spells of ironing, light shopping without heavy bags, and light gardening. Don't lift heavy things like a full bucket of water.",
+      "progression": "mi.housework",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.099", "pages": [2], "quote": "You may be able to cook light meals by the end of your first week. You can wash dishes or set the table if you feel up to it. By the end of the second week you may start doing very light housework, such as making your bed."},
+        {"document": "doc.099", "pages": [3], "quote": "Iron -- start with only 5 or 10 minutes at a time Shop, but do not carry heavy bags or walk too far Do short periods of light yard work"},
+        {"document": "doc.099", "pages": [3], "quote": "Try not to lift or carry anything that is heavy, such as a vacuum cleaner or pail of water."}
+      ]
+    },
+    {
+      "id": "mi.no_strenuous",
+      "topic": "exercise_sports",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 28}},
+      "statement": "Until about four weeks: no digging, running, active sports, climbing ladders or heavy DIY. Don't change the exercise plan your doctor gave you without asking.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [4], "quote": "dig the garden or mow the lawn • run or play active sports • undertake strenuous or heavy DIY (including climbing ladders or decorating)"},
+        {"document": "doc.095", "pages": [2], "quote": "Do not change your exercise plan before talking with your provider."}
+      ]
+    },
+    {
+      "id": "mi.later_exercise",
+      "topic": "exercise_sports",
+      "directive": "caution",
+      "phases": ["mi.ph.weeks_5_8"],
+      "statement": "From about five to six weeks, if your daily walk causes no chest pain, you can start swimming, cycling or golf, slowly and building up. Avoid very cold or very hot water and weather. Once recovered, aim for 20 to 30 minutes of moderate exercise five times a week.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [4], "quote": "you may wish to start another form of exercise such as swimming, golf or cycling. Always start slowly and build up gradually."},
+        {"document": "doc.099", "pages": [2], "quote": "After 6 weeks, you may be able to start swimming, but stay out of very cold or very hot water."},
+        {"document": "doc.098", "pages": [7], "quote": "Once fully recovered you should aim for 20-30 minutes of moderate exercise, five times a week."}
+      ]
+    },
+    {
+      "id": "mi.bathing",
+      "topic": "bathing_hygiene",
+      "directive": "do",
+      "phases": ["mi.ph.week_1"],
+      "statement": "Take a shower rather than a bath if possible; if you bathe, use warm, not hot, water. If you have a wound in the groin from the angiogram, don't have a bath for two days, and look after the puncture site as you were shown.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [3], "quote": "If possible take a shower rather than a bath. If you have to bathe, ensure the water is warm, not hot."},
+        {"document": "doc.095", "pages": [2], "quote": "If you had angiography, follow your provider's instructions to care for the puncture site."}
+      ]
+    },
+    {
+      "id": "mi.driving",
+      "topic": "driving",
+      "directive": "dont",
+      "statement": "Don't drive until your doctor says you can, usually between one and four weeks depending on your treatment.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.098", "pages": [4], "quote": "you will not be able to drive for between one to four weeks, depending on the type of treatment you have had"}]
+    },
+    {
+      "id": "mi.work",
+      "topic": "work_school",
+      "directive": "info",
+      "statement": "Expect at least a week off work; many people return after four to six weeks, depending on recovery and the type of work. A gradual return can help.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.095", "pages": [2], "quote": "Expect to be away from work for at least a week."},
+        {"document": "doc.098", "pages": [4], "quote": "You may be able to return to work four to six weeks after your heart attack."}
+      ]
+    },
+    {
+      "id": "mi.sex",
+      "topic": "sexual_activity",
+      "directive": "caution",
+      "statement": "Most people can return to sex after a heart attack; it is as safe as other similar activity. Ask your doctor when it's fine to start again. Some heart medicines can cause erection problems; tell your doctor rather than stopping them.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [5], "quote": "Most people can return to having sex after a heart attack."},
+        {"document": "doc.098", "pages": [5], "quote": "some drugs prescribed for heart disease can cause impotence. If this happens, talk to your GP."}
+      ]
+    },
+    {
+      "id": "mi.alcohol",
+      "topic": "smoking_alcohol",
+      "directive": "caution",
+      "statement": "Don't drink any alcohol for at least 2 weeks. After that, ask your doctor; if you drink, keep within the limits and have at least two alcohol-free days a week.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.095", "pages": [3], "quote": "Do not drink any alcohol for at least 2 weeks."},
+        {"document": "doc.098", "pages": [6], "quote": "Have at least two alcohol-free days a week."}
+      ]
+    },
+    {
+      "id": "mi.smoking",
+      "topic": "smoking_alcohol",
+      "directive": "dont",
+      "lifelong": true,
+      "statement": "Don't smoke: there is no safe amount, and it greatly increases the chance of stents blocking. Don't let anyone smoke in your home.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [5], "quote": "Do not smoke. There is no safe amount."},
+        {"document": "doc.095", "pages": [3], "quote": "Do not let anybody smoke in your home, since second-hand smoke can harm you."}
+      ]
+    },
+    {
+      "id": "mi.diet",
+      "topic": "diet",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "Eat for your heart: at least five portions of fruit and vegetables a day, wholegrains and fibre, less saturated fat (use vegetable oils instead of ghee or butter), low-fat dairy, and less salt in cooking and at the table. Grill, steam or bake instead of frying, and avoid fast food.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [6], "quote": "Aim to eat at least five portions of a variety of fruit and vegetables every day."},
+        {"document": "doc.098", "pages": [6], "quote": "Grill, steam, microwave or bake. Avoid frying."},
+        {"document": "doc.098", "pages": [6], "quote": "Limit the quantity of salt you eat by using less both while cooking and at the table."},
+        {"document": "doc.095", "pages": [3], "quote": "Avoid salty foods. Stay away from fast food restaurants."}
+      ],
+      "review_notes": ["'Ghee' was added for Indian diets. doc.098 also recommends oily fish 2 to 4 times a week, omitted here as it doesn't suit vegetarians; the agent may mention it to non-vegetarians."]
+    },
+    {
+      "id": "mi.targets",
+      "topic": "self_monitoring",
+      "directive": "info",
+      "lifelong": true,
+      "statement": "Aim to keep your total cholesterol below 4 mmol/L and your blood pressure below 140/90. If you have diabetes, keep your sugar, cholesterol and blood pressure controlled.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.098", "pages": [3], "quote": "Keep your total cholesterol level below 4 mmol/L • Keep your blood pressure below 140/90 mmHg"}]
+    },
+    {
+      "id": "mi.travel",
+      "topic": "travel",
+      "directive": "caution",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "Stay in familiar surroundings for the first four to six weeks. If you must travel, stop at least every two hours on long car journeys and get help with luggage. Talk to your doctor before flying.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [8], "quote": "Make frequent stops on long car journeys, at least every two hours. Please remember to get help with your luggage."},
+        {"document": "doc.098", "pages": [8], "quote": "Travel by most airlines is permitted ten days following a heart attack"}
+      ]
+    },
+    {
+      "id": "mi.mood",
+      "topic": "mental_wellbeing",
+      "directive": "do",
+      "statement": "Worry, fear and mild low mood are common. Talking with those close to you helps. If you feel depressed or very anxious, tell your doctor: depression can slow your recovery and it can be treated.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.098", "pages": [4], "quote": "If you feel you are depressed, speak to your GP or cardiac rehabilitation nurse."}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "mi.med.never_stop",
+      "directive": "do",
+      "drug_classes": ["antiplatelet", "salicylate", "beta_blocker", "ace_inhibitor_arb", "statin", "nitrate"],
+      "statement": "Take your heart medicines exactly as prescribed and never stop them suddenly. Make sure you never run out. Before any operation or dental treatment, ask your heart doctor before stopping your blood-thinning (antiplatelet) tablets, even for a short time.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.095", "pages": [4], "quote": "Do not suddenly stop taking these medicines for your heart."},
+        {"document": "doc.098", "pages": [5], "quote": "Plan ahead and make sure you have an adequate supply of medication at all times."},
+        {"document": "doc.098", "pages": [5], "quote": "If you are due to have a procedure (such as a medical or dental operation), seek advice from your specialist heart doctor (cardiologist) before you stop taking anti-platelet drugs"}
+      ]
+    },
+    {
+      "id": "mi.med.nothing_new",
+      "directive": "dont",
+      "statement": "Don't take any other medicines or herbal supplements without asking your doctor first. Take your medicines with water, not grapefruit juice.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.095", "pages": [3], "quote": "Do not take any other medicines or herbal supplements without asking your provider first if they are safe for you. Take your medicines with water. Do not take them with grapefruit juice"}]
+    },
+    {
+      "id": "mi.med.no_erection_drugs",
+      "directive": "dont",
+      "drug_classes": ["pde5_inhibitor"],
+      "drugs": ["sildenafil", "tadalafil", "vardenafil"],
+      "statement": "Don't take sildenafil (Viagra), tadalafil, vardenafil or any herbal remedy for erection problems without checking with your doctor first.",
+      "rationale": "They can be dangerous with heart medicines such as nitrate sprays and tablets.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.095", "pages": [2], "quote": "Do not take Viagra, Levitra, Cialis or any herbal remedy for erection problems without checking with your provider first."}],
+      "review_notes": ["The rationale about nitrates is general medical knowledge, not in the source."]
+    },
+    {
+      "id": "mi.med.statin_evening",
+      "directive": "info",
+      "drug_classes": ["statin"],
+      "statement": "Statins are usually taken in the evening, when the body makes more cholesterol.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.098", "pages": [5], "quote": "More cholesterol is produced in the evening which is why statins should be taken at this time."}],
+      "review_notes": ["Follow the prescription label; some statins work at any time of day."]
+    },
+    {
+      "id": "mi.med.warfarin",
+      "directive": "do",
+      "applies_when": {"prescribed_drug_classes_any": ["anticoagulant"]},
+      "drug_classes": ["anticoagulant"],
+      "statement": "If you take warfarin, you need regular blood tests to check the dose is right.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.095", "pages": [4], "quote": "you may need to have extra blood tests on a regular basis to make sure your dose is correct"}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "mi.rf.heart_attack",
+      "name": "Possible heart attack",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "chest_pain", "op": "present", "sustained_hours": 0.25},
+        {"all_of": [
+          {"parameter": "chest_pain", "op": "present"},
+          {"any_of": [
+            {"parameter": "chest_pain_spreading", "op": "present"},
+            {"parameter": "breathing_difficulty", "op": "present"},
+            {"parameter": "cold_sweat", "op": "present"},
+            {"parameter": "nausea", "op": "present"}
+          ]}
+        ]},
+        {"parameter": "blue_lips_or_fingertips", "op": "present"},
+        {"parameter": "collapse", "op": "present"}
+      ]},
+      "description": "Chest discomfort lasting more than 15 minutes that rest doesn't relieve; tight, squeezing chest pain, or pain spreading to the arms, neck or jaw, especially with breathlessness, sweating or feeling sick; severe difficulty breathing; pale, blue or grey lips or skin; or someone collapsing.",
+      "lay_phrases": [{"language": "en", "phrases": ["chest feels crushed", "pain going down my arm", "can't get my words out", "he's collapsed"]}, {"language": "hi", "phrases": ["सीने में भारीपन", "दर्द बाएं हाथ में जा रहा", "पसीना आ रहा", "बेहोश हो गए"]}],
+      "clarifying_questions": [{"ask": "How long has the chest pain lasted? Did it go away when you rested?"}],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "This could be another heart attack. Call an ambulance now. Do not drive yourself. Sit down with your back supported. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "यह फिर से दिल का दौरा हो सकता है। अभी एम्बुलेंस बुलाएं। ख़ुद गाड़ी चलाकर न जाएं। पीठ को सहारा देकर बैठ जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "self_care": [
+        "Sit down on the floor or a chair, knees bent and back supported",
+        "Chew an aspirin (300 mg) if you have one and are not allergic to aspirin",
+        "Use your GTN spray if you have angina",
+        "If the person stops responding and breathing, start CPR"
+      ],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [3], "quote": "If at any point you experience chest discomfort lasting for more than 15 minutes, which is not relieved by resting or is associated with feeling unwell, you should telephone 999 for the ambulance service."},
+        {"document": "doc.096", "pages": [1], "quote": "you have chest pain that feels tight or like squeezing on your chest you have chest pain that's spreading to your arms, neck or jaw"},
+        {"document": "doc.096", "pages": [2], "quote": "Take aspirin (300mg) if you have any – do not give aspirin to someone who has an aspirin allergy."},
+        {"document": "doc.096", "pages": [2], "quote": "Sit and rest on the floor in a comfortable position, with your knees bent and your back supported."}
+      ],
+      "review_notes": ["Confirm that the agent should advise chewing 300 mg aspirin while waiting (doc.096). Patients already on antiplatelets may be told otherwise."]
+    },
+    {
+      "id": "mi.sc.angina",
+      "name": "Angina episode",
+      "tier": "self_care",
+      "criteria": {"parameter": "chest_pain", "op": "present"},
+      "description": "Chest pain or tightness that comes on with activity, cold or stress.",
+      "action": {"kind": "self_care", "script": "Stop what you are doing and sit down to rest. If you have a GTN spray, use it as you were shown. If the pain is not gone within fifteen minutes, call an ambulance."},
+      "self_care": ["Stop and rest straight away", "Use your GTN spray or tablet as prescribed", "If the pain goes within a few minutes, tell your doctor about it"],
+      "if_no_better": {"after_hours": 0.25, "escalate_to": "mi.rf.heart_attack"},
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [3], "quote": "If you develop any chest pain while performing the activities on the opposite page, it is very important to stop and rest. If the pain subsides within a few minutes, contact your GP's surgery for advice."},
+        {"document": "doc.096", "pages": [2], "quote": "If you have angina, take your glyceryl trinitrate (GTN) spray if you have it with you."}
+      ]
+    },
+    {
+      "id": "mi.rf.angina_worsening",
+      "name": "Angina getting worse",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "angina_worsening", "op": "present"},
+        {"parameter": "breathless_on_activity_worse", "op": "present"},
+        {"all_of": [
+          {"parameter": "chest_pain", "op": "present"},
+          {"any_of": [
+            {"parameter": "racing_heart", "op": "present"},
+            {"parameter": "pulse_irregular", "op": "present"}
+          ]}
+        ]},
+        {"parameter": "dizziness_lightheaded", "op": "present"},
+        {"parameter": "limb_numbness_weakness", "op": "present"}
+      ]},
+      "description": "Angina that is stronger, comes more often, lasts longer, happens at rest or isn't helped by your medicine as well as before; suddenly more breathless than usual; chest pain with a racing, slow or fluttering heartbeat; light-headedness; or numbness in the arms.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 4,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Changes in your angina may mean your heart needs checking. Please call your doctor today, within the next few hours."
+      },
+      "worsens_to": ["mi.rf.heart_attack"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.095", "pages": [4], "quote": "Contact your provider if your angina: Becomes stronger Happens more often Lasts longer Occurs when you are not active or when you are resting Medicines do not help ease your symptoms as well as they used to"},
+        {"document": "doc.096", "pages": [2], "quote": "you're suddenly more short of breath than usual you have chest pain and you feel sick or are being sick you have chest pain and you feel like your heart is racing, going too slowly, skipping a beat or have a fluttering feeling in your chest Call NHS 111 if:"},
+        {"document": "doc.095", "pages": [4], "quote": "Gas pains or indigestion Numbness in your arms Sweaty, or if you lose color Lightheaded"}
+      ],
+      "review_notes": ["Numbness in an arm can also mean a stroke; the stroke plan treats one-sided weakness as an emergency."]
+    },
+    {
+      "id": "mi.rf.low_mood",
+      "name": "Low mood or anxiety that doesn't lift",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "low_mood", "op": "present", "sustained_hours": 504},
+        {"parameter": "unable_to_cope", "op": "present"}
+      ]},
+      "description": "Low mood or anxiety lasting more than 3 weeks, or feeling unable to cope.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 72,
+        "contact": "care_team",
+        "script": "Low mood after a heart attack is common and can be treated, and treating it helps your recovery. Please talk to your doctor or cardiac rehab nurse about it."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [4], "quote": "If you feel you are depressed, speak to your GP or cardiac rehabilitation nurse."},
+        {"document": "doc.095", "pages": [2], "quote": "They go away for most people after 2 or 3 weeks."}
+      ]
+    },
+    {
+      "id": "mi.exp.tired_low",
+      "name": "Expected tiredness and worry",
+      "tier": "expected",
+      "phases": ["mi.ph.week_1", "mi.ph.weeks_2_4"],
+      "criteria": {"any_of": [
+        {"parameter": "fatigue", "op": "present"},
+        {"parameter": "low_mood", "op": "present"}
+      ]},
+      "description": "Tiredness, sadness or anxiety in the first weeks.",
+      "action": {"kind": "reassure", "script": "Feeling tired, low or worried after a heart attack is normal. For most people it eases after two or three weeks. Tell us if it doesn't."},
+      "worsens_to": ["mi.rf.low_mood"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.095", "pages": [2], "quote": "All of these feelings are normal. They go away for most people after 2 or 3 weeks."}]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "mi.evt.cardiac_rehab",
+      "type": "rehabilitation",
+      "name": "Cardiac rehabilitation programme",
+      "due": {"start": {"offset_days": 21}, "end": {"offset_days": 42}},
+      "recurrence": {"every_hours": 84, "max_occurrences": 12},
+      "location": "clinic",
+      "performed_by": "physiotherapist",
+      "purpose": "Supervised exercise, education and support to rebuild fitness and confidence. Usually one or two sessions a week for about six weeks.",
+      "booked_by": "hospital",
+      "chase_if_unbooked_by": {"offset_days": 35},
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.098", "pages": [8], "quote": "You should be invited to a cardiac rehabilitation programme, which usually starts about four weeks after you have left hospital."},
+        {"document": "doc.098", "pages": [8], "quote": "Your programme will usually require you to attend one session lasting one to two hours, once or twice a week for roughly six weeks."}
+      ],
+      "review_notes": ["The 'chase if not booked by day 35' rule is an assumption."]
+    },
+    {
+      "id": "mi.evt.cholesterol",
+      "type": "lab_test",
+      "name": "Cholesterol check",
+      "due": {"start": {"offset_days": 60}, "end": {"offset_days": 90}},
+      "location": "lab",
+      "performed_by": "lab",
+      "purpose": "Checks whether your cholesterol has reached the target of below 4 mmol/L.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.098", "pages": [6], "quote": "Ask your GP to check your cholesterol level two to three months after a heart attack."}]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "mi.ci.chest_pain", "parameter": "chest_pain"},
+    {"id": "mi.ci.angina", "parameter": "angina_worsening"},
+    {"id": "mi.ci.breathless", "parameter": "breathless_on_activity_worse"},
+    {"id": "mi.ci.dizzy", "parameter": "dizziness_lightheaded"},
+    {"id": "mi.ci.pulse", "parameter": "heart_rate", "required": false},
+    {"id": "mi.ci.bp", "parameter": "systolic_bp", "required": false},
+    {"id": "mi.ci.mood", "parameter": "low_mood"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "mi.sched.early",
+      "phases": ["mi.ph.week_1", "mi.ph.weeks_2_4"],
+      "every_hours": 48,
+      "questions": ["mi.ci.chest_pain", "mi.ci.angina", "mi.ci.breathless", "mi.ci.dizzy", "mi.ci.pulse", "mi.ci.mood"],
+      "include_medication_check": true,
+      "remind_items": ["mi.talk_test", "mi.med.never_stop", "mi.smoking"]
+    },
+    {
+      "id": "mi.sched.later",
+      "phases": ["mi.ph.weeks_5_8"],
+      "every_hours": 168,
+      "questions": ["mi.ci.chest_pain", "mi.ci.angina", "mi.ci.bp", "mi.ci.mood"],
+      "include_medication_check": true,
+      "remind_items": ["mi.later_exercise", "mi.diet"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Chest pain that hasn't settled within 15 minutes of rest, or comes with breathlessness, sweating or sickness, is an emergency. Never wait for the call to finish first.",
+    "Never suggest stopping antiplatelet tablets, even before dental work; refer to the heart doctor."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.095, doc.096, doc.098 and doc.099", "author": "Claude Code"}]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "pcp-pt-20481-cs",
+  "patient_id": "PT-20481",
+  "template_id": "caesarean-section",
+  "template_version": 1,
+  "status": "active",
+  "episode": {
+    "diagnosis": "Term pregnancy, failure to progress in labour",
+    "procedure": "Emergency lower segment caesarean section, skin closed with staples",
+    "hospital": "Example Hospital",
+    "treating_doctor": "Dr. Example (Obstetrics)"
+  },
+  "anchors": [
+    {"event": "procedure", "at": "2026-11-20T10:30:00+05:30"},
+    {"event": "discharge", "at": "2026-11-23T12:00:00+05:30"}
+  ],
+  "variants": [
+    {"group": "cs.urgency", "options": ["cs.urgency.emergency"]},
+    {"group": "cs.closure", "options": ["cs.closure.staples"]}
+  ],
+  "baselines": [
+    {"parameter": "body_weight", "value": 68.5, "unit": "kg", "measured_at": "2026-11-23T08:00:00+05:30", "note": "Weight at discharge"}
+  ],
+  "prescriptions": [
+    {
+      "id": "rx.paracetamol",
+      "name": "Paracetamol 500 mg",
+      "generic_name": "paracetamol",
+      "drug_class": "paracetamol",
+      "purpose": "For pain from the operation wound.",
+      "dose": "2 tablets (1 g)",
+      "schedule": {"every_hours": 6, "as_needed": true, "max_doses_per_day": 4, "food": "after_food"},
+      "start_date": "2026-11-23",
+      "duration_days": 7,
+      "missed_dose": "It is only for pain. Take it when you need it, but never more than 4 times in 24 hours.",
+      "track_adherence": false
+    },
+    {
+      "id": "rx.enoxaparin",
+      "name": "Enoxaparin 40 mg injection",
+      "generic_name": "enoxaparin",
+      "drug_class": "anticoagulant",
+      "purpose": {"text": "Prevents blood clots in the legs and lungs after the operation.", "translations": [{"language": "hi", "text": "ऑपरेशन के बाद पैरों और फेफड़ों में खून के थक्के बनने से रोकता है।"}]},
+      "dose": "40 mg",
+      "route": "injection_subcutaneous",
+      "schedule": {"times": ["18:00"]},
+      "start_date": "2026-11-20",
+      "duration_days": 10,
+      "missed_dose": "If you miss an injection, take it as soon as you remember the same day. If it is already the next day, skip it and call your care team. Never take two at once.",
+      "side_effects_to_report": ["Bleeding that won't stop, or large bruises", "Blood in urine or black stools"]
+    }
+  ],
+  "overrides": [
+    {
+      "id": "ovr.shower_after_review",
+      "action": "replace",
+      "target": "cs.bath.shower",
+      "guidance": {
+        "id": "cs.bath.shower",
+        "topic": "bathing_hygiene",
+        "directive": "dont",
+        "active": {"end": {"offset_days": 6}},
+        "statement": "Keep your waterproof dressing on and don't shower until your wound check. Wash with a cloth instead.",
+        "importance": "important",
+        "origin": "clinician",
+        "reviewed": true
+      },
+      "reason": "Staples with a waterproof dressing that stays on until the wound review.",
+      "authorized_by": "Dr. Example (Obstetrics)",
+      "authorized_at": "2026-11-23T11:00:00+05:30"
+    },
+    {
+      "id": "ovr.bp_headache",
+      "action": "replace",
+      "target": "cs.rf.preeclampsia",
+      "symptom_rule": {
+        "id": "cs.rf.preeclampsia",
+        "name": "Postpartum pre-eclampsia (known hypertension)",
+        "tier": "emergency",
+        "criteria": {"any_of": [
+          {"parameter": "severe_headache_or_vision_changes", "op": "present"},
+          {"parameter": "breathing_difficulty", "op": "present"}
+        ]},
+        "description": "A severe headache, vision changes or breathlessness. You have high blood pressure, so these need checking straight away.",
+        "action": {
+          "kind": "go_to_emergency",
+          "within_hours": 0,
+          "contact": "nearest_emergency_department",
+          "speak_verbatim": true,
+          "notify_care_team": true,
+          "script": "With your blood pressure history, these signs need checking right away. Please go to the nearest hospital emergency now. Your care team is being informed."
+        },
+        "origin": "clinician",
+        "reviewed": true
+      },
+      "reason": "Pre-existing hypertension: widen the pre-eclampsia criteria.",
+      "authorized_by": "Dr. Example (Obstetrics)",
+      "authorized_at": "2026-11-23T11:00:00+05:30"
+    }
+  ],
+  "contacts": [
+    {"role": "care_team", "name": "Maternity ward nurse line", "phone": "+91 00000 00000", "available": "24x7"},
+    {"role": "nearest_emergency_department", "name": "Example Hospital Emergency", "phone": "+91 00000 00001", "available": "24x7"}
+  ],
+  "clinician_notes": ["Staples to be removed at the clinic on day 7 to 10."]
+}

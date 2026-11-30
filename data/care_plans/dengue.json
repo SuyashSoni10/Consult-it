@@ -1,0 +1,563 @@
+{
+  "schema_version": "1.1",
+  "id": "dengue",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "dengue",
+    "name": "Dengue (home care)",
+    "aliases": ["dengue", "dengue fever", "breakbone fever", "डेंगू"],
+    "category": "infectious_disease",
+    "codes": [{"system": "icd10", "code": "A90", "display": "Dengue fever [classical dengue]"}],
+    "summary": {
+      "text": "Dengue is a viral illness spread by mosquitoes. The fever usually lasts 2 to 7 days. Most people recover at home, but dengue can become serious quickly, especially around the time the fever goes down.",
+      "spoken": "Dengue is a virus spread by mosquitoes. The fever usually lasts two to seven days. Most people get better at home, but it can become serious quickly, especially when the fever starts going down."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "symptom_onset",
+  "duration_days": 14,
+  "source_documents": ["doc.164", "doc.163", "doc.162"],
+
+  "milestones": [
+    {
+      "id": "den.ms.fever_free_48h",
+      "name": "No fever for 48 hours",
+      "description": "Temperature below 100 °F (37.8 °C) for 48 hours in a row.",
+      "confirmation": "computed",
+      "criteria": {"parameter": "body_temperature", "op": "lt", "value": 100, "unit": "[degF]", "sustained_hours": 48},
+      "origin": "extracted",
+      "provenance": [{"document": "doc.162", "pages": [1], "quote": "No fever for 48 hours"}],
+      "review_notes": ["The 100 °F fever threshold comes from doc.163; doc.162 does not define fever."]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "den.ph.febrile",
+      "name": "Fever phase",
+      "window": {"end": {"offset_days": 3}},
+      "risk": "moderate",
+      "summary": "Fever with headache, body and joint pain, and tiredness. This usually lasts 2 to 7 days.",
+      "goals": ["Drink plenty of fluids", "Rest", "Use paracetamol only for fever and pain"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.164", "pages": [2], "quote": "acute febrile illness of 2-7 days duration"}]
+    },
+    {
+      "id": "den.ph.critical",
+      "name": "Critical phase",
+      "window": {"start": {"offset_days": 3}, "end": {"milestone": "den.ms.fever_free_48h"}},
+      "risk": "high",
+      "summary": "Complications usually appear between day 3 and day 5 of the illness, around the time the fever comes down. Keep watching closely until there has been no fever for two full days.",
+      "goals": ["Keep drinking fluids even if you feel better", "Check for warning signs every day", "Go for the daily check-up and blood test"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [4], "quote": "The complications associated with Dengue Fever/Dengue Haemorrhagic Fever usually appear between the third and fifth day of illness"},
+        {"document": "doc.163", "pages": [56], "quote": "The critical period of dengue fever refers to the period of plasma leakage which starts around the time from febrile to afebrile phase."}
+      ],
+      "review_notes": ["Start (day 3) is from doc.164; the end at 48 hours fever-free follows doc.164's 'watch for two days after fever disappears' and doc.162's discharge criteria. Confirm."]
+    },
+    {
+      "id": "den.ph.recovery",
+      "name": "Recovery",
+      "window": {"start": {"milestone": "den.ms.fever_free_48h"}},
+      "risk": "low",
+      "summary": "Appetite comes back. Tiredness, and sometimes low mood, can last for a while after dengue.",
+      "goals": ["Build up activity slowly", "Report low mood that does not lift"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.164", "pages": [2], "quote": "recovery may be associated with prolonged fatigue and depression"}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "den.watch",
+      "topic": "self_monitoring",
+      "directive": "do",
+      "statement": {
+        "text": "Dengue can become serious quickly. Watch yourself, or the patient, carefully every day, and keep watching for two more days after the fever has gone.",
+        "spoken": "Dengue can become serious quickly. Watch carefully every day, and keep watching for two more days after the fever goes."
+      },
+      "rationale": "Complications usually appear between the third and fifth day of illness, often just as the fever comes down.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [4], "quote": "watch the patient for two days even after fever disappears"},
+        {"document": "doc.164", "pages": [4], "quote": "this disease can rapidly become very serious and lead to a medical emergency"}
+      ]
+    },
+    {
+      "id": "den.fluids",
+      "topic": "hydration",
+      "directive": "do",
+      "phases": ["den.ph.febrile", "den.ph.critical"],
+      "statement": {
+        "text": "Drink large amounts of fluids: water, ORS, coconut water, soup, milk and juice.",
+        "spoken": "Drink plenty of fluids all through the day. Water, ORS, coconut water, soup, milk and juice all help."
+      },
+      "examples": ["Water", "ORS", "Coconut water", "Soup", "Milk", "Fruit juice"],
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [4], "quote": "Give large amounts of fluids (water, soup, milk, juice) along with the patients normal diet"},
+        {"document": "doc.163", "pages": [56], "quote": "Advice to consume adequate oral fluids (ORS/Coconut juice), avoid carbonated drinks"}
+      ],
+      "review_notes": ["Neither source gives an amount. Add a daily target (and a different one for heart or kidney patients) if wanted."]
+    },
+    {
+      "id": "den.no_fizzy_drinks",
+      "topic": "hydration",
+      "directive": "dont",
+      "statement": "Avoid fizzy (carbonated) drinks.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.163", "pages": [56], "quote": "Advice to consume adequate oral fluids (ORS/Coconut juice), avoid carbonated drinks"}]
+    },
+    {
+      "id": "den.diet",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Keep eating your normal diet, along with the extra fluids.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.164", "pages": [4], "quote": "Give large amounts of fluids (water, soup, milk, juice) along with the patients normal diet"}]
+    },
+    {
+      "id": "den.rest",
+      "topic": "sleep_rest",
+      "directive": "do",
+      "phases": ["den.ph.febrile", "den.ph.critical"],
+      "statement": "Take complete bed rest while you have fever and during the critical days.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [4], "quote": "The patient should take complete rest"},
+        {"document": "doc.163", "pages": [56], "quote": "Patient need to take adequate bed rest."}
+      ]
+    },
+    {
+      "id": "den.fever_bath",
+      "topic": "bathing_hygiene",
+      "directive": "info",
+      "statement": "For adults with a high fever that does not come down with paracetamol, a lukewarm shower or bath can help.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.163", "pages": [56], "quote": "A lukewarm shower or bath is recommended for adults in case of high grade fever not responding to paracetamol."}]
+    },
+    {
+      "id": "den.mosquito_protection",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "statement": "Protect yourself and your family from mosquito bites, for example with a mosquito net or repellent.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.163", "pages": [80], "quote": "personal protection measures against mosquito bite"}],
+      "review_notes": ["The examples (net, repellent) were added; the source only says 'personal protection measures'."]
+    },
+    {
+      "id": "den.breeding_sites",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "statement": "Find and empty places where mosquitoes breed, such as stored water, coolers, pots and tyres.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.163", "pages": [80], "quote": "Common breeding sites of Aedes mosquitoes and adoption of strategy of search and destroy the breeding sites."}],
+      "review_notes": ["The examples of breeding sites were added; the source does not list them."]
+    },
+    {
+      "id": "den.follow_up",
+      "topic": "follow_up_care",
+      "directive": "do",
+      "phases": ["den.ph.febrile", "den.ph.critical"],
+      "statement": "Go back to the doctor for a check-up every day, including a blood test for platelets, until you are told it is no longer needed.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.163", "pages": [78], "quote": "Patient should be advised to come for follow-up after 24h for evaluation."},
+        {"document": "doc.162", "pages": [1], "quote": "Daily monitoring: clinical, PCV, platelets"}
+      ]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "den.med.no_nsaids",
+      "directive": "dont",
+      "drug_classes": ["nsaid", "salicylate"],
+      "drugs": ["aspirin", "ibuprofen"],
+      "statement": {
+        "text": "Do not take aspirin, ibuprofen (Brufen) or other painkillers like them. Use only paracetamol for fever and pain.",
+        "spoken": "Do not take aspirin, Brufen, ibuprofen, or any painkiller like them. Use only paracetamol for fever and pain."
+      },
+      "rationale": "These medicines can make bleeding more likely in dengue.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [4], "quote": "Do not take Aspirin or Brufen or Ibubrufen."},
+        {"document": "doc.163", "pages": [56], "quote": "Avoid using aspirin or NSAIDs."},
+        {"document": "doc.162", "pages": [1], "quote": "Paracetamol for fever: avoid NSAIDs"}
+      ]
+    },
+    {
+      "id": "den.med.paracetamol",
+      "directive": "caution",
+      "drug_classes": ["paracetamol"],
+      "statement": {
+        "text": "Take paracetamol only as prescribed: doses at least 6 hours apart, never more than 4 times in 24 hours, and for adults never more than 4 grams in a day. A child's dose depends on age and weight, so follow the prescription exactly.",
+        "spoken": "Take paracetamol only as prescribed. Leave at least six hours between doses, and never take it more than four times in a day. For a child, follow the prescribed dose exactly."
+      },
+      "rationale": "Too much paracetamol can harm the liver.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [4], "quote": "not more than four times in 24 hours"},
+        {"document": "doc.163", "pages": [56], "quote": "should be administered in frequencies of not less than six hours. The maximum dose for adults is 4 gm/day."}
+      ]
+    },
+    {
+      "id": "den.med.no_antibiotics_steroids",
+      "directive": "dont",
+      "drug_classes": ["antibiotic", "corticosteroid"],
+      "statement": "Do not take antibiotics or steroid medicines for dengue unless your doctor prescribes them for another reason.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [3], "quote": "Do not use antibiotics."},
+        {"document": "doc.164", "pages": [3], "quote": "Avoid giving steroids. They do not show any benefit."}
+      ],
+      "review_notes": ["The source addresses doctors; it is turned into advice for patients here. Confirm."]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "den.rf.bleeding",
+      "name": "Bleeding manifestations",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "skin_red_spots", "op": "present"},
+        {"parameter": "bleeding_gums_or_nose", "op": "present"},
+        {"parameter": "blood_in_vomit_or_stool", "op": "present"},
+        {"parameter": "blood_in_urine", "op": "present"},
+        {"parameter": "heavy_menstrual_bleeding", "op": "present"}
+      ]},
+      "description": "New red spots on the skin, bleeding from the nose or gums, vomiting blood, black stools, red urine or unusually heavy periods.",
+      "lay_phrases": [
+        {"language": "en", "phrases": ["red dots on my skin", "gums bleeding", "nosebleed", "black potty", "vomiting blood", "red urine"]},
+        {"language": "hi", "phrases": ["त्वचा पर लाल धब्बे", "मसूड़ों से खून", "नाक से खून", "काला मल", "खून की उल्टी"]}
+      ],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "This is a warning sign in dengue. Please go to the nearest hospital now. Do not wait. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "यह डेंगू में ख़तरे का संकेत है। कृपया अभी नज़दीकी अस्पताल जाएं। इंतज़ार न करें। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [4], "quote": "Red spots or points on the skin"},
+        {"document": "doc.164", "pages": [4], "quote": "bleeding from the nose or gums"},
+        {"document": "doc.163", "pages": [78], "quote": "Bleeding from any site (fresh red spots on skin, black stools, red urine, nose bleed, menorrhagia)"}
+      ],
+      "review_notes": ["A confluent rash during recovery is a sign of recovery (doc.164 p3), unlike new red spots in the fever and critical phases. Confirm how the agent should tell them apart."]
+    },
+    {
+      "id": "den.rf.fluid_loss",
+      "name": "Persistent vomiting, poor intake, reduced urine or severe abdominal pain",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "persistent_vomiting", "op": "present"},
+        {"parameter": "poor_oral_intake", "op": "present"},
+        {"parameter": "hours_since_last_urination", "op": "gte", "value": 12, "unit": "h"},
+        {"parameter": "severe_abdominal_pain", "op": "present"},
+        {"parameter": "excessive_thirst", "op": "present"}
+      ]},
+      "description": "Vomiting again and again, not able to eat or drink, not passing urine for 12 hours, severe stomach pain, or extreme thirst with a dry mouth.",
+      "lay_phrases": [
+        {"language": "en", "phrases": ["can't stop vomiting", "can't keep anything down", "haven't peed since morning", "stomach pain is very bad"]},
+        {"language": "hi", "phrases": ["बार-बार उल्टी", "पेशाब नहीं आया", "पेट में तेज़ दर्द", "बहुत प्यास"]}
+      ],
+      "clarifying_questions": [
+        {"ask": "When did you last pass urine?", "parameter": "hours_since_last_urination"},
+        {"ask": "Are you able to keep water down?", "parameter": "persistent_vomiting"}
+      ],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "This is a warning sign in dengue. Please go to the nearest hospital now. Do not wait. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "यह डेंगू में ख़तरे का संकेत है। कृपया अभी नज़दीकी अस्पताल जाएं। इंतज़ार न करें। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [4], "quote": "frequent vomiting"},
+        {"document": "doc.164", "pages": [4], "quote": "excessive thirst (dry mouth)"},
+        {"document": "doc.163", "pages": [78], "quote": "Persistent vomiting, not passing urine for 12 hr."},
+        {"document": "doc.163", "pages": [78], "quote": "Refusal to take orally / poor intake"},
+        {"document": "doc.163", "pages": [56], "quote": "Severe abdominal pain and persistent vomiting"}
+      ],
+      "review_notes": ["doc.164 lists 'abdominal pain' as a warning sign without 'severe'; doc.163 says 'severe'. This rule uses severe. Confirm."]
+    },
+    {
+      "id": "den.rf.shock_signs",
+      "name": "Drowsiness, restlessness, seizure, breathing difficulty or signs of shock",
+      "review_notes": ["Prototype: threshold set by Claude Code (no clinician review): 'sudden drop in temperature' = temperature below 36 C (below normal). A falling fever with other warning signs is caught by the other warning-sign rules."],
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "drowsiness_or_confusion", "op": "present"},
+        {"parameter": "seizure", "op": "present"},
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "pale_cold_clammy_skin", "op": "present"},
+        {"parameter": "severe_headache", "op": "present"},
+        {"parameter": "body_temperature", "op": "lt", "value": 36, "unit": "Cel"}
+      ]},
+      "description": "Unusual sleepiness, restlessness or irritability, a fit, difficulty breathing, pale cold or clammy skin, a severe headache that won't go away, or a sudden drop in temperature.",
+      "lay_phrases": [
+        {"language": "en", "phrases": ["very sleepy", "not responding properly", "breathless", "skin is cold and sweaty", "had a fit"]},
+        {"language": "hi", "phrases": ["बहुत सुस्ती", "सांस लेने में तकलीफ़", "दौरा पड़ा", "त्वचा ठंडी और चिपचिपी"]}
+      ],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These are serious warning signs in dengue. Call an ambulance or go to the nearest hospital emergency right now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ये डेंगू में गंभीर ख़तरे के संकेत हैं। अभी एम्बुलेंस बुलाएं या तुरंत नज़दीकी अस्पताल की इमरजेंसी में जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [4], "quote": "sleepiness"},
+        {"document": "doc.164", "pages": [4], "quote": "pale, cold or clammy skin"},
+        {"document": "doc.164", "pages": [4], "quote": "difficulty in breathing"},
+        {"document": "doc.163", "pages": [56], "quote": "Drowsiness or irritability"},
+        {"document": "doc.163", "pages": [78], "quote": "Restlessness Seizure"},
+        {"document": "doc.163", "pages": [78], "quote": "Severe persistent headache"},
+        {"document": "doc.163", "pages": [78], "quote": "Sudden drop in temperature"}
+      ]
+    },
+    {
+      "id": "den.rf.child_crying",
+      "name": "Constant crying in a young child",
+      "tier": "emergency",
+      "applies_when": {"age_years": {"max": 5}},
+      "criteria": {"parameter": "persistent_crying", "op": "present"},
+      "description": "A young child who keeps crying and cannot be settled.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "Constant crying can be a warning sign in a child with dengue. Please take the child to the nearest hospital now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "डेंगू में बच्चे का लगातार रोना ख़तरे का संकेत हो सकता है। कृपया बच्चे को अभी नज़दीकी अस्पताल ले जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.164", "pages": [4], "quote": "constant crying"},
+        {"document": "doc.163", "pages": [78], "quote": "Excessive crying (young infants)"}
+      ],
+      "review_notes": ["The sources give no age limit ('young infants'); 5 years is an assumption."]
+    },
+    {
+      "id": "den.rf.long_fever",
+      "name": "Fever lasting more than 3 days",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gt", "value": 100, "unit": "[degF]", "sustained_hours": 72},
+        {"parameter": "feels_feverish", "op": "present", "sustained_hours": 72}
+      ]},
+      "description": "A fever that has lasted more than 3 days.",
+      "clarifying_questions": [{"ask": "Since which day have you had the fever?"}],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 24,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Your fever has lasted more than three days. Please see your doctor today for a check-up and a blood test."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.163", "pages": [55], "quote": "All patients with fever >3 days"}],
+      "review_notes": ["In the source this is a rule for when to order a blood count (CBC). Confirm it suits patients at home."]
+    },
+    {
+      "id": "den.sc.fever",
+      "name": "Fever above 100 °F",
+      "tier": "self_care",
+      "phases": ["den.ph.febrile", "den.ph.critical"],
+      "criteria": {"parameter": "body_temperature", "op": "gt", "value": 100, "unit": "[degF]"},
+      "description": "A temperature above 100 °F (37.8 °C).",
+      "action": {"kind": "self_care", "script": "Fever is expected with dengue. Take paracetamol as prescribed and sponge with lukewarm water."},
+      "self_care": ["Take paracetamol as prescribed", "Sponge the forehead, armpits, arms and legs with lukewarm water", "Keep drinking fluids"],
+      "worsens_to": ["den.rf.long_fever"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.163", "pages": [56], "quote": "Body temperature should be kept below 100°F. If the temperature goes beyond 100°F, give paracetamol."},
+        {"document": "doc.164", "pages": [4], "quote": "Keep body temperature below 39oC"}
+      ],
+      "review_notes": ["The sources disagree: doc.163 (2023) says act above 100 °F, doc.164 says keep the temperature below 39 °C. This rule uses 100 °F. Confirm."]
+    },
+    {
+      "id": "den.exp.fatigue_low_mood",
+      "name": "Post-dengue fatigue and low mood",
+      "tier": "expected",
+      "phases": ["den.ph.recovery"],
+      "criteria": {"any_of": [
+        {"parameter": "fatigue", "op": "present"},
+        {"parameter": "low_mood", "op": "present"}
+      ]},
+      "description": "Tiredness, and sometimes low mood, can last for a while after dengue.",
+      "action": {"kind": "reassure", "script": "Feeling tired or low for a while after dengue is common. It slowly gets better. Tell your doctor if your mood stays low."},
+      "self_care": ["Rest when you need to", "Build up activity slowly"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.164", "pages": [2], "quote": "recovery may be associated with prolonged fatigue and depression"}]
+    },
+    {
+      "id": "den.exp.recovery_rash",
+      "name": "Convalescent rash",
+      "tier": "expected",
+      "phases": ["den.ph.recovery"],
+      "criteria": {"parameter": "itchy_rash", "op": "present"},
+      "description": "A spreading rash after the fever has gone can be part of recovery.",
+      "action": {"kind": "reassure", "script": "A rash after the fever has gone can be part of getting better from dengue. Tell your doctor at your next check-up."},
+      "origin": "extracted",
+      "provenance": [{"document": "doc.164", "pages": [3], "quote": "Convalescent confluent petechiae rash"}],
+      "review_notes": ["Listed by the source among signs of recovery. Confirm the wording, and how to distinguish it from warning-sign red spots."]
+    }
+  ],
+
+  "home_procedures": [
+    {
+      "id": "den.proc.sponging",
+      "name": "Tepid sponging for fever",
+      "purpose": "Helps bring a high temperature down, alongside paracetamol.",
+      "performed_by": "caregiver",
+      "phases": ["den.ph.febrile", "den.ph.critical"],
+      "steps": [
+        "Use lukewarm water, not cold water or ice.",
+        "Gently sponge the forehead, armpits, arms and legs with a damp cloth.",
+        "Stop if the person starts shivering."
+      ],
+      "supplies": ["Bowl of lukewarm water", "Soft cloth"],
+      "stop_and_call_if": ["den.rf.shock_signs"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.163", "pages": [56], "quote": "Tepid sponging of forehead, armpits, and extremities."}],
+      "review_notes": ["Steps 1 and 3 were added; the source only names the body areas."]
+    },
+    {
+      "id": "den.proc.temperature_log",
+      "name": "Temperature check",
+      "purpose": "Shows whether the fever is coming down, and when the critical phase starts.",
+      "performed_by": "self",
+      "phases": ["den.ph.febrile", "den.ph.critical"],
+      "frequency": {"every_hours": 12},
+      "steps": ["Check the temperature with a thermometer every morning and evening.", "Write it down with the date and time."],
+      "supplies": ["Thermometer", "Notebook or phone"],
+      "records": ["body_temperature"],
+      "origin": "generated",
+      "review_notes": ["Not in the sources; added so the fever-free milestone can be tracked. Confirm the frequency."]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "den.evt.daily_review",
+      "type": "follow_up_visit",
+      "name": "Daily check-up and blood count",
+      "due": {"start": {"event": "diagnosis", "offset_days": 1}, "end": {"event": "diagnosis", "offset_days": 1.5}},
+      "recurrence": {"every_hours": 24, "until": {"milestone": "den.ms.fever_free_48h"}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "The doctor checks for warning signs and tests platelets and haematocrit.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.163", "pages": [78], "quote": "Patient should be advised to come for follow-up after 24h for evaluation."},
+        {"document": "doc.162", "pages": [1], "quote": "Daily monitoring: clinical, PCV, platelets"}
+      ]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "den.ci.temp", "parameter": "body_temperature"},
+    {"id": "den.ci.fluids", "parameter": "fluid_intake"},
+    {"id": "den.ci.urine", "parameter": "hours_since_last_urination"},
+    {"id": "den.ci.vomiting", "parameter": "persistent_vomiting"},
+    {"id": "den.ci.abdo", "parameter": "severe_abdominal_pain"},
+    {"id": "den.ci.bleeding", "parameter": "bleeding_gums_or_nose"},
+    {"id": "den.ci.spots", "parameter": "skin_red_spots"},
+    {"id": "den.ci.stool", "parameter": "blood_in_vomit_or_stool"},
+    {"id": "den.ci.drowsy", "parameter": "drowsiness_or_confusion"},
+    {"id": "den.ci.breathing", "parameter": "breathing_difficulty"},
+    {"id": "den.ci.platelets", "parameter": "platelet_count", "required": false},
+    {"id": "den.ci.fatigue", "parameter": "fatigue"},
+    {"id": "den.ci.mood", "parameter": "low_mood"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "den.sched.febrile",
+      "phases": ["den.ph.febrile"],
+      "every_hours": 24,
+      "questions": ["den.ci.temp", "den.ci.fluids", "den.ci.urine", "den.ci.vomiting", "den.ci.bleeding", "den.ci.spots"],
+      "include_medication_check": true,
+      "remind_items": ["den.fluids", "den.med.no_nsaids", "den.follow_up"]
+    },
+    {
+      "id": "den.sched.critical",
+      "phases": ["den.ph.critical"],
+      "every_hours": 12,
+      "questions": ["den.ci.temp", "den.ci.fluids", "den.ci.urine", "den.ci.vomiting", "den.ci.abdo", "den.ci.bleeding", "den.ci.spots", "den.ci.stool", "den.ci.drowsy", "den.ci.breathing", "den.ci.platelets"],
+      "include_medication_check": true,
+      "remind_items": ["den.watch", "den.fluids", "den.med.no_nsaids"]
+    },
+    {
+      "id": "den.sched.recovery",
+      "phases": ["den.ph.recovery"],
+      "every_hours": 72,
+      "questions": ["den.ci.fatigue", "den.ci.mood"]
+    }
+  ],
+
+  "faqs": [
+    {
+      "id": "den.faq.painkiller",
+      "questions": [
+        {"language": "en", "phrases": ["Which painkiller can I take?", "Can I take Brufen or Combiflam for body pain?"]},
+        {"language": "hi", "phrases": ["दर्द के लिए कौन सी दवा ले सकते हैं?"]}
+      ],
+      "answer": "Only paracetamol, as prescribed. Do not take aspirin, Brufen, ibuprofen or similar painkillers, because they can cause bleeding in dengue.",
+      "refs": ["den.med.no_nsaids", "den.med.paracetamol"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.164", "pages": [4], "quote": "Do not take Aspirin or Brufen or Ibubrufen."}]
+    },
+    {
+      "id": "den.faq.fever_gone",
+      "questions": [{"language": "en", "phrases": ["My fever has gone, am I safe now?", "Fever is down, can I stop worrying?"]}],
+      "answer": "It's good that the fever has come down, but the next two days are when problems usually appear. Keep drinking fluids, keep resting, and tell us straight away about any warning sign.",
+      "refs": ["den.watch", "den.rf.bleeding", "den.rf.fluid_loss", "den.rf.shock_signs"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.164", "pages": [4], "quote": "watch the patient for two days even after fever disappears"}]
+    }
+  ],
+
+  "agent_instructions": [
+    "When the fever comes down, treat it as the start of the most dangerous time, not as recovery. Ask about every warning sign on every call until the patient has had no fever for 48 hours.",
+    "Never suggest any painkiller other than paracetamol at the prescribed dose.",
+    "For children, give doses only from the prescription. Never work out a dose from age or weight."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.164, doc.163 and doc.162", "author": "Claude Code"}]
+  }
+}

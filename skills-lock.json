@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "langchain-build-agent": {
+      "source": "langchain-ai/langchain-skills",
+      "commit": "9002566fcf20fb3df65f42da4d316f5643f71c9e",
+      "sourceType": "github",
+      "skillPath": "skills/langchain-build-agent/SKILL.md",
+      "computedHash": "b3b13a326cb6ee154a1aec7117153e8df920fec6fc6731a3be841fd97f065c04"
+    },
+    "sqlalchemy-postgres": {
+      "source": "cfircoo/claude-code-toolkit",
+      "commit": "d6264305dcd03d2dcd500201f710ba10e312f4e5",
+      "sourceType": "github",
+      "skillPath": "skills/sqlalchemy-postgres/SKILL.md",
+      "computedHash": "e4325d6f246046685206b70fa037979ca7d815fa34bf3ae61436a04f3bc2408d"
+    }
+  }
+}

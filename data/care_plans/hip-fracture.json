@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.1",
+  "id": "hip-fracture",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "hip-fracture",
+    "name": "Recovery after hip fracture surgery",
+    "aliases": ["broken hip", "hip fracture", "fracture neck of femur", "कूल्हे की हड्डी टूटना"],
+    "category": "injury",
+    "codes": [{"system": "icd10", "code": "S72.0", "display": "Fracture of neck of femur"}],
+    "summary": {
+      "text": "Surgery repaired a break at the top of the thigh bone, with pins, screws, a plate or nail, or a hip replacement. Getting up and walking as soon as possible prevents most problems.",
+      "spoken": "Your operation repaired a break at the top of your thigh bone. Getting up and walking as soon as you can prevents most problems."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "procedure",
+  "duration_days": 84,
+  "source_documents": ["doc.026", "doc.023"],
+
+  "variant_groups": [
+    {
+      "id": "hipfx.repair",
+      "name": "Type of repair",
+      "question": "How was the fracture repaired?",
+      "options": [
+        {"id": "hipfx.repair.fixation", "name": "Pins, screws, plate or nail"},
+        {"id": "hipfx.repair.replacement", "name": "Hip replacement (partial or total)"}
+      ]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "hipfx.ph.first_weeks",
+      "name": "First two weeks at home",
+      "window": {"end": {"offset_days": 14}},
+      "risk": "high",
+      "summary": "Walking with crutches or a walker, with help at home. Precautions with sitting and bending matter most now.",
+      "goals": ["Get up and walk several times a day", "Do your physiotherapy exercises", "Wear compression stockings"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [3], "quote": "If you do not have someone to help you at home for the first 1 to 2 weeks, ask your surgeon about having a trained caregiver come to your home to help you."}]
+    },
+    {
+      "id": "hipfx.ph.recovery",
+      "name": "Weeks 2 to 12",
+      "window": {"start": {"offset_days": 14}},
+      "risk": "moderate",
+      "summary": "Keep building strength. Your surgeon and physiotherapist decide when you no longer need the walker or crutches.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [2], "quote": "You should be using crutches and a walker when you leave the hospital."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "hipfx.expect",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Bruising, slight redness and some swelling around the wound are normal. A bad smell, drainage after the first 2 to 3 days, or the wound hurting more after you leave hospital are not normal.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [1], "quote": "You may have bruises around your incision. These will go away. It is normal for the skin around your incision to be a little red. It is also normal to have swelling around your wound."},
+        {"document": "doc.026", "pages": [1], "quote": "It is not normal to have a foul smell or drainage that lasts more than the first 2 to 3 days after surgery."}
+      ]
+    },
+    {
+      "id": "hipfx.walk",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Get out of bed and walk as much as you can, and do the exercises your physiotherapist taught you. Don't sit for more than 45 minutes without getting up and moving around.",
+      "rationale": "Getting up and walking early prevents most problems after hip fracture surgery.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [1], "quote": "Most of the problems that develop after hip fracture surgery can be prevented by getting out of bed and walking as soon as possible."},
+        {"document": "doc.026", "pages": [2], "quote": "Try not to sit for more than 45 minutes at a time without getting up and moving around."}
+      ]
+    },
+    {
+      "id": "hipfx.weight_bearing",
+      "topic": "movement_precautions",
+      "directive": "caution",
+      "statement": "Put only as much weight on the leg as your surgeon says, and keep using your crutches or walker until your surgeon or physiotherapist tells you to stop. Ask before starting an exercise bike or swimming.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [2], "quote": "Do the exercises your physical therapist taught you. Ask your surgeon how much weight you can put on your leg."},
+        {"document": "doc.026", "pages": [2], "quote": "Ask your surgeon or physical therapist about when to start using a stationary bicycle and swimming"}
+      ],
+      "review_notes": ["How much weight the patient may put on the leg is patient-specific. Add it as an override per patient."]
+    },
+    {
+      "id": "hipfx.sitting",
+      "topic": "movement_precautions",
+      "directive": "dont",
+      "statement": "Don't sit in low chairs or soft sofas that put your knees higher than your hips; choose a firm chair with arm rests. Sit with your feet flat on the floor and pointing slightly outwards. Don't cross your legs.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [2], "quote": "Do not sit in low chairs or soft sofas that put your knees higher than your hips. Choose chairs with arm rests to make it easier to stand up."},
+        {"document": "doc.026", "pages": [2], "quote": "Sit with your feet flat on the floor, and point your feet and legs outward a little. Do not cross your legs."}
+      ]
+    },
+    {
+      "id": "hipfx.bending",
+      "topic": "movement_precautions",
+      "directive": "dont",
+      "statement": "Don't bend at the waist or hips to put on shoes and socks, and don't bend down to pick things up from the floor. Use a raised toilet seat for the first couple of weeks.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [2], "quote": "Do not bend at the waist or the hips when you put your shoes and socks on."}],
+      "review_notes": ["In Indian homes squatting and low toilets are common; consider explicit advice against squatting and floor sitting."]
+    },
+    {
+      "id": "hipfx.sleeping",
+      "topic": "movement_precautions",
+      "directive": "dont",
+      "statement": "Don't sleep on your stomach or on the side of the operation. Have a bed low enough that your feet touch the floor when you sit on the edge.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [2], "quote": "Do not sleep on your stomach or on the side on which you had your surgery."},
+        {"document": "doc.026", "pages": [2], "quote": "Have a bed that is low enough so that your feet touch the floor when you sit on the edge of the bed."}
+      ]
+    },
+    {
+      "id": "hipfx.falls",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "Prevent falls: remove loose wires and rugs from walkways, fix uneven floors, use good lighting, put hand rails and a non-slip mat in the bathroom, and don't carry things while walking; you need your hands for balance. Keep things within easy reach.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [2], "quote": "Remove loose wires or cords from areas you walk through to get from one room to another. Remove loose throw rugs."},
+        {"document": "doc.026", "pages": [2], "quote": "Put hand rails in the bathtub or shower and next to the toilet. Place a slip- proof mat in the bathtub or shower. Do not carry anything when you are walking around."}
+      ]
+    },
+    {
+      "id": "hipfx.no_stairs",
+      "topic": "household_work",
+      "directive": "do",
+      "statement": "Set up the home so you don't need to climb stairs: sleep on the ground floor, with a bathroom or commode on the same floor. Arrange help at home for the first 1 to 2 weeks.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [3], "quote": "Set up a bed or use a bedroom on the first floor. Have a bathroom or a portable commode on the same floor where you spend most of your day."},
+        {"document": "doc.026", "pages": [3], "quote": "If you do not have someone to help you at home for the first 1 to 2 weeks, ask your surgeon about having a trained caregiver come to your home to help you."}
+      ],
+      "review_notes": ["'First floor' in the US source means the ground floor."]
+    },
+    {
+      "id": "hipfx.wound",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Shower only when your surgeon says so, then pat the wound dry; don't rub. Don't soak it in a bath or swimming pool until your surgeon allows. If told to, change the dressing every day. Check the wound for infection at least once a day.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [3], "quote": "After you shower, gently pat the incision area dry with a clean towel. Do not rub it dry. Do not soak your wound in a bathtub, swimming pool, or hot tub until your surgeon says it is OK."},
+        {"document": "doc.026", "pages": [3], "quote": "Check your incision for any signs of infection at least once a day."}
+      ]
+    },
+    {
+      "id": "hipfx.stockings",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "statement": "Keep wearing the compression stockings from hospital until your surgeon says you can stop, for at least 2 to 3 weeks.",
+      "rationale": "They help prevent blood clots after surgery.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [3], "quote": "Keep wearing the compression stockings you used in the hospital until your surgeon says you can stop. Wearing them for at least 2 or 3 weeks may help reduce clots after surgery."}]
+    },
+    {
+      "id": "hipfx.pressure_sores",
+      "topic": "other",
+      "directive": "do",
+      "statement": "Don't stay in bed or a chair for long periods; change position often to avoid pressure sores.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [4], "quote": "Be careful not to get pressure sores (also called pressure ulcers or bed sores) from staying in bed or a chair for long periods of time."}]
+    },
+    {
+      "id": "hipfx.bone_health",
+      "topic": "recovery_tips",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "To prevent another fracture, ask your doctor to check you for osteoporosis (weak bones) once you have healed. Get your eyesight and hearing checked if you have problems, to lower the risk of falls.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [3], "quote": "Ask your health care provider to check you for osteoporosis"},
+        {"document": "doc.026", "pages": [3], "quote": "If you have problems with your eyesight or hearing, get them checked."}
+      ]
+    },
+    {
+      "id": "hipfx.smoking_alcohol",
+      "topic": "smoking_alcohol",
+      "directive": "dont",
+      "statement": "If you smoke, stop: smoking stops the bone healing well. Tell your doctor if you drink alcohol regularly, because it can react badly with pain medicines.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [3], "quote": "Smoking will keep your bone from healing well."},
+        {"document": "doc.026", "pages": [3], "quote": "You might have a bad reaction from taking pain medicine and drinking alcohol."}
+      ]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "hipfx.med.pain",
+      "directive": "do",
+      "drug_classes": ["paracetamol", "nsaid", "opioid"],
+      "statement": "Take the pain medicines you were prescribed when you have pain. Getting up and moving around also helps.",
+      "importance": "routine",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [3], "quote": "Getting up and moving around can also help reduce your pain."}]
+    },
+    {
+      "id": "hipfx.med.blood_thinner",
+      "directive": "do",
+      "applies_when": {"prescribed_drug_classes_any": ["anticoagulant"]},
+      "drug_classes": ["anticoagulant"],
+      "statement": "If you were given a blood thinner, tablets or injections, take every dose for the whole course.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [3], "quote": "You may also be given a blood thinner."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "hipfx.rf.chest_breathing",
+      "name": "Breathlessness or chest pain",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "chest_pain", "op": "present"}
+      ]},
+      "description": "Shortness of breath, or chest pain when you breathe.",
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "Breathlessness or chest pain after hip surgery can be a blood clot in the lungs. Call an ambulance or go to the nearest hospital emergency right now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "कूल्हे के ऑपरेशन के बाद सांस फूलना या सीने में दर्द फेफड़ों में खून का थक्का हो सकता है। अभी एम्बुलेंस बुलाएं या तुरंत नज़दीकी अस्पताल की इमरजेंसी में जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [4], "quote": "Shortness of breath or chest pain when you breathe"}],
+      "review_notes": ["The source lists this under 'contact your surgeon'. It is given the emergency tier here. Confirm."]
+    },
+    {
+      "id": "hipfx.rf.leg",
+      "name": "Leg clot or poor circulation signs",
+      "tier": "urgent_visit",
+      "criteria": {"any_of": [
+        {"parameter": "calf_pain_or_swelling", "op": "present"},
+        {"parameter": "foot_numb_cold_pale", "op": "present"},
+        {"parameter": "excessive_bruising", "op": "present"}
+      ]},
+      "description": "One leg swollen, red and warmer than the other, or pain in the calf; a foot that is numb, cold or pale; or a very large or spreading bruise.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 4,
+        "contact": "nearest_emergency_department",
+        "notify_care_team": true,
+        "script": "These signs need checking today. Please contact your surgeon now, or go to the hospital emergency department."
+      },
+      "worsens_to": ["hipfx.rf.chest_breathing"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [4], "quote": "Swelling in one of your legs (it will be red and warmer than the other leg) Pain in your calf"},
+        {"document": "doc.023", "pages": [1], "quote": "Red flag signs Excessive Bruising/hematoma or any distal neurovascular deficit"}
+      ],
+      "review_notes": ["The calf signs are 'contact your surgeon' in doc.026; the circulation signs are clinician red flags in doc.023. The urgent tier and 4 hours are assumed."]
+    },
+    {
+      "id": "hipfx.rf.wound_fever",
+      "name": "Wound infection, fever, urine symptoms or uncontrolled pain",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gt", "value": 38.3, "unit": "Cel"},
+        {"parameter": "wound_redness_spreading", "op": "present"},
+        {"parameter": "wound_opening", "op": "present"},
+        {"parameter": "wound_discharge", "op": "in", "values": ["foul_smelling", "pus"]},
+        {"parameter": "pain_increasing", "op": "present"},
+        {"parameter": "pain_unrelieved_by_painkillers", "op": "present"},
+        {"parameter": "urinary_frequency", "op": "present"},
+        {"parameter": "urination_pain_burning", "op": "present"}
+      ]},
+      "description": "Fever higher than 38.3 °C (101 °F); more redness or pain around the wound; drainage, a bad smell, or the wound opening; pain your medicines don't control; or passing urine often or with burning.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Please contact your surgeon today so they can check you."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.026", "pages": [4], "quote": "Frequent urination or burning when you urinate Redness or increasing pain around your incision Drainage from your incision"},
+        {"document": "doc.026", "pages": [4], "quote": "Fever higher than 101°F (38.3°C) Pain that is not controlled by your pain medicines"},
+        {"document": "doc.026", "pages": [3], "quote": "These signs include: More redness More drainage If the wound is opening up Increased pain in your hip"}
+      ]
+    },
+    {
+      "id": "hipfx.rf.bleeding_thinners",
+      "name": "Bleeding while on blood thinners",
+      "tier": "contact_doctor",
+      "applies_when": {"prescribed_drug_classes_any": ["anticoagulant"]},
+      "criteria": {"any_of": [
+        {"parameter": "bleeding_gums_or_nose", "op": "present"},
+        {"parameter": "blood_in_urine", "op": "present"},
+        {"parameter": "blood_in_vomit_or_stool", "op": "present"}
+      ]},
+      "description": "Nosebleeds, or blood in the urine or stools, while taking blood thinners.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 4,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Bleeding while on a blood thinner needs checking. Please call your doctor now. Don't stop the medicine unless they tell you to."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [4], "quote": "Nosebleeds or blood in your urine or stools, if you are taking blood thinners"}]
+    },
+    {
+      "id": "hipfx.exp.wound",
+      "name": "Expected bruising and swelling",
+      "tier": "expected",
+      "criteria": {"any_of": [
+        {"parameter": "wound_bruising", "op": "present"},
+        {"parameter": "wound_slightly_red_or_sore", "op": "present"}
+      ]},
+      "description": "Bruising, slight redness and some swelling around the wound.",
+      "action": {"kind": "reassure", "script": "Some bruising, slight redness and swelling around the wound are normal after hip surgery and will go away."},
+      "worsens_to": ["hipfx.rf.wound_fever"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [1], "quote": "You may have bruises around your incision. These will go away."}]
+    }
+  ],
+
+  "home_procedures": [
+    {
+      "id": "hipfx.proc.wound_check",
+      "name": "Daily wound check",
+      "purpose": "Catches infection early.",
+      "performed_by": "caregiver",
+      "frequency": {"every_hours": 24},
+      "steps": ["Look at the whole wound in good light, at least once a day.", "Check for more redness, more drainage, the wound opening, or more pain in the hip."],
+      "stop_and_call_if": ["hipfx.rf.wound_fever"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [3], "quote": "These signs include: More redness More drainage If the wound is opening up Increased pain in your hip"}]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "hipfx.evt.osteoporosis",
+      "type": "follow_up_visit",
+      "name": "Bone health (osteoporosis) check",
+      "required": false,
+      "due": {"start": {"offset_days": 42}, "end": {"offset_days": 84}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Checks for weak bones, to prevent another fracture.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.026", "pages": [3], "quote": "Ask your health care provider to check you for osteoporosis"}],
+      "review_notes": ["The source says 'after you have healed'; 6 to 12 weeks is assumed. The surgical follow-up visit is not described in the sources; add the hospital's schedule."]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "hipfx.ci.walking", "parameter": "pain_unrelieved_by_painkillers"},
+    {"id": "hipfx.ci.temp", "parameter": "body_temperature"},
+    {"id": "hipfx.ci.wound", "parameter": "wound_redness_spreading"},
+    {"id": "hipfx.ci.wound_leak", "parameter": "wound_discharge"},
+    {"id": "hipfx.ci.leg", "parameter": "calf_pain_or_swelling"},
+    {"id": "hipfx.ci.foot", "parameter": "foot_numb_cold_pale"},
+    {"id": "hipfx.ci.breathing", "parameter": "breathing_difficulty"},
+    {"id": "hipfx.ci.urine", "parameter": "urination_pain_burning"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "hipfx.sched.first_weeks",
+      "phases": ["hipfx.ph.first_weeks"],
+      "every_hours": 24,
+      "questions": ["hipfx.ci.walking", "hipfx.ci.temp", "hipfx.ci.wound", "hipfx.ci.leg", "hipfx.ci.foot", "hipfx.ci.breathing", "hipfx.ci.urine"],
+      "include_medication_check": true,
+      "remind_items": ["hipfx.walk", "hipfx.sitting", "hipfx.falls", "hipfx.stockings"]
+    },
+    {
+      "id": "hipfx.sched.recovery",
+      "phases": ["hipfx.ph.recovery"],
+      "every_hours": 120,
+      "questions": ["hipfx.ci.temp", "hipfx.ci.wound_leak", "hipfx.ci.leg"],
+      "remind_items": ["hipfx.walk", "hipfx.bone_health"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Most patients are elderly and a caregiver often answers. Ask about falls and near-falls on every call.",
+    "Weight-bearing limits are set by the surgeon per patient; never tell a patient how much weight to put on the leg."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.026 and doc.023", "author": "Claude Code"}]
+  }
+}

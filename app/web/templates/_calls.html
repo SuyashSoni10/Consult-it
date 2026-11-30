@@ -1,0 +1,13 @@
+{% if calls %}
+<table>
+  <tr><th>Started</th>{% if show_patient %}<th>Patient</th>{% endif %}<th>Call</th><th>Summary</th></tr>
+  {% for c in calls %}
+  <tr>
+    <td class="small"><a href="/calls/{{ c.id }}">{{ c.started_at | local }}</a></td>
+    {% if show_patient %}<td>{% if c.patient_code %}<a href="/patients/{{ c.patient_code }}">{{ c.patient_name }}</a>{% else %}<span class="muted">unidentified</span>{% endif %}</td>{% endif %}
+    <td class="small">{{ c.direction }} · {{ c.status | replace('_', ' ') }} · {{ c.turns }} turns</td>
+    <td class="small" style="white-space:pre-line">{{ c.summary or '' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<div class="empty">No calls yet.</div>{% endif %}

@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% block title %}Add patient{% endblock %}
+{% block head %}
+<style>
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap:10px 16px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:3px; }
+  input, select, textarea { width:100%; font:inherit; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { min-height:60px; }
+  .req::after { content:" *"; color:var(--emergency); }
+  fieldset { border:1px solid var(--line); border-radius:10px; background:var(--card); padding:14px 18px 18px; margin:0 0 16px; }
+  legend { font-weight:600; padding:0 6px; }
+  .rx { border:1px dashed var(--line); border-radius:10px; padding:12px; margin-top:10px; position:relative; }
+  .rx .remove { position:absolute; top:8px; right:8px; }
+  .checks label { display:inline-flex; gap:6px; align-items:center; margin-right:14px; color:var(--ink); font-size:14px; }
+  .checks input { width:auto; }
+  #problems { color:var(--emergency); } #problems li { margin:3px 0; }
+  .ok { background:#ecfdf3; border:1px solid #abefc6; padding:12px 16px; border-radius:10px; }
+</style>
+{% endblock %}
+{% block body %}
+<h1>Add patient</h1>
+<p class="muted">Enrol a patient and assign a recovery plan. A patient ID is generated for you; calls are made from the
+  <a href="/simulator">call simulator</a> by choosing the patient there. Everything is checked before anything is saved; required fields are marked <span style="color:var(--emergency)">*</span>.</p>
+
+<form id="form">
+<fieldset><legend>Patient</legend>
+  <div class="grid">
+    <div><label class="req" for="name">Name (how the agent greets them)</label><input id="name" required placeholder="Sunita Rao"></div>
+    <div><label class="req" for="lang">Preferred language</label><select id="lang"><option value="hi">Hindi</option><option value="en">English</option></select></div>
+    <div><label class="req" for="birth">Birth year</label><input id="birth" type="number" min="1900" max="2100" required placeholder="1975"></div>
+    <div><label class="req" for="sex">Sex</label><select id="sex"><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></div>
+    <div><label for="weight">Weight (kg)</label><input id="weight" type="number" step="0.1" min="1" max="400"></div>
+    <div><label for="diet">Diet</label><select id="diet"><option value="">Not recorded</option><option>vegetarian</option><option>eggetarian</option><option>non_vegetarian</option><option>vegan</option><option>jain</option></select></div>
+    <div><label for="respondent">Who usually answers calls</label><select id="respondent"><option value="patient">Patient</option><option value="caregiver">Caregiver</option><option value="either">Either</option></select></div>
+    <div><label for="allergies">Allergies (comma separated)</label><input id="allergies" placeholder="penicillin"></div>
+  </div>
+  <div class="checks" style="margin-top:10px">
+    <label><input type="checkbox" id="pregnant"> Pregnant</label>
+    <label><input type="checkbox" id="breastfeeding"> Breastfeeding</label>
+  </div>
+  <div style="margin-top:10px"><label>Other conditions</label><div class="checks">
+    {% for c in comorbidities %}<label><input type="checkbox" class="comorb" value="{{ c.id }}"> {{ c.name }}</label>{% endfor %}
+  </div></div>
+  <div class="grid" style="margin-top:10px">
+    <div><label for="cg_name">Caregiver name</label><input id="cg_name"></div>
+    <div><label for="cg_rel">Caregiver relation</label><input id="cg_rel" placeholder="husband, daughter…"></div>
+  </div>
+</fieldset>
+
+<fieldset><legend>Care plan</legend>
+  <div class="grid">
+    <div style="grid-column: span 2"><label class="req" for="plan">Recovery plan</label>
+      <select id="plan" required><option value="">Choose a plan…</option>
+        {% for p in plans %}<option value="{{ p.id }}" data-version="{{ p.version }}">{{ p.name }} (v{{ p.version }}, {{ p.status }})</option>{% endfor %}
+      </select></div>
+    <div><label class="req" for="diagnosis">Diagnosis</label><input id="diagnosis" required placeholder="As on the discharge summary"></div>
+    <div><label for="procedure">Procedure</label><input id="procedure" placeholder="e.g. laparoscopic appendicectomy"></div>
+    <div><label for="doctor">Treating doctor / unit</label><input id="doctor"></div>
+  </div>
+  <div id="planfields" class="muted small" style="margin-top:12px">Choose a plan to see the dates and choices it needs.</div>
+</fieldset>
+
+<fieldset><legend>Contacts</legend>
+  <p class="small muted">Numbers the agent gives the patient. The plan's warning-sign actions need the ones marked *.</p>
+  <div id="contacts" class="grid"></div>
+</fieldset>
+
+<fieldset><legend>Medicines</legend>
+  <div id="rxlist"></div>
+  <p><button type="button" id="addrx">+ Add medicine</button></p>
+</fieldset>
+
+<fieldset><legend>Notes for the agent</legend>
+  <label for="notes">Doctor's notes the agent may read out (one per line)</label>
+  <textarea id="notes" placeholder="Staples to be removed on day 10 at the clinic."></textarea>
+</fieldset>
+
+<ul id="problems"></ul>
+<div id="done"></div>
+<p><button class="primary" id="submit">Add patient</button></p>
+</form>
+
+<template id="rxtpl">
+  <div class="rx">
+    <button type="button" class="remove" title="Remove">✕</button>
+    <div class="grid">
+      <div><label class="req">Name as prescribed</label><input data-k="name" placeholder="Paracetamol 500 mg"></div>
+      <div><label>Generic name</label><input data-k="generic_name" placeholder="paracetamol"></div>
+      <div><label>Drug class</label><select data-k="drug_class"><option value="">—</option>
+        {% for d in drug_classes %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select></div>
+      <div><label class="req">Dose</label><input data-k="dose" placeholder="1 tablet"></div>
+      <div><label>Route</label><select data-k="route">{% for r in routes %}<option value="{{ r }}">{{ r | replace('_', ' ') }}</option>{% endfor %}</select></div>
+      <div><label class="req">Schedule</label><select data-k="sched_kind">
+        <option value="times">At set times</option><option value="per_day">Times per day</option>
+        <option value="every">Every N hours</option><option value="prn">Only when needed</option></select></div>
+      <div><label>Times / count / hours</label><input data-k="sched_value" placeholder="08:00, 20:00"></div>
+      <div><label>Food</label><select data-k="food"><option value="">—</option><option value="before_food">before food</option>
+        <option value="after_food">after food</option><option value="with_food">with food</option><option value="empty_stomach">empty stomach</option></select></div>
+      <div><label>Start date</label><input data-k="start_date" type="date"></div>
+      <div><label>Days</label><input data-k="duration_days" type="number" min="1"></div>
+      <div class="checks"><label><input type="checkbox" data-k="long_term"> Long term</label>
+        <label><input type="checkbox" data-k="track_adherence" checked> Ask about doses</label></div>
+    </div>
+    <div class="grid" style="margin-top:8px">
+      <div><label>Purpose</label><input data-k="purpose" placeholder="Prevents blood clots after the operation."></div>
+      <div><label>If a dose is missed</label><input data-k="missed_dose"></div>
+    </div>
+  </div>
+</template>
+
+<script>
+const ROLE_LABELS = {
+  care_team: "Care team", hospital_helpline: "Hospital helpline", emergency_services: "Ambulance",
+  nearest_emergency_department: "Nearest emergency department", crisis_line: "Mental health crisis line",
+  family_doctor: "Family doctor", pharmacy: "Pharmacy",
+};
+const DEFAULTS = { emergency_services: ["Ambulance", "108"], crisis_line: ["Tele-MANAS", "14416"] };
+const $ = (id) => document.getElementById(id);
+const list = (s) => s.split(",").map((x) => x.trim()).filter(Boolean);
+let req = null;
+
+function contactRows(needed) {
+  const box = $("contacts"); const keep = {};
+  box.querySelectorAll("[data-role]").forEach((el) => keep[el.dataset.role + el.dataset.f] = el.value);
+  box.innerHTML = "";
+  const roles = [...new Set([...needed, "emergency_services", "care_team", "crisis_line"])];
+  for (const role of roles) {
+    const d = DEFAULTS[role] || ["", ""];
+    const star = needed.includes(role) ? ' class="req"' : "";
+    box.insertAdjacentHTML("beforeend", `
+      <div><label${star}>${ROLE_LABELS[role] || role}: name</label><input data-role="${role}" data-f="name" value="${keep[role + "name"] ?? d[0]}"></div>
+      <div><label${star}>${ROLE_LABELS[role] || role}: phone</label><input data-role="${role}" data-f="phone" value="${keep[role + "phone"] ?? d[1]}"></div>`);
+  }
+}
+contactRows([]);
+
+$("plan").onchange = async () => {
+  const id = $("plan").value; req = null;
+  if (!id) { $("planfields").innerHTML = "Choose a plan to see the dates and choices it needs."; contactRows([]); return; }
+  const r = await fetch(`/api/care-plans/${id}/requirements`); req = await r.json();
+  const main = req.events.find((e) => e.main === "yes");
+  let html = `<div class="grid"><div><label class="req" for="day">Recovery day today</label>
+      <input id="day" type="number" min="0" max="${req.duration_days}" value="3" required></div>
+    <div style="grid-column: span 2"><label>Timeline</label><div id="timeline" class="small"></div></div></div>
+    <p class="small muted">Day 0 is ${main ? main.label.toLowerCase() : "the start of the plan"}. The plan runs ${req.duration_days} days.
+      The other dates the plan needs (${req.events.filter((e) => e.main !== "yes").map((e) => e.label.toLowerCase()).join(", ") || "none"})
+      are set automatically around it.</p>`;
+  for (const g of req.variant_groups) {
+    const type = g.multiple ? "checkbox" : "radio";
+    html += `<div style="margin-top:12px"><label${g.required ? ' class="req"' : ""}>${g.question}</label><div class="checks">` +
+      g.options.map((o) => `<label><input type="${type}" name="v_${g.id}" data-group="${g.id}" value="${o.id}"> ${o.name}</label>`).join("") +
+      `</div></div>`;
+  }
+  html += `<p class="small muted">Languages offered by this plan: ${req.languages.join(", ")}.</p>`;
+  $("planfields").innerHTML = html;
+  const preview = () => {
+    const d = Number($("day").value || 0), start = new Date(Date.now() - d * 86400000);
+    const fmt = (x) => x.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+    $("timeline").textContent = `Day 0 = ${fmt(start)} · today = day ${d}` + (d > req.duration_days ? " (past the end of the plan)" : "");
+  };
+  $("day").oninput = preview; preview();
+  contactRows(req.contact_roles);
+};
+
+function addRx() {
+  const node = $("rxtpl").content.firstElementChild.cloneNode(true);
+  node.querySelector(".remove").onclick = () => node.remove();
+  $("rxlist").appendChild(node);
+}
+$("addrx").onclick = addRx;
+
+function rxData(node) {
+  const v = (k) => { const el = node.querySelector(`[data-k="${k}"]`); return el.type === "checkbox" ? el.checked : el.value.trim(); };
+  const name = v("name"); if (!name) return null;
+  const kind = v("sched_kind"), val = v("sched_value"), schedule = {};
+  if (kind === "times") schedule.times = list(val);
+  else if (kind === "per_day") schedule.times_per_day = Number(val);
+  else if (kind === "every") schedule.every_hours = Number(val);
+  else schedule.as_needed = true;
+  if (v("food")) schedule.food = v("food");
+  const rx = { id: "rx." + (v("generic_name") || name).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""),
+    name, dose: v("dose"), route: v("route"), schedule, long_term: v("long_term"), track_adherence: v("track_adherence") };
+  for (const k of ["generic_name", "drug_class", "start_date", "purpose", "missed_dose"]) if (v(k)) rx[k] = v(k);
+  if (v("duration_days")) rx.duration_days = Number(v("duration_days"));
+  return rx;
+}
+
+$("form").onsubmit = async (ev) => {
+  ev.preventDefault(); $("problems").innerHTML = ""; $("done").innerHTML = "";
+  if (!req) { $("problems").innerHTML = "<li>Choose a recovery plan.</li>"; return; }
+  const context = { birth_year: Number($("birth").value), sex: $("sex").value, pregnant: $("pregnant").checked,
+    breastfeeding: $("breastfeeding").checked, allergies: list($("allergies").value),
+    comorbidities: [...document.querySelectorAll(".comorb:checked")].map((c) => c.value) };
+  if ($("weight").value) context.weight_kg = Number($("weight").value);
+  if ($("diet").value) context.diet = $("diet").value;
+  const caregivers = $("cg_name").value.trim() ? [{ name: $("cg_name").value.trim(), relation: $("cg_rel").value.trim() || "family",
+ }] : [];
+  const contacts = [];
+  for (const el of document.querySelectorAll('#contacts [data-f="name"]')) {
+    const phone = document.querySelector(`#contacts [data-role="${el.dataset.role}"][data-f="phone"]`).value.trim();
+    if (el.value.trim() && phone) contacts.push({ role: el.dataset.role, name: el.value.trim(), phone });
+  }
+  const variants = req.variant_groups.map((g) => ({ group: g.id,
+    options: [...document.querySelectorAll(`[data-group="${g.id}"]:checked`)].map((i) => i.value) })).filter((v) => v.options.length);
+  const profile = { display_name: $("name").value.trim(), registered_phones: [],
+    preferred_language: $("lang").value, timezone: {{ timezone | tojson }}, respondent: $("respondent").value, caregivers, context,
+    contacts: contacts.filter((c) => ["emergency_services", "crisis_line"].includes(c.role)) };
+  const plan = { template_id: req.id, template_version: req.version,
+    episode: { diagnosis: $("diagnosis").value.trim(), ...($("procedure").value.trim() ? { procedure: $("procedure").value.trim() } : {}),
+      ...($("doctor").value.trim() ? { treating_doctor: $("doctor").value.trim() } : {}) },
+    variants, prescriptions: [...document.querySelectorAll("#rxlist .rx")].map(rxData).filter(Boolean),
+    contacts: contacts.filter((c) => !["emergency_services", "crisis_line"].includes(c.role)),
+    clinician_notes: $("notes").value.split("\n").map((s) => s.trim()).filter(Boolean) };
+
+  $("submit").disabled = true;
+  try {
+    const r = await fetch("/api/patients", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ profile, plan, recovery_day: Number($("day").value) }) });
+    const body = await r.json();
+    if (r.ok) {
+      $("done").innerHTML = `<div class="ok">Added with patient ID <b>${body.patient_code}</b> on ${req.name}, day ${$("day").value}.
+        <a href="/patients/${body.patient_code}">Open patient</a> · <a href="/simulator">Try a call</a></div>`;
+      $("form").querySelectorAll("input, select, textarea").forEach((el) => el.disabled = true);
+    } else {
+      const items = Array.isArray(body.detail) ? body.detail : [body.detail];
+      $("problems").innerHTML = items.map((p) => `<li>${typeof p === "string" ? p : (p.msg || JSON.stringify(p))}</li>`).join("");
+    }
+  } catch (e) { $("problems").innerHTML = `<li>${e.message}</li>`; }
+  finally { $("submit").disabled = false; }
+};
+</script>
+{% endblock %}

@@ -1,0 +1,2072 @@
+{
+  "version": "2026.11.4",
+  "parameters": [
+    {
+      "id": "body_temperature",
+      "name": "Body temperature",
+      "description": "Temperature measured with a thermometer (mouth or armpit).",
+      "value_type": "number",
+      "unit": "Cel",
+      "accepted_units": [
+        {
+          "unit": "[degF]",
+          "factor": 0.5555555556,
+          "offset": -17.7777777778
+        }
+      ],
+      "plausible": {
+        "min": 34,
+        "max": 43
+      },
+      "worse_when": "higher",
+      "sources": [
+        "self_measured",
+        "clinician"
+      ],
+      "ask": {
+        "text": "Have you checked your temperature today? What did the thermometer show?",
+        "translations": [
+          {
+            "language": "hi",
+            "text": "क्या आपने आज थर्मामीटर से बुखार नापा? कितना आया?"
+          }
+        ]
+      },
+      "lay_terms": [
+        "fever",
+        "temperature",
+        "bukhar",
+        "बुखार"
+      ],
+      "codes": [
+        {
+          "system": "loinc",
+          "code": "8310-5",
+          "display": "Body temperature"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "body_weight",
+      "name": "Body weight",
+      "description": "Weight on home scales, measured each morning after using the toilet and before eating.",
+      "value_type": "number",
+      "unit": "kg",
+      "accepted_units": [
+        {
+          "unit": "[lb_av]",
+          "factor": 0.45359237
+        }
+      ],
+      "plausible": {
+        "min": 2,
+        "max": 300
+      },
+      "worse_when": "higher",
+      "sources": [
+        "self_measured",
+        "clinician"
+      ],
+      "ask": "What did your weight show on the scale this morning?",
+      "lay_terms": [
+        "weight",
+        "वज़न"
+      ],
+      "codes": [
+        {
+          "system": "loinc",
+          "code": "29463-7",
+          "display": "Body weight"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "feels_feverish",
+      "name": "Feels feverish",
+      "description": "Patient feels hot, shivery or has chills. Used when no thermometer is available.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Do you feel feverish, hot or shivery right now?",
+      "lay_terms": [
+        "feeling hot",
+        "chills",
+        "shivering",
+        "ठंड लगना"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "body_aches",
+      "name": "Body aches or headache",
+      "description": "Aching muscles, joints, headache or pain behind the eyes.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Do you have body aches or a headache?",
+      "status": "proposed"
+    },
+    {
+      "id": "vomiting_episodes_24h",
+      "name": "Vomiting episodes in the last 24 hours",
+      "description": "Number of times the patient has vomited in the past 24 hours.",
+      "value_type": "count",
+      "unit": "{episodes}/d",
+      "plausible": {
+        "min": 0,
+        "max": 50
+      },
+      "worse_when": "higher",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "How many times have you vomited in the last 24 hours?",
+      "status": "proposed"
+    },
+    {
+      "id": "unable_to_keep_fluids_down",
+      "name": "Unable to keep fluids down",
+      "description": "Vomits soon after every drink, or cannot drink at all.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Are you able to keep water down, or does it come back up every time?",
+      "status": "proposed"
+    },
+    {
+      "id": "fluid_intake",
+      "name": "Fluid intake",
+      "description": "Total drinks (water, ORS, juice, soup) over the previous day.",
+      "value_type": "number",
+      "unit": "L/d",
+      "accepted_units": [
+        {
+          "unit": "{glass}/d",
+          "factor": 0.25
+        }
+      ],
+      "plausible": {
+        "min": 0,
+        "max": 10
+      },
+      "worse_when": "lower",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Roughly how many glasses of water, ORS or other drinks did you have yesterday?",
+      "status": "proposed"
+    },
+    {
+      "id": "hours_since_last_urination",
+      "name": "Hours since last passing urine",
+      "description": "Time since the patient last passed urine.",
+      "value_type": "number",
+      "unit": "h",
+      "plausible": {
+        "min": 0,
+        "max": 72
+      },
+      "worse_when": "higher",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "When did you last pass urine? About how many hours ago?",
+      "status": "proposed"
+    },
+    {
+      "id": "abdominal_pain_score",
+      "name": "Abdominal pain score",
+      "description": "Stomach pain rated from 0 (none) to 10 (worst imaginable).",
+      "value_type": "scale",
+      "scale": {
+        "min": 0,
+        "max": 10,
+        "anchors": [
+          {
+            "value": 0,
+            "label": "no pain"
+          },
+          {
+            "value": 5,
+            "label": "moderate"
+          },
+          {
+            "value": 10,
+            "label": "worst imaginable"
+          }
+        ]
+      },
+      "worse_when": "higher",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "On a scale of 0 to 10, where 10 is the worst pain you can imagine, how bad is any stomach pain right now?",
+      "status": "proposed"
+    },
+    {
+      "id": "bleeding_gums_or_nose",
+      "name": "Bleeding from gums or nose",
+      "description": "Any bleeding from the gums (e.g. when brushing) or nose.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Have you noticed any bleeding from your gums or nose?",
+      "status": "proposed"
+    },
+    {
+      "id": "blood_in_vomit_or_stool",
+      "name": "Blood in vomit or stool",
+      "description": "Vomiting blood or coffee-ground material, or black, tarry or bloody stools.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Have you seen any blood when vomiting, or any black or bloody stools?",
+      "status": "proposed"
+    },
+    {
+      "id": "drowsiness_or_confusion",
+      "name": "Drowsiness, restlessness or confusion",
+      "description": "Unusually sleepy, hard to wake, restless or confused. Often reported by a caregiver.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Is the patient unusually sleepy, hard to wake up, restless or confused?",
+      "status": "proposed"
+    },
+    {
+      "id": "breathing_difficulty",
+      "name": "Difficulty breathing",
+      "description": "Shortness of breath at rest or with light activity.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Are you having any difficulty breathing, or feeling short of breath?",
+      "status": "proposed"
+    },
+    {
+      "id": "chest_pain",
+      "name": "Chest pain",
+      "description": "Any new pain or tightness in the chest.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Do you have any pain or tightness in your chest?",
+      "status": "proposed"
+    },
+    {
+      "id": "itchy_rash",
+      "name": "Itchy rash",
+      "description": "Itchy red rash, often on hands and feet, during dengue recovery.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Do you have any itchy rash on your skin?",
+      "status": "proposed"
+    },
+    {
+      "id": "fatigue",
+      "name": "Tiredness",
+      "description": "Feeling weak or tired more easily than usual.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Are you feeling more tired or weak than usual?",
+      "status": "proposed"
+    },
+    {
+      "id": "platelet_count",
+      "name": "Platelet count",
+      "description": "Platelets from a blood test report.",
+      "value_type": "number",
+      "unit": "10*3/uL",
+      "accepted_units": [
+        {
+          "unit": "/uL",
+          "factor": 0.001
+        },
+        {
+          "unit": "10*9/L",
+          "factor": 1
+        }
+      ],
+      "plausible": {
+        "min": 1,
+        "max": 1500
+      },
+      "worse_when": "lower",
+      "sources": [
+        "lab"
+      ],
+      "ask": "Did you get your blood test report? What was the platelet count?",
+      "lay_terms": [
+        "platelets",
+        "plates",
+        "प्लेटलेट्स"
+      ],
+      "codes": [
+        {
+          "system": "loinc",
+          "code": "777-3",
+          "display": "Platelets [#/volume] in Blood by Automated count"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "incision_pain_score",
+      "name": "Wound pain score",
+      "description": "Pain at the surgical wound rated from 0 to 10.",
+      "value_type": "scale",
+      "scale": {
+        "min": 0,
+        "max": 10,
+        "anchors": [
+          {
+            "value": 0,
+            "label": "no pain"
+          },
+          {
+            "value": 5,
+            "label": "moderate"
+          },
+          {
+            "value": 10,
+            "label": "worst imaginable"
+          }
+        ]
+      },
+      "worse_when": "higher",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "On a scale of 0 to 10, how much pain do you have around your wound right now?",
+      "status": "proposed"
+    },
+    {
+      "id": "wound_redness_spreading",
+      "name": "Spreading redness around the wound",
+      "description": "Redness, warmth or swelling around the wound that is getting bigger.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Is there any redness or swelling around your wound that is spreading or getting bigger?",
+      "status": "proposed"
+    },
+    {
+      "id": "wound_discharge",
+      "name": "Wound discharge",
+      "description": "What, if anything, is leaking from the wound.",
+      "value_type": "category",
+      "categories": [
+        {
+          "id": "none",
+          "label": "Nothing",
+          "lay_phrases": [
+            "dry",
+            "nothing coming out"
+          ]
+        },
+        {
+          "id": "clear",
+          "label": "Clear or slightly watery",
+          "lay_phrases": [
+            "watery",
+            "clear fluid"
+          ]
+        },
+        {
+          "id": "blood_tinged",
+          "label": "Pink or a little blood",
+          "lay_phrases": [
+            "pinkish",
+            "a few drops of blood"
+          ]
+        },
+        {
+          "id": "pus",
+          "label": "Thick yellow or green",
+          "lay_phrases": [
+            "pus",
+            "yellow stuff",
+            "मवाद"
+          ]
+        },
+        {
+          "id": "foul_smelling",
+          "label": "Bad-smelling",
+          "lay_phrases": [
+            "smells bad",
+            "बदबू"
+          ]
+        }
+      ],
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Is anything leaking from your wound? If so, what does it look like?",
+      "status": "proposed"
+    },
+    {
+      "id": "wound_opening",
+      "name": "Wound opening",
+      "description": "Edges of the wound have come apart.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Has any part of the wound opened up or come apart?",
+      "status": "proposed"
+    },
+    {
+      "id": "scar_numbness",
+      "name": "Numbness around the scar",
+      "description": "Numb or tingling skin around the incision.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Does the skin around your scar feel numb or tingly?",
+      "status": "proposed"
+    },
+    {
+      "id": "vaginal_bleeding_pads_per_hour",
+      "name": "Vaginal bleeding rate",
+      "description": "How many full-size sanitary pads are soaked through in one hour.",
+      "value_type": "number",
+      "unit": "{pads}/h",
+      "plausible": {
+        "min": 0,
+        "max": 10
+      },
+      "worse_when": "higher",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "How quickly are you soaking through sanitary pads? About how many full pads in an hour?",
+      "status": "proposed"
+    },
+    {
+      "id": "passing_large_clots",
+      "name": "Passing large clots",
+      "description": "Blood clots larger than a lemon.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Are you passing any blood clots? Are any of them bigger than a lemon?",
+      "status": "proposed"
+    },
+    {
+      "id": "calf_pain_or_swelling",
+      "name": "Calf pain or swelling",
+      "description": "Pain, swelling, redness or warmth in one leg, especially the calf.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Is either of your legs painful, swollen, red or warm, especially the calf?",
+      "status": "proposed"
+    },
+    {
+      "id": "severe_headache_or_vision_changes",
+      "name": "Severe headache or vision changes",
+      "description": "Severe headache that won't go away, blurred vision or seeing flashing lights.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Have you had a severe headache that won't go away, or any blurred vision or flashing lights?",
+      "status": "proposed"
+    },
+    {
+      "id": "self_harm_thoughts",
+      "name": "Thoughts of self-harm",
+      "description": "Thoughts of harming oneself or the baby.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Some new mothers have frightening thoughts, like harming themselves or the baby. Have you had any thoughts like that?",
+      "status": "proposed"
+    },
+    {
+      "id": "breast_red_painful_area",
+      "name": "Red, painful area on the breast",
+      "description": "A hot, red, painful or hard area on one breast.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Do you have any red, hot or painful area on either breast?",
+      "status": "proposed"
+    },
+    {
+      "id": "skin_red_spots",
+      "name": "Red spots on the skin",
+      "description": "New small red or purple spots or patches on the skin that do not fade when pressed.",
+      "ask": "Have you noticed any new red spots or patches on your skin?",
+      "lay_terms": [
+        "red dots",
+        "लाल धब्बे"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "blood_in_urine",
+      "name": "Blood in urine",
+      "description": "Red, pink or cola-coloured urine.",
+      "ask": "Have you noticed any blood or red colour in your urine?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "heavy_menstrual_bleeding",
+      "name": "Heavy menstrual bleeding",
+      "description": "Periods much heavier than usual.",
+      "ask": "Is your period much heavier than usual?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "severe_abdominal_pain",
+      "name": "Severe abdominal pain",
+      "description": "Stomach pain the patient describes as severe.",
+      "ask": "Do you have severe pain in your stomach?",
+      "lay_terms": [
+        "पेट में तेज़ दर्द"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "persistent_vomiting",
+      "name": "Persistent vomiting",
+      "description": "Vomiting again and again.",
+      "ask": "Are you vomiting again and again?",
+      "lay_terms": [
+        "बार-बार उल्टी"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "poor_oral_intake",
+      "name": "Poor oral intake",
+      "description": "Refusing or unable to eat and drink enough.",
+      "ask": "Are you able to eat and drink, or are you hardly taking anything?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "seizure",
+      "name": "Seizure",
+      "description": "A fit or convulsion.",
+      "ask": "Has there been any fit or convulsion?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pale_cold_clammy_skin",
+      "name": "Pale, cold or clammy skin",
+      "description": "Skin that is pale, cold or sweaty and sticky to touch.",
+      "ask": "Does the skin feel cold, pale or sticky with sweat?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "severe_headache",
+      "name": "Severe headache",
+      "description": "A severe headache that does not go away.",
+      "ask": "Do you have a severe headache that won't go away?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "excessive_thirst",
+      "name": "Excessive thirst",
+      "description": "Very thirsty with a dry mouth.",
+      "ask": "Are you very thirsty, with a dry mouth?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "persistent_crying",
+      "name": "Constant crying (child)",
+      "description": "A young child who keeps crying and cannot be settled.",
+      "ask": "Is the child crying constantly and not settling?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "low_mood",
+      "name": "Low mood",
+      "description": "Feeling sad, low or hopeless most of the day.",
+      "ask": "Have you been feeling low or sad most of the time?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "coughing_blood",
+      "name": "Coughing up blood",
+      "description": "Blood or blood-stained phlegm when coughing.",
+      "ask": "Have you coughed up any blood?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "collapse",
+      "name": "Collapse or fainting",
+      "description": "Fainting, collapsing or becoming unresponsive. Usually reported by someone else.",
+      "ask": "Has the patient fainted or collapsed?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "wound_bleeding",
+      "name": "Fresh bleeding from the wound",
+      "description": "New bleeding from the surgical wound.",
+      "ask": "Is there any fresh bleeding from the wound?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "urination_pain_burning",
+      "name": "Pain or burning when passing urine",
+      "description": "Pain, stinging or burning when passing urine.",
+      "ask": "Does it hurt or burn when you pass urine?",
+      "lay_terms": [
+        "पेशाब में जलन"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "leaking_urine",
+      "name": "Leaking urine",
+      "description": "Urine leaking without control.",
+      "ask": "Are you leaking any urine without meaning to?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "severe_pain",
+      "name": "Severe pain",
+      "description": "Pain the patient describes as severe, anywhere.",
+      "ask": "Do you have any severe pain?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "headache",
+      "name": "Headache",
+      "description": "Any headache.",
+      "ask": "Do you have a headache?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "headache_unrelieved",
+      "name": "Headache not relieved by painkillers",
+      "description": "A headache that does not clear after taking pain relief.",
+      "ask": "Has the headache gone after taking a painkiller?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "nausea",
+      "name": "Nausea",
+      "description": "Feeling sick.",
+      "ask": "Do you feel sick, as if you might vomit?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "new_cough",
+      "name": "New cough",
+      "description": "A cough that has started since the operation or illness.",
+      "ask": "Have you started coughing?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "vaginal_bleeding",
+      "name": "Vaginal bleeding",
+      "description": "Any vaginal bleeding, including normal bleeding after birth.",
+      "ask": "Are you still having vaginal bleeding? Is it getting lighter or heavier?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "wound_slightly_red_or_sore",
+      "name": "Wound slightly red or sore",
+      "description": "Mild redness or soreness of the wound that is not getting worse.",
+      "ask": "Is the wound a little red or sore?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "diarrhoea",
+      "name": "Diarrhoea",
+      "description": "Loose or watery stools, more often than usual.",
+      "ask": "Are you having loose or watery stools?",
+      "lay_terms": [
+        "loose motion",
+        "दस्त"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "difficulty_passing_urine",
+      "name": "Difficulty passing urine",
+      "description": "Unable to pass urine, or passing it with difficulty.",
+      "ask": "Are you having any trouble passing urine?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "swollen_abdomen",
+      "name": "Swollen abdomen",
+      "description": "The tummy is swollen or bloated and hard.",
+      "ask": "Does the tummy look swollen or feel hard?",
+      "lay_terms": [
+        "पेट फूला हुआ"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pain_increasing",
+      "name": "Pain getting worse",
+      "description": "Pain that is increasing instead of easing.",
+      "ask": "Is the pain getting worse rather than better?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pain_unrelieved_by_painkillers",
+      "name": "Pain not relieved by painkillers",
+      "description": "Pain or discomfort that continues despite the prescribed painkillers.",
+      "ask": "Is the pain still there even after the painkillers?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "constipation",
+      "name": "Constipation",
+      "description": "Hard stools, or no bowel movement for longer than usual.",
+      "ask": "Have you been able to open your bowels normally?",
+      "lay_terms": [
+        "कब्ज़"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "shoulder_tip_pain",
+      "name": "Shoulder pain after keyhole surgery",
+      "description": "Pain in the shoulder or shoulder tip after laparoscopic surgery, caused by the gas used.",
+      "ask": "Do you have any pain in your shoulder?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "testicular_swelling_worsening",
+      "name": "Testicular swelling or pain getting worse",
+      "description": "Swelling or pain in the scrotum or testicles that is increasing.",
+      "ask": "Is any swelling or pain in the scrotum getting worse?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "scrotal_swelling",
+      "name": "Scrotal swelling",
+      "description": "Swelling or tenderness of the scrotum or genitals.",
+      "ask": "Is there any swelling of the scrotum or genital area?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "hours_since_last_bowel_movement",
+      "name": "Hours since last bowel movement",
+      "description": "Time since the bowels last opened.",
+      "value_type": "number",
+      "unit": "h",
+      "plausible": {
+        "min": 0,
+        "max": 720
+      },
+      "worse_when": "higher",
+      "ask": "When did you last open your bowels?",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "dizziness_lightheaded",
+      "name": "Dizziness or light-headedness",
+      "description": "Feeling dizzy, faint or light-headed.",
+      "ask": "Do you feel dizzy or light-headed?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "limb_numbness_weakness",
+      "name": "Weakness, numbness or tingling in arms or legs",
+      "description": "New weakness, numbness or tingling in an arm or leg.",
+      "ask": "Do you have any new weakness, numbness or tingling in your arms or legs?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "lump_at_surgery_site",
+      "name": "Firm lump at the operation site",
+      "description": "A firm lump or hardness where the operation was done.",
+      "ask": "Do you feel a firm lump where the operation was?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "wound_bruising",
+      "name": "Bruising around the wound",
+      "description": "Bruising near the wound or in the groin.",
+      "ask": "Is there any bruising around the wound?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "jaundice",
+      "name": "Yellow skin or eyes",
+      "description": "The skin or the whites of the eyes turn yellow.",
+      "ask": "Has your skin or the white part of your eyes turned yellow?",
+      "lay_terms": [
+        "पीलिया",
+        "आंखें पीली"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pale_grey_stools",
+      "name": "Pale or grey stools",
+      "description": "Stools that are pale, clay-coloured or grey.",
+      "ask": "Have your stools become pale or grey in colour?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "sore_throat",
+      "name": "Sore throat",
+      "description": "A sore throat, for example from the breathing tube used during the anaesthetic.",
+      "ask": "Do you have a sore throat?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "stoma_no_output_hours",
+      "name": "Hours since the stoma last worked",
+      "description": "Time since the stoma last put out any fluid or stool.",
+      "value_type": "number",
+      "unit": "h",
+      "plausible": {
+        "min": 0,
+        "max": 240
+      },
+      "worse_when": "higher",
+      "ask": "When did your stoma bag last have anything in it?",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "bowel_movements_stopped",
+      "name": "Bowel movements suddenly stopped",
+      "description": "Bowels were opening, then suddenly stopped.",
+      "ask": "Were your bowels opening and then suddenly stopped?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "rectal_drainage_increased",
+      "name": "More drainage from the rectum",
+      "description": "Increasing fluid, mucus or blood from the back passage.",
+      "ask": "Is there more drainage from your back passage than before?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "rectal_heaviness",
+      "name": "Heaviness in the rectal area",
+      "description": "A feeling of heaviness or pressure in the back passage.",
+      "ask": "Do you feel heaviness or pressure in your back passage?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "low_appetite",
+      "name": "Low appetite",
+      "description": "Not feeling like eating.",
+      "ask": "How is your appetite?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "rectal_urge_or_mucus",
+      "name": "Urge to open bowels or mucus leak",
+      "description": "Feeling the need to open the bowels, or leaking a little mucus, from a remaining rectum.",
+      "ask": "Do you feel the urge to open your bowels, or leak any mucus, from your back passage?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "vaginal_bleeding_heavier_than_spotting",
+      "name": "Vaginal bleeding heavier than spotting",
+      "description": "Vaginal bleeding that is more than light spotting.",
+      "ask": "Is the vaginal bleeding more than light spotting?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "vaginal_discharge_foul",
+      "name": "Bad-smelling vaginal discharge",
+      "description": "Vaginal discharge with a bad smell.",
+      "ask": "Do you have any vaginal discharge with a bad smell?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "vaginal_discharge_watery_heavy",
+      "name": "Heavy watery vaginal discharge",
+      "description": "A heavy, watery discharge from the vagina.",
+      "ask": "Do you have a heavy, watery discharge from the vagina?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "no_gas_or_stool",
+      "name": "Unable to pass wind or stool",
+      "description": "Cannot pass any gas or have a bowel movement.",
+      "ask": "Are you able to pass wind and open your bowels?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "eye_pain_severe",
+      "name": "Severe eye pain",
+      "description": "Severe pain in the operated eye, especially if painkillers don't help.",
+      "ask": "Is there severe pain in the operated eye?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "vision_sudden_loss",
+      "name": "Sudden loss or rapid worsening of vision",
+      "description": "Vision in the operated eye suddenly drops, or gets worse quickly.",
+      "ask": "Has the vision in that eye suddenly got worse?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "eye_redness_increasing",
+      "name": "Eye getting redder and more painful",
+      "description": "Redness, pain or blurring of the operated eye that is increasing in the days or weeks after surgery.",
+      "ask": "Is the eye getting redder, more painful or more blurred?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "eyelid_swelling",
+      "name": "Swollen eyelid",
+      "description": "Swelling of the eyelids of the operated eye.",
+      "ask": "Are the eyelids swollen?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "eye_discharge_sticky",
+      "name": "Sticky or coloured eye discharge",
+      "description": "Increasingly sticky, yellow or green discharge from the operated eye.",
+      "ask": "Is there sticky, yellow or green discharge from the eye?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "flashes_floaters_new",
+      "name": "New flashes or floaters",
+      "description": "New or suddenly increased floaters (dots, lines) or flashes of light.",
+      "ask": "Are you seeing new floaters or flashes of light?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "vision_shadow_distortion",
+      "name": "Shadow or distortion in vision",
+      "description": "A dark curtain or shadow across the vision, or new wavy, distorted vision.",
+      "ask": "Is there any shadow or curtain across your vision, or wavy lines?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "eye_drop_reaction",
+      "name": "Reaction to eye drops",
+      "description": "The eye or eyelid becomes redder, swollen or itchy after using the drops.",
+      "ask": "Does the eye get redder, swollen or itchy after you use the drops?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "eye_mild_symptoms",
+      "name": "Mild eye redness, watering or grittiness",
+      "description": "Mild redness, watering, grittiness, blurring or light sensitivity after eye surgery.",
+      "ask": "Is the eye a little red, watery or gritty?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "oxygen_saturation",
+      "name": "Oxygen saturation",
+      "description": "Blood oxygen level from a fingertip pulse oximeter.",
+      "value_type": "number",
+      "unit": "%",
+      "plausible": {
+        "min": 50,
+        "max": 100
+      },
+      "worse_when": "lower",
+      "sources": [
+        "self_measured",
+        "clinician"
+      ],
+      "ask": "If you have a pulse oximeter, what does it show for your oxygen level?",
+      "codes": [
+        {
+          "system": "loinc",
+          "code": "59408-5",
+          "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "respiratory_rate",
+      "name": "Breathing rate",
+      "description": "Breaths per minute, counted at rest.",
+      "value_type": "number",
+      "unit": "/min",
+      "plausible": {
+        "min": 5,
+        "max": 150
+      },
+      "worse_when": "higher",
+      "sources": [
+        "self_measured",
+        "clinician"
+      ],
+      "ask": "Can you count the breaths for one full minute while resting? How many were there?",
+      "status": "proposed"
+    },
+    {
+      "id": "blue_lips_or_fingertips",
+      "name": "Blue or grey lips, skin or fingertips",
+      "description": "Lips, gums, nails, fingertips or skin turning blue or grey.",
+      "ask": "Are the lips, fingertips or skin looking blue or grey?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "coughing_dark_mucus",
+      "name": "Coughing up dark mucus",
+      "description": "Coughing up dark, rusty or brown phlegm.",
+      "ask": "Is the phlegm you cough up dark or rusty?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "breathless_lying_flat",
+      "name": "Needs to sit up or lean forward to breathe",
+      "description": "Has to lean forward or sit up, or use more pillows, to breathe comfortably.",
+      "ask": "Do you need to sit up or lean forward to breathe more easily?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "chest_indrawing",
+      "name": "Chest pulling in with each breath (child)",
+      "description": "The chest or the skin between the ribs sucks in with each breath, or the nostrils flare.",
+      "ask": "Does the child's chest pull in, or do the nostrils flare, with each breath?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "grunting",
+      "name": "Grunting when breathing (child)",
+      "description": "A grunting noise with each breath out.",
+      "ask": "Is the child making a grunting noise when breathing?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "floppy_child",
+      "name": "Limp, floppy or very inactive child",
+      "description": "A child who is limp, floppy, very tired or hardly moving.",
+      "ask": "Is the child limp or floppy, or hardly moving?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "racing_heart",
+      "name": "Fast or racing heartbeat",
+      "description": "A heartbeat that feels fast, racing or pounding at rest.",
+      "ask": "Does your heart feel like it is racing or pounding?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "face_droop",
+      "name": "Face drooping on one side",
+      "description": "One side of the face droops or won't move.",
+      "ask": "Is one side of the face drooping?",
+      "lay_terms": [
+        "मुंह टेढ़ा"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "slurred_speech",
+      "name": "Slurred speech or trouble talking",
+      "description": "Speech that is slurred, or difficulty finding or saying words.",
+      "ask": "Is the speech slurred, or is it hard to talk?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "one_sided_weakness",
+      "name": "Weakness on one side of the body",
+      "description": "Sudden weakness or numbness of the arm, leg or face on one side.",
+      "ask": "Is there weakness or numbness on one side of the body?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "infection_site_worse",
+      "name": "Infection site getting worse, or a new wound",
+      "description": "More redness, swelling or a bad smell at a known infection site, or a new wound.",
+      "ask": "Is the place where you had the infection getting redder, more swollen or smelly, or do you have a new wound?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "post_sepsis_symptoms",
+      "name": "Post-sepsis recovery symptoms",
+      "description": "Weakness, tiredness, aches, hair loss, brittle nails, dry or itchy skin, poor sleep, low appetite, poor concentration, anxiety, low mood or flashbacks after sepsis.",
+      "ask": "How are you feeling in body and mind since you got home? Any weakness, poor sleep, low mood or worry?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "unable_to_cope",
+      "name": "Unable to cope",
+      "description": "Feeling overwhelmed, or unable to cope with daily life or feelings.",
+      "ask": "Are you feeling overwhelmed, or that you can't cope?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "heart_rate",
+      "name": "Heart rate",
+      "description": "Pulse in beats per minute, measured at rest.",
+      "value_type": "number",
+      "unit": "/min",
+      "plausible": {
+        "min": 20,
+        "max": 250
+      },
+      "sources": [
+        "self_measured",
+        "clinician"
+      ],
+      "ask": "If you have a BP machine or can check your pulse, what is your heart rate?",
+      "codes": [
+        {
+          "system": "loinc",
+          "code": "8867-4",
+          "display": "Heart rate"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "systolic_bp",
+      "name": "Systolic blood pressure",
+      "description": "The top number of a blood pressure reading.",
+      "value_type": "number",
+      "unit": "mm[Hg]",
+      "plausible": {
+        "min": 50,
+        "max": 280
+      },
+      "sources": [
+        "self_measured",
+        "clinician"
+      ],
+      "ask": "If you checked your blood pressure today, what was the top number?",
+      "codes": [
+        {
+          "system": "loinc",
+          "code": "8480-6",
+          "display": "Systolic blood pressure"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pink_frothy_sputum",
+      "name": "Pink, frothy spit",
+      "description": "Coughing up pink, foamy spit.",
+      "ask": "Are you coughing up any pink or foamy spit?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "waking_breathless",
+      "name": "Waking up breathless",
+      "description": "Waking 1 to 2 hours after falling asleep because of breathlessness.",
+      "ask": "Do you wake up at night short of breath?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "ankle_swelling",
+      "name": "Swollen feet, ankles or legs",
+      "description": "Swelling of the feet, ankles or legs; shoes or clothes feeling tight.",
+      "ask": "Are your feet, ankles or legs more swollen? Do your shoes feel tight?",
+      "lay_terms": [
+        "पैरों में सूजन"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pulse_irregular",
+      "name": "Pulse very slow, very fast or irregular",
+      "description": "The heartbeat feels very slow, very fast or not steady.",
+      "ask": "Does your heartbeat feel very slow, very fast or irregular?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "breathless_on_activity_worse",
+      "name": "More breathless with normal activities",
+      "description": "Getting more short of breath than usual with everyday activities.",
+      "ask": "Are you more breathless than usual when doing everyday things?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "sputum_change",
+      "name": "More or changed phlegm",
+      "description": "More phlegm than usual, or thicker or a different colour.",
+      "ask": "Is there more phlegm than usual, or has it become thicker or changed colour?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "reliever_use_increased",
+      "name": "Using the reliever inhaler more",
+      "description": "Needing the quick-relief inhaler or nebuliser more often than usual.",
+      "ask": "Are you needing your reliever inhaler more often than usual?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "poor_sleep",
+      "name": "Poor sleep",
+      "description": "Sleeping badly, or woken by symptoms.",
+      "ask": "How have you been sleeping? Have your symptoms woken you up?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "medicine_not_helping",
+      "name": "Medicines not helping",
+      "description": "The usual medicines are not controlling the symptoms.",
+      "ask": "Do your usual medicines seem to be helping?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "foot_numb_cold_pale",
+      "name": "Foot numb, cold or pale",
+      "description": "Numbness, tingling, coldness or pale colour of the foot or leg below the operation, or not being able to move the toes.",
+      "ask": "Is the foot on the operated side numb, cold or pale, or hard to move?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "excessive_bruising",
+      "name": "Large or spreading bruise",
+      "description": "A very large, tense or spreading bruise or swelling near the operation.",
+      "ask": "Is there a very large or spreading bruise near the operation?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "urinary_frequency",
+      "name": "Passing urine very often",
+      "description": "Needing to pass urine much more often than usual.",
+      "ask": "Are you passing urine much more often than usual?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "sudden_vision_problem",
+      "name": "Sudden vision problem",
+      "description": "Sudden blurred, double or decreased vision in one or both eyes.",
+      "ask": "Has your vision suddenly become blurred, double or reduced?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "sudden_balance_loss",
+      "name": "Sudden dizziness or loss of balance",
+      "description": "Sudden dizziness, loss of balance or coordination, or falling.",
+      "ask": "Have you suddenly become dizzy or lost your balance?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pressure_sore",
+      "name": "Pressure sore or red skin",
+      "description": "A sore, broken or red area of skin over a bony part (heels, ankles, hips, tailbone, elbows).",
+      "ask": "Are there any sores or red patches on the heels, hips, tailbone or elbows?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "recent_fall",
+      "name": "Recent fall",
+      "description": "Has fallen since the last check.",
+      "ask": "Have you had any falls since we last spoke?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "swallowing_problem",
+      "name": "Swallowing problems",
+      "description": "Coughing or choking when eating or drinking, gurgling voice, or food coming back up.",
+      "ask": "Do you cough or choke when eating or drinking?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "mobility_problem",
+      "name": "Problems moving or getting up",
+      "description": "New or worsening difficulty moving around, moving joints, or getting out of bed or a chair.",
+      "ask": "Is it getting harder to move around or get out of bed or a chair?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "severe_dehydration",
+      "name": "Severe dehydration",
+      "description": "Dry, parched skin, a sunken face or eyes, very little urine.",
+      "ask": "Is the skin very dry, or the face or eyes sunken?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "too_weak_to_walk",
+      "name": "Too weak to walk",
+      "description": "Extreme weakness: too weak to walk or sit up without help.",
+      "ask": "Is the patient too weak to walk or sit up without help?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "dark_urine",
+      "name": "Dark urine",
+      "description": "Urine that is dark brown, cola-coloured or red.",
+      "ask": "Has the urine become dark, like tea or cola?",
+      "lay_terms": [
+        "काला पेशाब",
+        "गहरे रंग का पेशाब"
+      ],
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "vomited_medicine_dose",
+      "name": "Vomited a dose of medicine",
+      "description": "Vomited within 30 minutes of taking a dose of medicine.",
+      "ask": "Did you vomit soon after taking a dose of your malaria medicine?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "headache_worsening",
+      "name": "Headache getting worse",
+      "description": "A headache that keeps increasing.",
+      "ask": "Is your headache getting worse?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "chest_pain_spreading",
+      "name": "Chest pain spreading to arm, neck or jaw",
+      "description": "Chest pain or pressure that spreads to the arms, neck, jaw or back.",
+      "ask": "Is the pain spreading to your arm, neck or jaw?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "cold_sweat",
+      "name": "Sweating or turning pale",
+      "description": "Sudden sweating, clamminess, or losing colour.",
+      "ask": "Are you sweating, or have you gone pale?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "angina_worsening",
+      "name": "Angina getting worse",
+      "description": "Angina that is stronger, more frequent, longer, happens at rest, or is less helped by medicine.",
+      "ask": "Is your angina coming more often, lasting longer, happening at rest, or not settling with your spray or tablets?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "chest_pain_like_before_surgery",
+      "name": "Chest pain like the old angina",
+      "description": "Chest pain or tightness like the angina felt before heart surgery, as opposed to soreness of the wound.",
+      "ask": "Is this pain like the chest pain you had before your operation, or is it soreness around the wound?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "sudden_severe_headache",
+      "name": "Sudden severe headache",
+      "description": "A sudden, very severe headache.",
+      "ask": "Did a very bad headache come on suddenly?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pain_on_deep_breath",
+      "name": "Sharp pain on breathing in",
+      "description": "Sharp chest pain when taking a deep breath.",
+      "ask": "Do you get a sharp pain when you take a deep breath?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "chest_clicking_worse",
+      "name": "Breastbone clicking getting worse",
+      "description": "Clicking, grinding or movement felt in the breastbone that is getting worse.",
+      "ask": "Do you feel or hear a clicking in your breastbone, and is it getting worse?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "cannot_take_medicines",
+      "name": "Problems taking medicines",
+      "description": "Unable to take prescribed medicines because of side effects, vomiting, cost or running out.",
+      "ask": "Are you having any problems taking your medicines?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "skin_rash",
+      "name": "New skin rash",
+      "description": "A new rash on the skin.",
+      "ask": "Have you noticed any new rash on your skin?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "graft_leg_swelling_worse",
+      "name": "Graft leg swelling getting worse",
+      "description": "Swelling of the leg the vein was taken from that is getting worse, or does not go down when the leg is raised.",
+      "ask": "Is the swelling in your leg getting worse, or not going down when you raise it?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "bleeding_wont_stop",
+      "name": "Bleeding that won't stop",
+      "description": "Bleeding that does not stop with firm pressure.",
+      "ask": "Is there bleeding that won't stop when you press on it?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "joint_out_of_place",
+      "name": "Joint feels out of place",
+      "description": "The new joint feels as if it has slipped or popped out of position, often with sudden severe pain, the leg looking shorter or turned, or being unable to stand on it.",
+      "ask": "Does your new joint feel as if it has slipped or popped out of place?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "sudden_pain_cannot_bear_weight",
+      "name": "Sudden severe pain, can't bear weight",
+      "description": "Sudden, severe pain in the operated leg with being unable to put weight through it.",
+      "ask": "Did you get sudden, severe pain in the leg, and now you can't put weight on it?",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "comorbidities": [
+    {
+      "id": "diabetes",
+      "name": "Diabetes",
+      "synonyms": [
+        "sugar",
+        "शुगर"
+      ]
+    },
+    {
+      "id": "hypertension",
+      "name": "High blood pressure",
+      "synonyms": [
+        "BP",
+        "बीपी"
+      ]
+    },
+    {
+      "id": "chronic_kidney_disease",
+      "name": "Chronic kidney disease"
+    },
+    {
+      "id": "heart_disease",
+      "name": "Heart disease"
+    },
+    {
+      "id": "liver_disease",
+      "name": "Liver disease"
+    },
+    {
+      "id": "asthma_copd",
+      "name": "Asthma or COPD"
+    },
+    {
+      "id": "bleeding_disorder",
+      "name": "Bleeding disorder"
+    }
+  ],
+  "drug_classes": [
+    {
+      "id": "paracetamol",
+      "name": "Paracetamol",
+      "synonyms": [
+        "acetaminophen",
+        "Crocin",
+        "Dolo",
+        "Calpol"
+      ]
+    },
+    {
+      "id": "nsaid",
+      "name": "NSAID painkillers",
+      "synonyms": [
+        "ibuprofen",
+        "diclofenac",
+        "naproxen",
+        "mefenamic acid",
+        "Brufen",
+        "Combiflam"
+      ]
+    },
+    {
+      "id": "salicylate",
+      "name": "Aspirin",
+      "synonyms": [
+        "aspirin",
+        "Disprin",
+        "Ecosprin"
+      ]
+    },
+    {
+      "id": "antimalarial",
+      "name": "Antimalarials",
+      "synonyms": [
+        "artemether-lumefantrine",
+        "artesunate",
+        "chloroquine",
+        "primaquine"
+      ]
+    },
+    {
+      "id": "antibiotic",
+      "name": "Antibiotics"
+    },
+    {
+      "id": "anticoagulant",
+      "name": "Blood thinners",
+      "synonyms": [
+        "enoxaparin",
+        "heparin",
+        "warfarin"
+      ]
+    },
+    {
+      "id": "opioid",
+      "name": "Opioid painkillers",
+      "synonyms": [
+        "tramadol",
+        "morphine"
+      ]
+    },
+    {
+      "id": "laxative",
+      "name": "Laxatives and stool softeners",
+      "synonyms": [
+        "lactulose",
+        "isabgol"
+      ]
+    },
+    {
+      "id": "corticosteroid",
+      "name": "Steroid medicines",
+      "synonyms": [
+        "prednisolone",
+        "dexamethasone",
+        "methylprednisolone"
+      ]
+    },
+    {
+      "id": "antiplatelet",
+      "name": "Antiplatelet medicines",
+      "synonyms": [
+        "clopidogrel",
+        "ticagrelor",
+        "prasugrel"
+      ]
+    },
+    {
+      "id": "diuretic",
+      "name": "Water tablets (diuretics)",
+      "synonyms": [
+        "furosemide",
+        "torsemide",
+        "spironolactone"
+      ]
+    },
+    {
+      "id": "statin",
+      "name": "Statins",
+      "synonyms": [
+        "atorvastatin",
+        "rosuvastatin"
+      ]
+    },
+    {
+      "id": "beta_blocker",
+      "name": "Beta blockers",
+      "synonyms": [
+        "metoprolol",
+        "bisoprolol",
+        "carvedilol"
+      ]
+    },
+    {
+      "id": "ace_inhibitor_arb",
+      "name": "ACE inhibitors and ARBs",
+      "synonyms": [
+        "ramipril",
+        "enalapril",
+        "telmisartan",
+        "losartan"
+      ]
+    },
+    {
+      "id": "nitrate",
+      "name": "Nitrates",
+      "synonyms": [
+        "nitroglycerin",
+        "isosorbide",
+        "Sorbitrate"
+      ]
+    },
+    {
+      "id": "inhaler_reliever",
+      "name": "Reliever inhalers",
+      "synonyms": [
+        "salbutamol",
+        "levosalbutamol",
+        "Asthalin"
+      ]
+    },
+    {
+      "id": "inhaler_controller",
+      "name": "Preventer inhalers",
+      "synonyms": [
+        "budesonide",
+        "formoterol",
+        "tiotropium"
+      ]
+    },
+    {
+      "id": "eye_drops_antibiotic",
+      "name": "Antibiotic eye drops",
+      "synonyms": [
+        "moxifloxacin",
+        "chloramphenicol"
+      ]
+    },
+    {
+      "id": "eye_drops_steroid",
+      "name": "Steroid eye drops",
+      "synonyms": [
+        "prednisolone acetate",
+        "dexamethasone eye drops"
+      ]
+    },
+    {
+      "id": "pde5_inhibitor",
+      "name": "Erectile dysfunction medicines",
+      "synonyms": [
+        "sildenafil",
+        "tadalafil",
+        "vardenafil"
+      ]
+    }
+  ]
+}

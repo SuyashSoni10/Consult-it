@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.1",
+  "id": "general-discharge",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "general-discharge",
+    "name": "General discharge (any condition)",
+    "aliases": ["discharge", "going home from hospital", "छुट्टी"],
+    "category": "medical",
+    "summary": {
+      "text": "General guidance for the first weeks at home after a hospital stay, used when your condition does not yet have its own plan. Your discharge instructions from the hospital always come first.",
+      "spoken": "This is general advice for your first weeks at home after hospital. The discharge instructions your hospital gave you always come first."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "discharge",
+  "duration_days": 30,
+  "source_documents": ["doc.192"],
+
+  "phases": [
+    {
+      "id": "gen.ph.first_month",
+      "name": "First month at home",
+      "window": {"end": {"offset_days": 30}},
+      "risk": "moderate",
+      "summary": "Following your discharge plan helps you recover and avoid going back into hospital.",
+      "goals": ["Take every medicine as listed", "Go to every follow-up appointment", "Know who to call"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.192", "pages": [3], "quote": "Following your discharge plan can help you recover and prevent further problems."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "gen.instructions",
+      "topic": "follow_up_care",
+      "directive": "do",
+      "statement": "Read your discharge instructions carefully, and make sure the person caring for you reads and understands them too.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.192", "pages": [2], "quote": "Read them carefully to make sure you understand them. Your caregiver should also read and understand the instructions."}]
+    },
+    {
+      "id": "gen.medicine_list",
+      "topic": "medications",
+      "directive": "do",
+      "statement": "Keep a list of all your medicines and how and when to take each one. Ask your doctor to mark any new medicines, and any that were stopped or changed.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.192", "pages": [2], "quote": "A list of your all medicines and how and when to take them. Have your provider highlight any new medicines and any that need to be stopped or changed."}]
+    },
+    {
+      "id": "gen.appointments",
+      "topic": "follow_up_care",
+      "directive": "do",
+      "statement": "Keep the dates and times of all your appointments, with the names and phone numbers of the doctors you will see, and know who to call with questions, problems or an emergency.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.192", "pages": [2], "quote": "Dates and times of medical appointments. Make sure you have the names and phone numbers of any providers you will see."},
+        {"document": "doc.192", "pages": [3], "quote": "Who to call if you have questions, problems, or have an emergency."}
+      ]
+    },
+    {
+      "id": "gen.help_at_home",
+      "topic": "household_work",
+      "directive": "info",
+      "statement": "You may need help at first with personal care (bathing, eating, dressing, toilet), housework (cooking, cleaning, laundry, shopping) and health care (getting to appointments, managing medicines). Family or friends may be able to help.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.192", "pages": [1], "quote": "Personal care, such as bathing, eating, dressing, and toileting Household care, such as cooking, cleaning, laundry, and shopping"}]
+    },
+    {
+      "id": "gen.equipment",
+      "topic": "devices_equipment",
+      "directive": "info",
+      "statement": "Ask your nurse whether you need any equipment or supplies at home, such as a walker or cane, wheelchair, shower chair, commode, oxygen, dressings or skin care items.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.192", "pages": [2], "quote": "Ask your nurse or discharge planner if you will need any special equipment or supplies"}]
+    },
+    {
+      "id": "gen.diet_activity",
+      "topic": "activity",
+      "directive": "info",
+      "statement": "Your discharge instructions should say what you can and cannot eat, how active you can be, and whether you can climb stairs and carry things. If they don't, ask your care team.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.192", "pages": [3], "quote": "What you can and cannot eat. Do you need any special foods? How active you can be. Can you climb stairs and carry things?"}]
+    },
+    {
+      "id": "gen.dressings",
+      "topic": "wound_care",
+      "directive": "info",
+      "statement": "If you have bandages or dressings, follow your instructions on how and when to change them.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.192", "pages": [2], "quote": "How and when to change bandages and dressings."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "gen.rf.emergency",
+      "name": "General emergency signs",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "chest_pain", "op": "present"},
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "collapse", "op": "present"},
+        {"parameter": "drowsiness_or_confusion", "op": "present"},
+        {"parameter": "seizure", "op": "present"}
+      ]},
+      "description": "Chest pain, difficulty breathing, fainting or collapse, new confusion or drowsiness, or a fit.",
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These are emergency signs. Please call an ambulance or go to the nearest hospital emergency right now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ये इमरजेंसी के संकेत हैं। कृपया अभी एम्बुलेंस बुलाएं या तुरंत नज़दीकी अस्पताल की इमरजेंसी में जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "generated",
+      "review_notes": ["The source has no warning signs. These universal emergency signs were added by AI. Confirm the list."]
+    },
+    {
+      "id": "gen.rf.worried",
+      "name": "New or worsening problem",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gte", "value": 38, "unit": "Cel"},
+        {"parameter": "pain_increasing", "op": "present"},
+        {"parameter": "persistent_vomiting", "op": "present"},
+        {"parameter": "poor_oral_intake", "op": "present"}
+      ]},
+      "description": "A fever, pain that is getting worse, repeated vomiting, or not being able to eat or drink.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Please call your care team today so they can advise you."
+      },
+      "worsens_to": ["gen.rf.emergency"],
+      "origin": "generated",
+      "review_notes": ["Not in the source; a generic safety net added by AI. Confirm."]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "gen.ci.temp", "parameter": "body_temperature"},
+    {"id": "gen.ci.pain", "parameter": "pain_increasing"},
+    {"id": "gen.ci.eating", "parameter": "poor_oral_intake"},
+    {"id": "gen.ci.breathing", "parameter": "breathing_difficulty"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "gen.sched.weekly",
+      "phases": ["gen.ph.first_month"],
+      "every_hours": 72,
+      "questions": ["gen.ci.temp", "gen.ci.pain", "gen.ci.eating", "gen.ci.breathing"],
+      "include_medication_check": true,
+      "remind_items": ["gen.medicine_list", "gen.appointments"]
+    }
+  ],
+
+  "agent_instructions": [
+    "This is a fallback plan with little clinical content. For any specific question about the patient's condition, say that their discharge instructions or care team will advise, and log the question as unanswered.",
+    "Never give condition-specific advice that is not in this plan."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.192, with AI-added safety rules", "author": "Claude Code"}]
+  }
+}

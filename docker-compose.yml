@@ -1,0 +1,41 @@
+# Start everything with:  docker compose up --build
+# Then open http://localhost:8000  (simulator: http://localhost:8000/simulator)
+#
+# No keys are needed to start. Without GROQ_API_KEY the agent replies with a "not set up yet"
+# message; without GNANI_API_KEY the simulator uses text or browser speech. To enable them,
+# put the keys in a .env file next to this one (see .env.example) or export them in your shell.
+
+services:
+  db:
+    image: postgres:18          # 18+: the schema uses uuidv7()
+    environment:
+      POSTGRES_USER: postop
+      POSTGRES_PASSWORD: postop
+      POSTGRES_DB: postop
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postop -d postop"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-8000}:8000"   # host port: change with APP_PORT=... if 8000 is taken
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postop:postop@db:5432/postop
+      HOSPITAL_NAME: ${HOSPITAL_NAME:-Main hospital}
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      AGENT_MODEL: ${AGENT_MODEL:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GNANI_API_KEY: ${GNANI_API_KEY:-}
+    restart: unless-stopped
+
+volumes:
+  pgdata:

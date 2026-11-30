@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block body %}
+<h1>{{ p.name }} <span class="muted small">{{ p.code }}</span></h1>
+<p class="muted">{{ p.age }} years · {{ p.sex }} · language {{ p.language }}
+  {% if p.allergies %} · allergies: {{ p.allergies | join(', ') }}{% endif %}
+  {% if p.comorbidities %} · {{ p.comorbidities | join(', ') }}{% endif %}</p>
+{% for e in p.episodes %}
+<div class="card">
+  <b>{{ e.condition }}</b> <span class="pill">day {{ e.day_number }} after {{ e.anchor }}</span>
+  {% for ph in e.phases %}<span class="pill">{{ ph }}</span>{% endfor %}
+  <div class="small muted">{{ e.diagnosis }}{% if e.procedure %} · {{ e.procedure }}{% endif %} · plan {{ e.template_id }}</div>
+  {% if e.prescriptions %}<div class="small" style="margin-top:6px">Medicines: {{ e.prescriptions | join(' · ') }}</div>{% endif %}
+</div>
+{% else %}<div class="empty">No active recovery plan.</div>{% endfor %}
+
+<h2>Alerts</h2>
+{% set escalations = p.escalations %}{% set back = "/patients/" ~ p.code %}{% include "_escalations.html" %}
+
+<h2>Readings reported on calls (last 30 days)</h2>
+{% if p.readings %}
+<table>
+  <tr><th>When</th><th>What</th><th>Value</th><th></th></tr>
+  {% for r in p.readings %}
+  <tr><td class="small">{{ r.at | local }}</td><td>{{ r.name }}</td><td><b>{{ r.value }}</b></td>
+      <td class="small">{% if r.call_id %}<a href="/calls/{{ r.call_id }}">call</a>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<div class="empty">Nothing reported yet.</div>{% endif %}
+
+{% if p.doses %}
+<h2>Medicine doses reported</h2>
+<table><tr><th>When</th><th>Prescription</th><th>Status</th></tr>
+  {% for d in p.doses %}<tr><td class="small">{{ d.at | local }}</td><td>{{ d.prescription_id }}</td><td>{{ d.status }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+{% if p.unanswered %}
+<h2>Questions the plan couldn't answer</h2>
+<table><tr><th>When</th><th>Question</th></tr>
+  {% for q in p.unanswered %}<tr><td class="small"><a href="/calls/{{ q.call_id }}">{{ q.at | local }}</a></td><td>{{ q.question }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<h2>Calls</h2>
+{% set calls = p.calls %}{% set show_patient = false %}{% include "_calls.html" %}
+{% endblock %}

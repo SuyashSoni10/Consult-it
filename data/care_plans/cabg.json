@@ -1,0 +1,767 @@
+{
+  "schema_version": "1.1",
+  "id": "cabg",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "cabg",
+    "name": "Recovery after heart bypass surgery (CABG)",
+    "aliases": ["heart bypass", "bypass surgery", "coronary artery bypass graft", "CABG", "बायपास सर्जरी", "हार्ट बायपास"],
+    "category": "surgical",
+    "codes": [{"system": "icd10", "code": "Z95.1", "display": "Presence of aortocoronary bypass graft"}],
+    "summary": {
+      "text": "Bypass surgery uses a blood vessel from the leg, arm or chest to carry blood around a blocked heart artery. It takes 4 to 6 weeks to heal and start feeling better, most normal activities are possible after about 6 weeks, and full recovery takes 2 to 3 months. The breastbone needs protecting while it heals.",
+      "spoken": "Bypass surgery uses a blood vessel from your leg, arm or chest to carry blood around a blocked heart artery. It takes four to six weeks to start feeling better, and two to three months to fully recover. Your breastbone needs protecting while it heals."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "procedure",
+  "duration_days": 90,
+  "source_documents": ["doc.031", "doc.033", "doc.034", "doc.035", "doc.037"],
+
+  "variant_groups": [
+    {
+      "id": "cabg.graft",
+      "name": "Where the bypass vessel was taken from",
+      "question": "Do you have a wound on your leg or arm where a blood vessel was taken for the bypass?",
+      "options": [
+        {"id": "cabg.graft.leg", "name": "Leg"},
+        {"id": "cabg.graft.arm", "name": "Arm"},
+        {"id": "cabg.graft.chest_only", "name": "No leg or arm wound (chest artery only)"}
+      ]
+    }
+  ],
+
+  "milestones": [
+    {
+      "id": "cabg.ms.wounds_healed",
+      "name": "Wounds completely healed",
+      "description": "The chest and leg or arm wounds have closed completely, with no scabs or leaking.",
+      "confirmation": "clinician",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.031", "pages": [3], "quote": "DO NOT swim, soak in a hot tub, or take baths until your incision is completely healed."}]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "cabg.ph.first_weeks",
+      "name": "First 2 weeks",
+      "window": {"end": {"offset_days": 14}},
+      "risk": "high",
+      "summary": "Home from hospital, usually about a week after surgery. Someone should stay with you. Walk around the home, rest often and protect your breastbone.",
+      "goals": ["Walk around the home several times a day", "Breathing exercises", "Protect the breastbone"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.031", "pages": [2], "quote": "You should have someone stay with you in your home for at least the first 1 to 2 weeks after surgery."}]
+    },
+    {
+      "id": "cabg.ph.weeks_2_6",
+      "name": "Weeks 2 to 6",
+      "window": {"start": {"offset_days": 14}, "end": {"offset_days": 42}},
+      "risk": "moderate",
+      "summary": "Energy slowly returns. Build up walking. The breastbone is still healing, so no lifting over the limit and no driving.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.035", "pages": [9], "quote": "You may feel slightly short of breath as your activity levels increase, but this will improve."}]
+    },
+    {
+      "id": "cabg.ph.weeks_6_12",
+      "name": "Weeks 6 to 12",
+      "window": {"start": {"offset_days": 42}},
+      "risk": "low",
+      "summary": "Most normal activities are possible again, including driving, light work and heavier housework. Cardiac rehab continues. Full recovery by about 3 months.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.034", "pages": [2], "quote": "By 6 weeks, you should be able to do most of your normal activities. By 3 months, you're likely to be fully recovered."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "cabg.expect.normal",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "It is normal to have chest pain around the wound, pain in the shoulders and upper back, a poor appetite and reduced taste for 2 to 4 weeks, trouble sleeping, constipation, mood swings, tiredness, some breathlessness, weak arms for the first month, and short-term memory problems or feeling fuzzy-headed. Numbness, itching or tingling around the wounds can last 6 months or more.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [1], "quote": "Have pain in your chest area around your incision. Have a poor appetite for 2 to 4 weeks. Have mood swings and feel depressed."},
+        {"document": "doc.031", "pages": [1], "quote": "Feel itchy, numb, or tingly around the incisions on your chest and leg for 6 months or more."},
+        {"document": "doc.031", "pages": [2], "quote": "Have trouble with short-term memory or feel confused (\"fuzzy-headed\"). Be tired or not have much energy."},
+        {"document": "doc.031", "pages": [2], "quote": "Have weakness in your arms for the first month."}
+      ]
+    },
+    {
+      "id": "cabg.expect.chest_lump_click",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "phases": ["cabg.ph.first_weeks"],
+      "statement": "A tender, slightly pink lump at the top of the chest wound is normal and goes with time. An occasional clicking in the chest in the first days should fade within a couple of weeks; tell your surgeon if it gets worse. If the chest artery was used, numbness to the left of the wound is normal.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.037", "pages": [3], "quote": "Have a lump at the top of your incision. If it is tender and slightly pink or red, this is normal and should disappear with time."},
+        {"document": "doc.037", "pages": [3], "quote": "This should occur less often with time and go away completely within the first couple of weeks. If it gets worse, call your surgeon."}
+      ]
+    },
+    {
+      "id": "cabg.expect.timeline",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Side effects of the operation usually fade within 4 to 6 weeks. You should be able to do most normal activities by about 6 weeks, and be fully recovered by about 3 months. Everyone heals at a different speed, and there will be good days and bad days.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.034", "pages": [3], "quote": "Side effects tend to disappear within 4 to 6 weeks of the operation."},
+        {"document": "doc.034", "pages": [3], "quote": "You'll experience good and bad days."}
+      ]
+    },
+    {
+      "id": "cabg.someone_with_you",
+      "topic": "recovery_tips",
+      "directive": "do",
+      "phases": ["cabg.ph.first_weeks"],
+      "statement": "Have someone stay with you at home for at least the first 1 to 2 weeks. Get up at your usual time, get dressed and move about the house; rest later if you're tired.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [2], "quote": "You should have someone stay with you in your home for at least the first 1 to 2 weeks after surgery."},
+        {"document": "doc.035", "pages": [4], "quote": "Get up at your normal time in the morning, get dressed and move about the house."}
+      ]
+    },
+    {
+      "id": "cabg.golden_rules",
+      "topic": "recovery_tips",
+      "directive": "do",
+      "statement": "Three rules for a faster recovery: stay active, keep a normal daily routine, and keep in touch with people. Plan your activity across the day and don't do too much in one day.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.035", "pages": [6], "quote": "3 golden rules for a speedy recovery: Stay active. Keep a normal daily routine. Keep social contact with people."},
+        {"document": "doc.035", "pages": [4], "quote": "Plan your activity over the day, set realistic targets and try not to do too much in any one day."}
+      ]
+    },
+    {
+      "id": "cabg.sternal_precautions",
+      "topic": "movement_precautions",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "For 6 weeks, protect your breastbone: don't reach backwards, don't let anyone pull on your arms, and keep your arms close to your sides when getting out of a bed or chair. Don't keep your arms above your shoulders for long; brushing your teeth is fine, and you can bend forward to tie your shoes. Stop if you feel pulling on your breastbone.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [4], "quote": "Do not reach backward. Do not let anyone pull on your arms for any reason"},
+        {"document": "doc.031", "pages": [5], "quote": "Keep your arms close to your sides when you are using them to get out of bed or a chair. You may bend forward to tie your shoes. Always stop if you feel pulling on your breastbone."}
+      ]
+    },
+    {
+      "id": "cabg.no_breath_holding",
+      "topic": "movement_precautions",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "Don't hold your breath during any activity, especially when lifting or on the toilet. On the stairs, use your legs, not your arms, to pull yourself up.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.037", "pages": [7], "quote": "Don't hold your breath during any activity, especially when lifting anything or when using the restroom."},
+        {"document": "doc.037", "pages": [6], "quote": "When using the handrail, do not pull yourself up with your arms. Use your legs."}
+      ]
+    },
+    {
+      "id": "cabg.lifting",
+      "topic": "lifting",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "For 6 weeks, don't lift, push or pull anything heavier than 2 to 3 kg, such as a full bucket, shopping bags, a suitcase or a child. Avoid heavy lifting for 3 months.",
+      "amount": {"max": 3, "unit": "kg", "spoken": "two to three kilos"},
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [4], "quote": "Do not lift anything heavier than 5 to 7 pounds (2 to 3 kilograms)."},
+        {"document": "doc.037", "pages": [7], "quote": "Avoid lifting, pushing, or pulling anything heavier than 10 pounds for 6 weeks after surgery."},
+        {"document": "doc.033", "pages": [2], "quote": "do not do any heavy lifting for 3 months"}
+      ],
+      "review_notes": ["Sources differ on the 6-week limit: doc.031 says 2 to 3 kg; doc.035 and doc.037 say about 5 kg. The stricter 2 to 3 kg is used; confirm the hospital's limit."]
+    },
+    {
+      "id": "cabg.walking",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Walking is the best exercise for your heart and lungs. Start slowly at your own pace and build up over the first 3 months. Don't sit or stand in one place for too long. Rest for 30 minutes after a meal before exercising, and walk indoors when it's very hot or cold outside.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [4], "quote": "Walking is a good exercise for the lungs and heart after surgery. Do not be concerned about how fast you are walking. Take it slow."},
+        {"document": "doc.031", "pages": [4], "quote": "Slowly increase the amount and intensity of your activities over the first 3 months."},
+        {"document": "doc.037", "pages": [6], "quote": "After meals, rest for 30 minutes before exercising."}
+      ]
+    },
+    {
+      "id": "cabg.stop_signs",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Stop any activity straight away if you feel short of breath, dizzy or faint, notice an irregular heartbeat, or have chest pain, and rest until it passes. If it hasn't eased within 20 minutes, call your doctor. If your pulse after exercise is more than 30 beats above your resting pulse, you've done too much.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.037", "pages": [6], "quote": "Stop any activity immediately if you feel short of breath, notice irregular heartbeats, feel faint or dizzy, or have chest pain. Rest until the symptoms subside. If they do not lessen within 20 minutes, notify your doctor."},
+        {"document": "doc.037", "pages": [6], "quote": "If your post-exercise pulse rate is more than 30 beats faster than your resting pulse rate, then you have exercised too hard."}
+      ]
+    },
+    {
+      "id": "cabg.stairs",
+      "topic": "activity",
+      "directive": "caution",
+      "statement": "Climbing stairs is fine, but go slowly and be careful as your balance may be off. Rest halfway up if you need to.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.031", "pages": [4], "quote": "Climbing stairs is OK, but be careful. Balance may be a problem. Rest halfway up the stairs if you need to."}]
+    },
+    {
+      "id": "cabg.housework_early",
+      "topic": "household_work",
+      "directive": "caution",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "Very light jobs like setting the table, folding clothes or making tea are fine. Avoid other housework for the first 2 to 3 weeks, then build up with light jobs like dusting, washing dishes and cooking. No sweeping, mopping, vacuuming, ironing or moving furniture for 6 weeks.",
+      "progression": "cabg.housework",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [4], "quote": "Light household chores, such as setting the table, folding clothes, walking, and climbing stairs, should be OK."},
+        {"document": "doc.031", "pages": [5], "quote": "Do not do even light housework for at least 2 to 3 weeks."},
+        {"document": "doc.037", "pages": [8], "quote": "Light housekeeping (dusting, setting the table, washing dishes, folding clothes)"}
+      ]
+    },
+    {
+      "id": "cabg.housework_later",
+      "topic": "household_work",
+      "directive": "do",
+      "phases": ["cabg.ph.weeks_6_12"],
+      "statement": "After 6 weeks you can add heavier housework like sweeping, vacuuming, laundry and ironing, and heavier gardening, if you feel up to it. Very heavy work like scrubbing floors or digging waits until 3 months.",
+      "progression": "cabg.housework",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.037", "pages": [8], "quote": "Heavy housework (vacuuming, sweeping, laundry)"},
+        {"document": "doc.037", "pages": [8], "quote": "Heavy housework (scrubbing floors) • Heavy gardening (shoveling snow, digging)"}
+      ]
+    },
+    {
+      "id": "cabg.exercise_limits",
+      "topic": "exercise_sports",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 90}},
+      "statement": "Don't do anything that pulls or hurts across your chest, such as rowing machines or weights. Light aerobics without weights is fine after 6 weeks. Sports, jogging, swimming, cycling outdoors and weight-lifting wait until about 3 months. Don't swim until the wounds are completely healed.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [4], "quote": "Do not do any activity or exercise that causes pulling or pain across your chest, such as using a rowing machine or weight lifting."},
+        {"document": "doc.037", "pages": [8], "quote": "Jogging, bicycling, weight-lifting, push-ups"}
+      ]
+    },
+    {
+      "id": "cabg.breathing_exercises",
+      "topic": "breathing_exercises",
+      "directive": "do",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "Keep doing the breathing exercises you learned in hospital for 4 to 6 weeks.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.031", "pages": [3], "quote": "Do the breathing exercises you learned in the hospital for 4 to 6 weeks."}]
+    },
+    {
+      "id": "cabg.check_pulse_weight",
+      "topic": "self_monitoring",
+      "directive": "do",
+      "statement": "Check your pulse every day: count it for 15 seconds and multiply by four. Weigh yourself every morning at the same time, after passing urine and before breakfast, on the same scale, and write it down.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [2], "quote": "Learn how to check your pulse, and check it every day."},
+        {"document": "doc.037", "pages": [7], "quote": "count it for 15 seconds and multiply by four"},
+        {"document": "doc.037", "pages": [9], "quote": "Weigh yourself at the same time each morning after you urinate but before you eat breakfast. Use the same scale every day."}
+      ]
+    },
+    {
+      "id": "cabg.shower",
+      "topic": "bathing_hygiene",
+      "directive": "do",
+      "statement": "Shower every day, gently washing the wounds with mild soap and warm water; don't scrub. Turn your back to the spray, and avoid very hot water. Don't swim, soak in a bath or hot tub until the wounds are completely healed.",
+      "active": {"end": {"milestone": "cabg.ms.wounds_healed"}},
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [3], "quote": "Shower every day, washing the incision gently with soap and water. DO NOT swim, soak in a hot tub, or take baths until your incision is completely healed."},
+        {"document": "doc.035", "pages": [3], "quote": "if showering, turn your back to the spray"}
+      ]
+    },
+    {
+      "id": "cabg.wound_care",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Clean the wounds every day with soap and water and pat them dry. Don't put creams, lotions, powders or oils on them unless your surgeon says so. Check them every day. Wear loose clothes that don't rub; if you wear a bra, choose a front-opening one without underwire. Any tape strips can come off after a week.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [5], "quote": "You will likely be asked to clean your surgical cut every day with soap and water, and gently dry it. Do not use any creams, lotions, powders, or oils unless your provider tells you it is OK."},
+        {"document": "doc.037", "pages": [6], "quote": "If you wear a bra, choose one without underwires and with a front closure."},
+        {"document": "doc.037", "pages": [3], "quote": "If you have steri-strips (tape) on your incision, you may remove any that may not have already fallen off after 1 week."}
+      ]
+    },
+    {
+      "id": "cabg.sun",
+      "topic": "wound_care",
+      "directive": "do",
+      "active": {"end": {"offset_days": 365}},
+      "statement": "Protect your scars from the sun for the first year; they sunburn easily and darken.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.037", "pages": [4], "quote": "Because incisions sunburn easily, be sure to protect them from overexposure to sunlight during the first year after surgery."}]
+    },
+    {
+      "id": "cabg.leg_care",
+      "topic": "wound_care",
+      "directive": "do",
+      "applies_when": {"variants_any": ["cabg.graft.leg"]},
+      "statement": "For the leg the vein was taken from: raise it when sitting, ideally above the level of your heart, and don't cross your legs. Wear the support stockings during the day for 2 to 3 weeks if you were given them, and take them off at bedtime. Check the leg every day; swelling should go down when you raise it.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [5], "quote": "Keep your legs raised when sitting. Wear elastic TED hose for 2 to 3 weeks until the swelling goes away and you are more active."},
+        {"document": "doc.037", "pages": [4], "quote": "Avoid crossing your legs because this impairs circulation."},
+        {"document": "doc.037", "pages": [4], "quote": "Remove your stockings at bedtime."}
+      ]
+    },
+    {
+      "id": "cabg.driving",
+      "topic": "driving",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "Don't drive for at least 4 to 6 weeks; turning the steering wheel pulls on the breastbone. Ask your surgeon when it's fine. You can be a passenger any time, with a seat belt. Before driving again, you should be off sleepy painkillers and able to do an emergency stop, and don't start with a long journey. Commercial drivers must wait 3 months.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [4], "quote": "Do not expect to drive for at least 4 to 6 weeks after your surgery. The twisting involved in turning the steering wheel may pull on your incision."},
+        {"document": "doc.037", "pages": [7], "quote": "You can ride as a passenger in a car at any time. Always wear a seat belt."},
+        {"document": "doc.033", "pages": [2], "quote": "do not drive for at least 4 weeks (or 3 months if you have a bus, coach or lorry licence)"}
+      ]
+    },
+    {
+      "id": "cabg.work",
+      "topic": "work_school",
+      "directive": "info",
+      "statement": "Expect about 6 to 8 weeks off work for a job that isn't physically demanding. Heavy manual work can take up to 3 months. Ask your surgeon before you go back; lighter duties at first can help.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [4], "quote": "expect to be away from work for about 6 to 8 weeks"},
+        {"document": "doc.035", "pages": [10], "quote": "If you have a heavy manual job you may need up to three months in order for your chest to heal properly."}
+      ]
+    },
+    {
+      "id": "cabg.travel",
+      "topic": "travel",
+      "directive": "caution",
+      "statement": "Don't travel for at least 2 to 4 weeks; ask your surgeon when it's fine. On car journeys, get out every 2 hours and walk around for a few minutes.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [4], "quote": "Do not travel for at least 2 to 4 weeks. Ask your surgeon when travel is OK."},
+        {"document": "doc.037", "pages": [7], "quote": "When traveling, be sure to get out of the car every 2 hours and walk around for a few minutes."}
+      ]
+    },
+    {
+      "id": "cabg.sex",
+      "topic": "sexual_activity",
+      "directive": "caution",
+      "statement": "Ask your surgeon before having sex again; it's usually fine after about 4 weeks, when you feel comfortable. Treat it like other physical activity and build up gradually.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [4], "quote": "ask your surgeon before starting sexual activity again. Most of the time it is OK after 4 weeks."},
+        {"document": "doc.035", "pages": [8], "quote": "treat it like any other physical activity and build up gradually"}
+      ]
+    },
+    {
+      "id": "cabg.diet",
+      "topic": "diet",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "Follow a heart-healthy, low-fat diet and don't add salt when cooking or at the table. Eat plenty of fruit, vegetables and fibre, which also helps with constipation from painkillers. Your appetite takes a few weeks to come back; make bigger changes to your diet once it has.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.037", "pages": [9], "quote": "your doctor will recommend that you follow a low-fat diet and that you avoid adding salt when cooking or at the table"},
+        {"document": "doc.035", "pages": [3], "quote": "Painkillers may well cause constipation, so it's important to get plenty of fibre in your diet while you are recovering."},
+        {"document": "doc.037", "pages": [9], "quote": "You should begin making changes to your diet when your appetite returns to normal."}
+      ]
+    },
+    {
+      "id": "cabg.constipation",
+      "topic": "bowel_bladder",
+      "directive": "do",
+      "statement": "To avoid constipation, drink plenty of water, walk, and add fruit, vegetables and fibre. A stool softener or laxative can help.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.037", "pages": [3], "quote": "You may use a stool softener or laxative of your choice. Drinking plenty of water and walking, as approved by your doctor, and adding more fruits, vegetables, fiber, and juice in your diet will help move things along."}],
+      "review_notes": ["Patients with heart failure or a fluid limit should follow their own fluid advice."]
+    },
+    {
+      "id": "cabg.pain_sleep",
+      "topic": "pain_management",
+      "directive": "do",
+      "statement": "Take painkillers as you need them. Taking your pain medicine about an hour before activity, or before bed if pain keeps you awake, helps you move more and sleep better.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.037", "pages": [3], "quote": "Taking prescribed pain medications an hour before activity will help you be more active and heal faster."},
+        {"document": "doc.037", "pages": [3], "quote": "taking your prescribed pain medication about an hour before"}
+      ]
+    },
+    {
+      "id": "cabg.rest",
+      "topic": "sleep_rest",
+      "directive": "do",
+      "phases": ["cabg.ph.first_weeks", "cabg.ph.weeks_2_6"],
+      "statement": "Balance rest and activity: rest between activities, take short naps, and set aside rest times. Limit visitors for the first couple of weeks.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.037", "pages": [6], "quote": "You need a balance of rest and exercise during your recovery. Plan to rest between activities and take short naps as necessary."},
+        {"document": "doc.037", "pages": [7], "quote": "Limit your visitors for the first couple of weeks."}
+      ]
+    },
+    {
+      "id": "cabg.mood",
+      "topic": "mental_wellbeing",
+      "directive": "do",
+      "statement": "Feeling low or emotional after bypass surgery is normal and gets better as you heal. Talk with family and friends. If you feel depressed or anxious, tell your doctor; counselling can help.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [3], "quote": "If you feel depressed, talk with your family and friends. Ask your surgeon or health care provider about getting help from a counselor."},
+        {"document": "doc.034", "pages": [3], "quote": "It's natural to feel a bit low after having bypass surgery."}
+      ]
+    },
+    {
+      "id": "cabg.smoking_alcohol",
+      "topic": "smoking_alcohol",
+      "directive": "dont",
+      "lifelong": true,
+      "statement": "Don't smoke; ask for help quitting. Don't drink more than the recommended amount of alcohol.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.033", "pages": [2], "quote": "do not drink more than the recommended amount of alcohol"}, {"document": "doc.035", "pages": [4], "quote": "By not smoking - even if it's just for the time that you're recovering - you immediately start to improve your circulation and your breathing"}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "cabg.med.keep_taking",
+      "directive": "do",
+      "drug_classes": ["antiplatelet", "salicylate", "beta_blocker", "ace_inhibitor_arb", "statin"],
+      "statement": "Keep taking all your medicines for your heart, diabetes and blood pressure. Don't stop any without talking to your doctor. Blood-thinning (antiplatelet) tablets help keep the new graft open.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [3], "quote": "Do not stop taking any medicine without first talking with your provider."},
+        {"document": "doc.031", "pages": [3], "quote": "to help keep your artery graft open"}
+      ]
+    },
+    {
+      "id": "cabg.med.list",
+      "directive": "do",
+      "statement": "Keep an up-to-date list of your medicines, doses and times with you. Don't take other medicines, supplements or herbal remedies without telling your doctor.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.037", "pages": [4], "quote": "Keep a current list of your medicines, dosages, and times to be taken in your wallet or purse. Do not take other medication, supplements, or herbal preparations without telling your doctor."}]
+    },
+    {
+      "id": "cabg.med.side_effects",
+      "directive": "info",
+      "statement": "Call your doctor if your medicines cause diarrhoea, constipation, stomach pain, nausea or vomiting, dizziness on standing, confusion, tingling in the hands and feet, a very slow or fast pulse, a rash, or unusual bruising or bleeding.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.037", "pages": [4], "quote": "If you have any of the following side effects from medication, you should call your doctor's office"}]
+    },
+    {
+      "id": "cabg.med.warfarin",
+      "directive": "do",
+      "applies_when": {"prescribed_drug_classes_any": ["anticoagulant"]},
+      "drug_classes": ["anticoagulant"],
+      "statement": "If you take warfarin, you will need extra blood tests to check the dose is right.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.031", "pages": [4], "quote": "If you are taking a blood thinner, such as warfarin (Coumadin), you may need to have extra blood tests to make sure your dose is correct."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "cabg.rf.emergency",
+      "name": "Emergency after heart surgery",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "chest_pain_like_before_surgery", "op": "present"},
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"all_of": [
+          {"parameter": "heart_rate", "op": "gt", "value": 150, "unit": "/min"},
+          {"parameter": "breathless_on_activity_worse", "op": "present"}
+        ]},
+        {"parameter": "coughing_blood", "op": "present"},
+        {"parameter": "collapse", "op": "present"},
+        {"parameter": "one_sided_weakness", "op": "present"},
+        {"parameter": "sudden_severe_headache", "op": "present"},
+        {"parameter": "bleeding_wont_stop", "op": "present"}
+      ]},
+      "description": "Chest pain like before the operation; shortness of breath that doesn't settle with rest; heart rate over 150 with breathlessness; coughing up bright red blood; fainting; sudden numbness or weakness of an arm or leg; a sudden severe headache; or bleeding that won't stop.",
+      "lay_phrases": [{"language": "en", "phrases": ["same pain as before the operation", "can't catch my breath even sitting", "he fainted", "bleeding won't stop"]}, {"language": "hi", "phrases": ["ऑपरेशन से पहले जैसा दर्द", "बैठे बैठे भी सांस नहीं आ रही", "बेहोश हो गए", "खून रुक नहीं रहा"]}],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "This needs emergency care now. Call an ambulance or go to the nearest emergency department straight away. Do not drive yourself. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "इसके लिए अभी आपातकालीन इलाज चाहिए। तुरंत एम्बुलेंस बुलाएं या सबसे नज़दीकी इमरजेंसी विभाग जाएं। ख़ुद गाड़ी चलाकर न जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.037", "pages": [5], "quote": "Chest pain similar to pre-op"},
+        {"document": "doc.037", "pages": [5], "quote": "Coughing up bright red blood • Fainting spells • Heart rate faster than 150 beats/ minute with shortness of breath or new irregular heart rate"},
+        {"document": "doc.037", "pages": [5], "quote": "breath not relieved by rest • Sudden numbness or weakness in arms or leg • Sudden, severe headache • Uncontrollable bleeding"}
+      ],
+      "review_notes": [
+        "doc.037's 'needs immediate attention' column; the PDF table text is interleaved, so the column split was inferred from alphabetical order. Please check against the printed leaflet.",
+        "doc.031 lists chest pain or breathlessness that doesn't go away with rest as 'contact your surgeon'; the stricter doc.037 tier is used.",
+        "'New irregular heart rate' is in contact_doctor (doc.031); confirm whether it should be an emergency."
+      ]
+    },
+    {
+      "id": "cabg.rf.go_to_ed",
+      "name": "Needs same-day hospital review",
+      "tier": "urgent_visit",
+      "criteria": {"any_of": [
+        {"parameter": "blood_in_vomit_or_stool", "op": "present"},
+        {"parameter": "severe_abdominal_pain", "op": "present"},
+        {"parameter": "persistent_vomiting", "op": "present"},
+        {"parameter": "diarrhoea", "op": "present"}
+      ]},
+      "description": "Bright red blood in the stool, severe stomach pain, or new nausea, vomiting or diarrhoea.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 2,
+        "contact": "nearest_emergency_department",
+        "notify_care_team": true,
+        "script": "After heart surgery this needs to be checked at the hospital. Please go to the emergency department now, and take your medicine list with you."
+      },
+      "worsens_to": ["cabg.rf.emergency"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.037", "pages": [5], "quote": "Bright red stool"}, {"document": "doc.037", "pages": [5], "quote": "New onset of nausea, vomiting, or diarrhea • Severe abdominal pain"}],
+      "review_notes": ["doc.037 lists these as 'go to the emergency room or call 911'. Placed in urgent_visit (go to the emergency department, no ambulance); the 2-hour window is an assumption."]
+    },
+    {
+      "id": "cabg.sc.activity_symptoms",
+      "name": "Chest discomfort or breathlessness during activity",
+      "tier": "self_care",
+      "criteria": {"parameter": "chest_pain", "op": "present"},
+      "description": "Chest discomfort, breathlessness or dizziness that comes on during activity.",
+      "action": {"kind": "self_care", "script": "Stop what you are doing and rest until it passes. If it has not eased within twenty minutes, call your doctor. If the pain feels like the chest pain you had before your operation, call an ambulance."},
+      "self_care": ["Stop the activity and sit down", "Rest until it passes"],
+      "if_no_better": {"after_hours": 0.33, "escalate_to": "cabg.rf.heart"},
+      "origin": "extracted",
+      "provenance": [{"document": "doc.037", "pages": [6], "quote": "Rest until the symptoms subside. If they do not lessen within 20 minutes, notify your doctor."}]
+    },
+    {
+      "id": "cabg.rf.heart",
+      "name": "Heart rate, rhythm or fluid changes",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "chest_pain", "op": "present", "sustained_hours": 0.33},
+        {"parameter": "heart_rate", "op": "lt", "value": 60, "unit": "/min"},
+        {"parameter": "heart_rate", "op": "gt", "value": 100, "unit": "/min"},
+        {"parameter": "pulse_irregular", "op": "present"},
+        {"parameter": "racing_heart", "op": "present"},
+        {"parameter": "dizziness_lightheaded", "op": "present"},
+        {"parameter": "breathless_on_activity_worse", "op": "present"},
+        {"parameter": "body_weight", "op": "increased_by", "value": 0.9, "unit": "kg", "over_hours": 24},
+        {"parameter": "graft_leg_swelling_worse", "op": "present"},
+        {"parameter": "cannot_take_medicines", "op": "present"}
+      ]},
+      "description": "Chest discomfort that doesn't ease within 20 minutes of rest; pulse below 60 or above 100, or irregular; palpitations or dizziness; worsening breathlessness; weight up by about 1 kg or more overnight; worsening swelling of the graft leg; or problems taking heart medicines.",
+      "clarifying_questions": [{"ask": "What is your pulse right now, counted for fifteen seconds and multiplied by four?", "parameter": "heart_rate"}, {"ask": "What did your weight show this morning, and yesterday?", "parameter": "body_weight"}],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 4,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Your surgeon needs to know about this. Please call your care team today, within the next few hours."
+      },
+      "worsens_to": ["cabg.rf.emergency"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [5], "quote": "Your pulse feels irregular -- it is very slow (fewer than 60 beats a minute) or very fast (over 100 to 120 beats a minute). You have dizziness, fainting, or you are very tired."},
+        {"document": "doc.031", "pages": [5], "quote": "You have problems taking any of your heart medicines."},
+        {"document": "doc.037", "pages": [9], "quote": "Notify your doctor if you gain 2 pounds or more overnight."},
+        {"document": "doc.037", "pages": [5], "quote": "Worsening ankle swelling or leg pain • Worsening shortness of breath"},
+        {"document": "doc.034", "pages": [3], "quote": "palpitations that make you feel dizzy or faint excessive sweating"}
+      ],
+      "review_notes": [
+        "doc.031 gives the fast-pulse limit as 'over 100 to 120'; 100 is used. Patients on beta-blockers may normally sit just under 60.",
+        "Weight: doc.037 says 2 lb (0.9 kg) overnight; doc.031 says over 1 kg a day for 2 days in a row."
+      ]
+    },
+    {
+      "id": "cabg.rf.wound",
+      "name": "Wound infection or breastbone problem",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gt", "value": 38.3, "unit": "Cel"},
+        {"parameter": "feels_feverish", "op": "present"},
+        {"parameter": "wound_redness_spreading", "op": "present"},
+        {"parameter": "wound_opening", "op": "present"},
+        {"parameter": "wound_discharge", "op": "in", "values": ["pus", "foul_smelling"]},
+        {"parameter": "wound_bleeding", "op": "present"},
+        {"parameter": "pain_increasing", "op": "present"},
+        {"parameter": "chest_clicking_worse", "op": "present"}
+      ]},
+      "description": "Fever over 38.3 C or chills; a wound that is red, swollen, opening, leaking pus or more fluid, or oozing blood; increasing pain; or clicking in the breastbone that is getting worse.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "This could be a wound infection or a problem with your breastbone healing. Please call your care team today so they can check it."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [5], "quote": "Your wound changes. It is red or swollen, it has opened, or there is more drainage coming from it. You have chills or a fever over 101°F (38.3°C)."},
+        {"document": "doc.037", "pages": [5], "quote": "Persistent but controllable bleeding or oozing from incisions"},
+        {"document": "doc.034", "pages": [3], "quote": "severe or increasing pain in or around the wound extreme shortness of breath swelling around the wound pus coming from the wound a high temperature (fever)"}
+      ],
+      "review_notes": ["doc.037 also flags 38.0 C measured twice within 24 hours; the 38.3 C single reading from doc.031 is used."]
+    },
+    {
+      "id": "cabg.rf.other",
+      "name": "Other problems to report",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "calf_pain_or_swelling", "op": "present"},
+        {"parameter": "pain_on_deep_breath", "op": "present"},
+        {"parameter": "severe_headache", "op": "present"},
+        {"parameter": "coughing_dark_mucus", "op": "present"},
+        {"parameter": "new_cough", "op": "present", "sustained_hours": 72},
+        {"parameter": "skin_rash", "op": "present"},
+        {"parameter": "urination_pain_burning", "op": "present"},
+        {"parameter": "blood_in_urine", "op": "present"}
+      ]},
+      "description": "Calf pain or tightness; sharp pain when breathing in; a severe headache that won't go; coughing up yellow or green mucus or a cough that won't go away; a new rash; or burning or blood when passing urine.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Please call your care team today and tell them about this, so they can decide whether you need to be seen."
+      },
+      "worsens_to": ["cabg.rf.emergency"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.031", "pages": [5], "quote": "You have a severe headache that does not go away. You have a cough that does not go away. You are coughing up blood or yellow or green mucus."},
+        {"document": "doc.037", "pages": [5], "quote": "Pain or tightness in calf that becomes worse when pointing toe up to head"},
+        {"document": "doc.037", "pages": [5], "quote": "Sharp pain when taking in deep breath • Skin rash • Urinary tract infection"}
+      ],
+      "review_notes": ["Prototype: threshold set by Claude Code (no clinician review): 'a cough that does not go away' = a new cough lasting 72 hours or more.", "Calf pain can be a blood clot; other plans send this to same-day review. Confirm the tier."]
+    },
+    {
+      "id": "cabg.exp.normal",
+      "name": "Expected after bypass surgery",
+      "tier": "expected",
+      "criteria": {"any_of": [
+        {"parameter": "wound_slightly_red_or_sore", "op": "present"},
+        {"parameter": "scar_numbness", "op": "present"},
+        {"parameter": "fatigue", "op": "present"},
+        {"parameter": "low_appetite", "op": "present"},
+        {"parameter": "poor_sleep", "op": "present"},
+        {"parameter": "constipation", "op": "present"},
+        {"parameter": "low_mood", "op": "present"}
+      ]},
+      "description": "Sore wounds, numbness around the scars, tiredness, poor appetite, poor sleep, constipation or low mood in the first weeks.",
+      "action": {"kind": "reassure", "script": "That is common after bypass surgery and usually gets better over four to six weeks. Keep walking a little every day, and tell us if it gets worse."},
+      "worsens_to": ["cabg.rf.wound"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.034", "pages": [2], "quote": "loss of appetite constipation swelling or pins and needles where the blood vessel graft was removed"},
+        {"document": "doc.034", "pages": [3], "quote": "muscle pain or back pain tiredness and difficulty sleeping feeling upset and having mood swings"}
+      ]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "cabg.evt.stitches",
+      "type": "suture_removal",
+      "name": "Stitch or clip removal",
+      "due": {"start": {"offset_days": 8}, "end": {"offset_days": 10}},
+      "location": "clinic",
+      "performed_by": "clinic_nurse",
+      "purpose": "If your stitches or clips don't dissolve, a nurse removes them. Your surgeon will tell you exactly when.",
+      "required": false,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.035", "pages": [3], "quote": "If the surgeon has used stitches (or sometimes clips) which don't dissolve, then a nurse at your local doctor's surgery will remove these about 8 to 10 days after the operation."}]
+    },
+    {
+      "id": "cabg.evt.cardiac_rehab",
+      "type": "rehabilitation",
+      "name": "Cardiac rehabilitation programme",
+      "due": {"start": {"offset_days": 21}, "end": {"offset_days": 49}},
+      "recurrence": {"every_hours": 56, "max_occurrences": 18},
+      "location": "clinic",
+      "performed_by": "physiotherapist",
+      "purpose": "Supervised exercise, education and support. People who attend cardiac rehab do much better than those who don't.",
+      "booked_by": "hospital",
+      "chase_if_unbooked_by": {"offset_days": 42},
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.037", "pages": [10], "quote": "You will start this phase of the program approximately 2-6 weeks after discharge from the hospital."},
+        {"document": "doc.035", "pages": [4], "quote": "Research has shown that patients that attend cardiac rehab do much better than those that don't."}
+      ],
+      "review_notes": ["Timing assumes discharge about a week after surgery. Programmes run 1 to 2 times a week for about 6 weeks (doc.035) or 3 times a week for 12 weeks (doc.037); the frequency used is an assumption."]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "cabg.ci.chest", "parameter": "chest_pain_like_before_surgery"},
+    {"id": "cabg.ci.breathing", "parameter": "breathing_difficulty"},
+    {"id": "cabg.ci.pulse", "parameter": "heart_rate"},
+    {"id": "cabg.ci.weight", "parameter": "body_weight"},
+    {"id": "cabg.ci.temp", "parameter": "body_temperature"},
+    {"id": "cabg.ci.wound", "parameter": "wound_redness_spreading"},
+    {"id": "cabg.ci.wound_leak", "parameter": "wound_discharge"},
+    {"id": "cabg.ci.leg", "parameter": "graft_leg_swelling_worse", "applies_when": {"variants_any": ["cabg.graft.leg"]}},
+    {"id": "cabg.ci.calf", "parameter": "calf_pain_or_swelling"},
+    {"id": "cabg.ci.bowels", "parameter": "constipation", "required": false},
+    {"id": "cabg.ci.mood", "parameter": "low_mood"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "cabg.sched.early",
+      "phases": ["cabg.ph.first_weeks"],
+      "every_hours": 24,
+      "questions": ["cabg.ci.chest", "cabg.ci.breathing", "cabg.ci.pulse", "cabg.ci.weight", "cabg.ci.temp", "cabg.ci.wound", "cabg.ci.wound_leak", "cabg.ci.leg", "cabg.ci.bowels"],
+      "include_medication_check": true,
+      "remind_items": ["cabg.sternal_precautions", "cabg.lifting", "cabg.breathing_exercises"]
+    },
+    {
+      "id": "cabg.sched.middle",
+      "phases": ["cabg.ph.weeks_2_6"],
+      "every_hours": 72,
+      "questions": ["cabg.ci.chest", "cabg.ci.breathing", "cabg.ci.pulse", "cabg.ci.weight", "cabg.ci.wound", "cabg.ci.calf", "cabg.ci.mood"],
+      "include_medication_check": true,
+      "remind_items": ["cabg.walking", "cabg.lifting", "cabg.driving"]
+    },
+    {
+      "id": "cabg.sched.late",
+      "phases": ["cabg.ph.weeks_6_12"],
+      "every_hours": 168,
+      "questions": ["cabg.ci.chest", "cabg.ci.breathing", "cabg.ci.mood"],
+      "include_medication_check": true,
+      "remind_items": ["cabg.diet", "cabg.smoking_alcohol"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Wound soreness, shoulder and upper-back pain are expected. Always ask whether chest pain feels like the angina before surgery: if yes, it is an emergency.",
+    "Never suggest stopping blood-thinning tablets; refer to the surgeon."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.031, doc.033, doc.034, doc.035 and doc.037", "author": "Claude Code"}]
+  }
+}

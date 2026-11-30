@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.1",
+  "id": "heart-failure",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "heart-failure",
+    "name": "Heart failure: after a hospital stay",
+    "aliases": ["heart failure", "weak heart", "CHF", "congestive heart failure", "हार्ट फेलियर", "दिल कमज़ोर"],
+    "category": "medical",
+    "codes": [{"system": "icd10", "code": "I50", "display": "Heart failure"}],
+    "summary": {
+      "text": "In heart failure the heart cannot pump well enough, so fluid collects in the lungs, tummy and legs. Daily weighing, less salt, taking every medicine and spotting warning signs early help keep you out of hospital.",
+      "spoken": "With heart failure the heart doesn't pump well enough, so fluid can build up in your body. Weighing yourself every day, eating less salt, taking your medicines and spotting warning signs early help keep you out of hospital."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "discharge",
+  "duration_days": 90,
+  "source_documents": ["doc.104", "doc.105", "doc.102"],
+
+  "phases": [
+    {
+      "id": "hf.ph.first_weeks",
+      "name": "First two weeks at home",
+      "window": {"end": {"offset_days": 14}},
+      "risk": "high",
+      "summary": "Energy returns slowly and you may need help at first. Feeling sad is common. Watch your weight every day.",
+      "goals": ["Weigh yourself every morning", "Take every medicine as prescribed", "Go to your follow-up and blood tests"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [1], "quote": "Your energy will slowly return. You may need help taking care of yourself when you first get home. You may feel sad or depressed. All of these things are normal."}]
+    },
+    {
+      "id": "hf.ph.ongoing",
+      "name": "Living with heart failure",
+      "window": {"start": {"offset_days": 14}},
+      "risk": "moderate",
+      "summary": "Keep the daily routine: weight, low-salt diet, medicines, regular activity and follow-up.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.105", "pages": [2], "quote": "Follow a low-sodium diet. Incorporate regular activity into your daily routine. Quit smoking. Schedule routine follow-up appointments with your doctor."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "hf.self_check",
+      "topic": "self_monitoring",
+      "directive": "do",
+      "statement": "Through the day, ask yourself: Is my energy normal? Am I more breathless doing everyday things? Are my clothes or shoes tight? Are my ankles or legs swelling? Am I coughing more, or does my cough sound wet? Am I breathless at night or lying down?",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [2], "quote": "Is my energy level normal? Do I get more short of breath when I am doing my everyday activities? Are my clothes or shoes feeling tight? Are my ankles or legs swelling? Am I coughing more often? Does my cough sound wet? Do I get short of breath at night or when I lie down?"}]
+    },
+    {
+      "id": "hf.salt",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Eat less salt. Many foods that don't taste salty still contain a lot, including fast food, pickles, papad and packaged snacks.",
+      "rationale": "Salt makes your body hold on to fluid and makes you thirsty.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.104", "pages": [2], "quote": "You will need to eat less salt."},
+        {"document": "doc.104", "pages": [2], "quote": "Lots of foods that do not taste salty, or that you do not add salt to, still contain a lot of salt."}
+      ],
+      "review_notes": ["The Indian examples (pickles, papad, packaged snacks) were added. The sources give no daily salt limit."]
+    },
+    {
+      "id": "hf.fluids",
+      "topic": "hydration",
+      "directive": "caution",
+      "statement": "Your doctor may ask you to limit how much you drink, often to 6 to 9 cups (1.5 to 2 litres) a day. Follow the limit on your discharge note.",
+      "amount": {"max": 2, "unit": "L", "per": "day", "spoken": "about six to nine cups a day"},
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [2], "quote": "As your heart failure gets worse, you may be asked to limit fluids to 6 to 9 cups (1.5 to 2 liters) a day."}],
+      "review_notes": ["The fluid limit depends on the patient. Set it per patient with an override."]
+    },
+    {
+      "id": "hf.fatty_food",
+      "topic": "diet",
+      "directive": "dont",
+      "statement": "Avoid fatty foods, fast food and many ready-made and frozen foods.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.104", "pages": [2], "quote": "Avoid fatty foods."},
+        {"document": "doc.104", "pages": [3], "quote": "Stay away from fast-food restaurants. Avoid some prepared and frozen foods."}
+      ]
+    },
+    {
+      "id": "hf.alcohol_smoking",
+      "topic": "smoking_alcohol",
+      "directive": "dont",
+      "lifelong": true,
+      "statement": "Don't drink alcohol: it makes the heart muscle work harder. If you smoke, stop, and ask for help quitting. Don't let anyone smoke in your home.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.104", "pages": [2], "quote": "Do not drink alcohol. Alcohol makes it harder for your heart muscles to work."},
+        {"document": "doc.104", "pages": [2], "quote": "If you smoke, stop. Ask for help quitting if you need it. Do not let anybody smoke in your home."}
+      ]
+    },
+    {
+      "id": "hf.activity",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Make regular activity part of your day, building up slowly. Your doctor may refer you to cardiac rehabilitation. If you can't walk much, ask for exercises you can do sitting down. Avoid heavy lifting.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.104", "pages": [3], "quote": "Your provider may refer you to a cardiac rehabilitation program."},
+        {"document": "doc.104", "pages": [3], "quote": "Make sure you avoid heavy lifting."},
+        {"document": "doc.104", "pages": [4], "quote": "If you are unable to walk around very much, ask your provider for exercises you can do while you are sitting."}
+      ]
+    },
+    {
+      "id": "hf.home_safety",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "Set up your home so it is safe and easy to move around, to avoid falls.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [4], "quote": "Make sure your home is set up to be safe and easy for you for you to move around in and avoid falls."}]
+    },
+    {
+      "id": "hf.sex",
+      "topic": "sexual_activity",
+      "directive": "caution",
+      "statement": "Ask your doctor before starting sexual activity again.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [4], "quote": "Always ask your provider before starting sexual activity again."}]
+    },
+    {
+      "id": "hf.mood",
+      "topic": "mental_wellbeing",
+      "directive": "do",
+      "statement": "Feeling sad or stressed is normal with heart problems. Spend time on things you enjoy and with people you care about, and consider a support group. If you feel stressed all the time or very sad, tell your doctor.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.104", "pages": [3], "quote": "If you feel stressed all the time, or if you are very sad, talk with your provider who can refer you to a counselor."},
+        {"document": "doc.105", "pages": [1], "quote": "Join a support group for people with heart failure."}
+      ]
+    },
+    {
+      "id": "hf.vaccines",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "Get the flu and COVID-19 vaccines as your doctor recommends, usually every year, and ask about the pneumonia vaccine.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [4], "quote": "Make sure you get a flu shot and COVID-19 vaccine on a schedule recommended by your provider (usually every year)."}]
+    },
+    {
+      "id": "hf.follow_up",
+      "topic": "follow_up_care",
+      "directive": "do",
+      "statement": "Go to all your follow-up appointments and blood tests. They check your sodium, potassium and kidneys.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [4], "quote": "You will need follow-up appointments at your provider's office."}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "hf.med.take_exactly",
+      "directive": "do",
+      "statement": "Take every heart medicine exactly as prescribed, at the same times each day, with water. Never stop or change a heart medicine, or any medicine for diabetes or blood pressure, without asking your doctor.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.104", "pages": [3], "quote": "Never just stop taking these medicines for your heart"},
+        {"document": "doc.105", "pages": [2], "quote": "never stop taking a medication as directed — unless you consult with your doctor first"}
+      ]
+    },
+    {
+      "id": "hf.med.missed_dose",
+      "directive": "info",
+      "statement": "If you miss a dose, take it as soon as you remember, unless it is almost time for the next one. Never take a double dose.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.105", "pages": [1], "quote": "If you miss a dose: Take it as soon as you remember, unless it is almost time for your next dose. Do not take a double dose"}]
+    },
+    {
+      "id": "hf.med.nothing_new",
+      "directive": "dont",
+      "statement": "Don't take any other medicines or herbal remedies without asking your doctor first. Don't take your medicines with grapefruit juice.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [3], "quote": "Do not take any other medicines or herbs without asking your provider about them first. Take your medicines with water. Do not take them with grapefruit juice"}]
+    },
+    {
+      "id": "hf.med.erection",
+      "directive": "dont",
+      "drug_classes": ["pde5_inhibitor"],
+      "drugs": ["sildenafil", "tadalafil", "vardenafil"],
+      "statement": "Don't take sildenafil (Viagra), tadalafil, vardenafil or any herbal remedy for erection problems without checking with your doctor first.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [4], "quote": "Do not take sildenafil (Viagra), or vardenafil (Levitra), tadalafil (Cialis), or any herbal remedy for erection problems without checking first."}]
+    },
+    {
+      "id": "hf.med.warfarin",
+      "directive": "do",
+      "applies_when": {"prescribed_drug_classes_any": ["anticoagulant"]},
+      "drug_classes": ["anticoagulant"],
+      "drugs": ["warfarin"],
+      "statement": "If you take warfarin, you need regular blood tests to check the dose is right.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [3], "quote": "If you are taking a blood thinner, such as warfarin (Coumadin), you will need to have extra blood tests to make sure your dose is correct."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "hf.rf.emergency",
+      "name": "Chest pain, severe breathlessness or signs of fluid in the lungs",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "chest_pain", "op": "present"},
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "pink_frothy_sputum", "op": "present"},
+        {"parameter": "blue_lips_or_fingertips", "op": "present"},
+        {"parameter": "drowsiness_or_confusion", "op": "present"}
+      ]},
+      "description": "Pain or pressure in the chest; wheezing with trouble breathing, or new breathlessness while sitting; coughing up pink, foamy spit; blue lips; or new confusion.",
+      "lay_phrases": [{"language": "en", "phrases": ["chest feels tight", "can't breathe even sitting", "pink froth when coughing"]}, {"language": "hi", "phrases": ["सीने में दबाव", "बैठे-बैठे सांस फूल रही है", "खांसी में गुलाबी झाग"]}],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These are serious warning signs for your heart. Call an ambulance or go to the nearest hospital emergency right now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ये आपके दिल के लिए गंभीर ख़तरे के संकेत हैं। अभी एम्बुलेंस बुलाएं या तुरंत नज़दीकी अस्पताल की इमरजेंसी में जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.104", "pages": [4], "quote": "You have new shortness of breath when you are sitting."},
+        {"document": "doc.104", "pages": [4], "quote": "You are wheezing and having trouble breathing. You feel pain or pressure in your chest."},
+        {"document": "doc.104", "pages": [4], "quote": "it may sound wet and bring up pink, foamy spit"},
+        {"document": "doc.102", "pages": [1], "quote": "Respiratory rate > 30/min or cyanosis • Oliguria • Altered sensorium"}
+      ],
+      "review_notes": ["doc.104 lists these under 'contact your provider'; the emergency tier is a safety choice. Confirm."]
+    },
+    {
+      "id": "hf.rf.vital_signs",
+      "name": "Heart rate or blood pressure outside safe limits",
+      "tier": "urgent_visit",
+      "criteria": {"any_of": [
+        {"parameter": "heart_rate", "op": "lt", "value": 50, "unit": "/min"},
+        {"parameter": "heart_rate", "op": "gt", "value": 120, "unit": "/min"},
+        {"parameter": "systolic_bp", "op": "lt", "value": 90, "unit": "mm[Hg]"},
+        {"parameter": "systolic_bp", "op": "gt", "value": 200, "unit": "mm[Hg]"},
+        {"parameter": "pulse_irregular", "op": "present"}
+      ]},
+      "description": "A heart rate below 50 or above 120, a top blood pressure number below 90 or above 200, or a pulse that is very slow, very fast or irregular.",
+      "clarifying_questions": [{"ask": "Can you check your pulse or blood pressure again now and tell me the numbers?", "parameter": "heart_rate"}],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 2,
+        "contact": "nearest_emergency_department",
+        "notify_care_team": true,
+        "script": "Your heart rate or blood pressure is outside the safe range. Please go to the hospital emergency department now to be checked."
+      },
+      "worsens_to": ["hf.rf.emergency"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.102", "pages": [1], "quote": "BP < 90 mmHg or > 200 mmHg • Heart rate < 50/min or > 120/min"},
+        {"document": "doc.104", "pages": [5], "quote": "Your pulse, or heartbeat, gets very slow or very fast, or it is not steady."}
+      ],
+      "review_notes": ["These are clinician referral thresholds from the Indian workflow. Many heart failure patients on beta blockers run low heart rates or blood pressure; consider per-patient overrides."]
+    },
+    {
+      "id": "hf.rf.fluid_build_up",
+      "name": "Signs of fluid build-up",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "body_weight", "op": "increased_by", "value": 1, "unit": "kg", "over_hours": 24},
+        {"parameter": "body_weight", "op": "increased_by", "value": 2, "unit": "kg", "over_hours": 168},
+        {"parameter": "ankle_swelling", "op": "present"},
+        {"parameter": "breathless_on_activity_worse", "op": "present"},
+        {"parameter": "breathless_lying_flat", "op": "present"},
+        {"parameter": "waking_breathless", "op": "present"},
+        {"parameter": "new_cough", "op": "present", "sustained_hours": 72}
+      ]},
+      "description": "Weight up more than 1 kg in a day or 2 kg in a week; swelling of the feet, ankles or legs; more breathless with normal activities; needing to sit up or use more pillows to breathe at night; waking up breathless; or a cough that won't go away.",
+      "clarifying_questions": [{"ask": "What did your weight show this morning, and yesterday?", "parameter": "body_weight"}],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "These can be signs that fluid is building up. Please call your doctor today; your medicines may need adjusting."
+      },
+      "worsens_to": ["hf.rf.emergency"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.104", "pages": [4], "quote": "You gain more than 2 pounds (lb) (1 kilogram, kg) in a day, or 5 lb (2 kg) in a week."},
+        {"document": "doc.104", "pages": [4], "quote": "You need to sit up or use more pillows at night because you are short of breath when you are lying down. You wake up 1 to 2 hours after falling asleep because you are short of breath."},
+        {"document": "doc.104", "pages": [4], "quote": "Your have swelling in your feet, ankles or legs."}
+      ],
+      "review_notes": ["doc.105 uses 3 lb (about 1.4 kg) in a day or 5 lb (about 2.3 kg) in a week. This uses doc.104's 1 kg and 2 kg."]
+    },
+    {
+      "id": "hf.rf.other",
+      "name": "Dizziness, weakness, tummy pain or medicine side effects",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "dizziness_lightheaded", "op": "present"},
+        {"parameter": "fatigue", "op": "present", "sustained_hours": 72},
+        {"parameter": "severe_abdominal_pain", "op": "present"},
+        {"parameter": "low_appetite", "op": "present", "sustained_hours": 72}
+      ]},
+      "description": "Feeling dizzy or light-headed, very tired and weak, stomach pain or tenderness, or loss of appetite.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 24,
+        "contact": "care_team",
+        "script": "Please let your doctor know about this in the next day; it may be your heart failure or your medicines."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.104", "pages": [4], "quote": "You are very tired and weak. You are dizzy and lightheaded."},
+        {"document": "doc.104", "pages": [5], "quote": "You have stomach pain or tenderness."},
+        {"document": "doc.105", "pages": [2], "quote": "Dizziness or fatigue Chest pain Changes in your heartbeat (pulse) Persistent cough Memory loss Loss of appetite"}
+      ]
+    },
+    {
+      "id": "hf.rf.suicidal",
+      "name": "Feeling helpless or thoughts of suicide",
+      "tier": "emergency",
+      "criteria": {"parameter": "self_harm_thoughts", "op": "present"},
+      "description": "Feeling helpless, or having thoughts of suicide.",
+      "action": {
+        "kind": "transfer_to_clinician",
+        "within_hours": 0,
+        "contact": "crisis_line",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "transfer_call": true,
+        "script": {
+          "text": "Thank you for telling me. You are not alone, and help is available right now. I am connecting you to someone who can help. Please stay on the line.",
+          "translations": [{"language": "hi", "text": "मुझे बताने के लिए धन्यवाद। आप अकेले नहीं हैं, और मदद अभी उपलब्ध है। मैं आपको किसी ऐसे व्यक्ति से जोड़ रही हूँ जो मदद कर सकता है। कृपया लाइन पर बने रहें।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.105", "pages": [1], "quote": "Talk to your doctor or a therapist if you are feeling helpless or have thoughts of suicide."}],
+      "review_notes": ["The source says to talk to a doctor or therapist; an immediate transfer to the crisis line is a safety choice. Confirm. The Hindi script uses feminine first person (जोड़ रही हूँ); match it to the agent's voice."]
+    },
+    {
+      "id": "hf.exp.low_mood_tired",
+      "name": "Expected tiredness or low mood",
+      "tier": "expected",
+      "phases": ["hf.ph.first_weeks"],
+      "criteria": {"parameter": "low_mood", "op": "present"},
+      "description": "Feeling sad or low, and slowly returning energy, after a hospital stay for heart failure.",
+      "action": {"kind": "reassure", "script": "Feeling low after a hospital stay is common, and your energy will slowly come back. Spending time with people you care about can help. Tell your doctor if the sadness doesn't lift."},
+      "worsens_to": ["hf.rf.suicidal"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [1], "quote": "You may feel sad or depressed. All of these things are normal."}]
+    }
+  ],
+
+  "home_procedures": [
+    {
+      "id": "hf.proc.daily_weight",
+      "name": "Daily weighing",
+      "purpose": "A sudden or steady rise in weight shows fluid building up, often before you feel it.",
+      "performed_by": "self",
+      "frequency": {"every_hours": 24},
+      "steps": [
+        "Weigh yourself every morning on the same scale, after using the toilet and before eating.",
+        "Wear similar clothing each time.",
+        "Write the weight down on a chart every day."
+      ],
+      "supplies": ["Bathroom scale", "Weight chart or notebook"],
+      "records": ["body_weight"],
+      "stop_and_call_if": ["hf.rf.fluid_build_up"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.104", "pages": [2], "quote": "Weigh yourself every morning on the same scale when you get up -- before you eat but after you use the bathroom."},
+        {"document": "doc.104", "pages": [2], "quote": "Write down your weight every day on a chart so that you can keep track of it."}
+      ]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "hf.evt.follow_up",
+      "type": "follow_up_visit",
+      "name": "Follow-up visit and blood tests",
+      "due": {"start": {"offset_days": 7}, "end": {"offset_days": 14}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Your doctor reviews your heart failure and medicines, and blood tests check sodium, potassium and kidney function.",
+      "remind_before_hours": [48, 24],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.104", "pages": [4], "quote": "sodium and potassium levels and monitor how your kidneys are working."}],
+      "review_notes": ["The sources give no timing for the first follow-up; 1 to 2 weeks is assumed."]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "hf.ci.weight", "parameter": "body_weight"},
+    {"id": "hf.ci.swelling", "parameter": "ankle_swelling"},
+    {"id": "hf.ci.breathless", "parameter": "breathless_on_activity_worse"},
+    {"id": "hf.ci.lying_flat", "parameter": "breathless_lying_flat"},
+    {"id": "hf.ci.chest", "parameter": "chest_pain"},
+    {"id": "hf.ci.dizzy", "parameter": "dizziness_lightheaded"},
+    {"id": "hf.ci.pulse", "parameter": "heart_rate", "required": false},
+    {"id": "hf.ci.bp", "parameter": "systolic_bp", "required": false},
+    {"id": "hf.ci.mood", "parameter": "low_mood"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "hf.sched.first_weeks",
+      "phases": ["hf.ph.first_weeks"],
+      "every_hours": 24,
+      "questions": ["hf.ci.weight", "hf.ci.swelling", "hf.ci.breathless", "hf.ci.lying_flat", "hf.ci.chest", "hf.ci.dizzy", "hf.ci.pulse", "hf.ci.bp"],
+      "include_medication_check": true,
+      "remind_items": ["hf.salt", "hf.fluids", "hf.med.take_exactly"]
+    },
+    {
+      "id": "hf.sched.ongoing",
+      "phases": ["hf.ph.ongoing"],
+      "every_hours": 72,
+      "questions": ["hf.ci.weight", "hf.ci.swelling", "hf.ci.breathless", "hf.ci.mood"],
+      "include_medication_check": true,
+      "remind_items": ["hf.salt", "hf.follow_up"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Ask for this morning's weight on every call and compare it with yesterday's and last week's; patients often don't notice slow fluid gain.",
+    "If the patient reports new symptoms, also ask whether they ate something different or missed a medicine, as the source suggests."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.104, doc.105 and doc.102", "author": "Claude Code"}]
+  }
+}

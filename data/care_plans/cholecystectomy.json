@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.1",
+  "id": "cholecystectomy",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "cholecystectomy",
+    "name": "Recovery after gallbladder removal",
+    "aliases": ["gallbladder removal", "gallbladder operation", "cholecystectomy", "lap chole", "पित्ताशय का ऑपरेशन", "पथरी का ऑपरेशन"],
+    "category": "surgical",
+    "codes": [{"system": "icd10", "code": "K80", "display": "Cholelithiasis"}],
+    "summary": {
+      "text": "The gallbladder was removed, usually by keyhole surgery. Most people are back to normal activities in 1 to 2 weeks after keyhole surgery, and in 4 to 8 weeks after open surgery.",
+      "spoken": "Your gallbladder was removed. After keyhole surgery most people are back to normal in one to two weeks. After open surgery it takes four to eight weeks."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "procedure",
+  "duration_days": 56,
+  "source_documents": ["doc.060", "doc.061", "doc.063", "doc.064"],
+
+  "variant_groups": [
+    {
+      "id": "chole.approach",
+      "name": "Approach",
+      "question": "Was the gallbladder removed by keyhole (laparoscopic) or open surgery?",
+      "options": [
+        {"id": "chole.approach.laparoscopic", "name": "Keyhole (laparoscopic)"},
+        {"id": "chole.approach.open", "name": "Open"}
+      ]
+    },
+    {
+      "id": "chole.closure",
+      "name": "Wound closure",
+      "question": "How were the wounds closed?",
+      "options": [
+        {"id": "chole.closure.glue", "name": "Dissolving stitches and skin glue"},
+        {"id": "chole.closure.removable", "name": "Staples or stitches that need removing"},
+        {"id": "chole.closure.strips", "name": "Tape strips (Steri-strips)"}
+      ]
+    },
+    {
+      "id": "chole.drain",
+      "name": "Drain",
+      "question": "Did the patient go home with a drain or bile tube?",
+      "options": [
+        {"id": "chole.drain.none", "name": "No drain"},
+        {"id": "chole.drain.present", "name": "Drain or bile tube in place"}
+      ]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "chole.ph.first_week",
+      "name": "First week",
+      "window": {"end": {"offset_days": 7}},
+      "risk": "moderate",
+      "summary": "Tummy and shoulder pain from the gas, a sore throat, and sometimes nausea. Move around gently.",
+      "goals": ["Walk and move around the house", "Take painkillers regularly", "Small, light meals"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.060", "pages": [2], "quote": "Move around the house and shower, and use the stairs during your first week home."}]
+    },
+    {
+      "id": "chole.ph.recovery",
+      "name": "Weeks 2 to 8",
+      "window": {"start": {"offset_days": 7}},
+      "risk": "low",
+      "summary": "Most people return to work and normal activities within 1 to 2 weeks after keyhole surgery; open surgery takes 4 to 8 weeks. Energy can take longer to come back.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.060", "pages": [1], "quote": "it can take several weeks to return to your normal energy level"},
+        {"document": "doc.061", "pages": [1], "quote": "Recovering from open gallbladder removal surgery takes 4 to 8 weeks."}
+      ]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "chole.expect.symptoms",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "While you recover you may have pain in your tummy and in one or both shoulders from the gas used in the operation, a sore throat from the breathing tube, some nausea, and bruising or redness just around the wounds. These ease on their own.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.060", "pages": [1], "quote": "You may also feel pain in one or both shoulders. This pain comes from the gas still left in your belly after the surgery. The pain should ease over several days to a week."},
+        {"document": "doc.060", "pages": [1], "quote": "A sore throat from the breathing tube. Throat lozenges may be soothing."},
+        {"document": "doc.060", "pages": [1], "quote": "Bruising around your wounds. This will go away on its own. Skin redness around your wounds. This is normal if it is just around the incision."}
+      ]
+    },
+    {
+      "id": "chole.expect.loose_stools",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Loose stools after eating are common and can last 4 to 8 weeks. Some people also find they digest fatty food less well.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.060", "pages": [1], "quote": "Loose stools after eating. This may last 4 to 8 weeks."},
+        {"document": "doc.064", "pages": [4], "quote": "However, some people find that they do not tolerate (digest) fatty foods as well."}
+      ]
+    },
+    {
+      "id": "chole.expect.wound_feel",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Tingling, numbness, itching or a hard lumpy feeling at the wounds is normal healing. The scars are pink at first and fade over a few months. After open surgery, a small amount of watery or dark bloody fluid from the wound is normal for several days.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.064", "pages": [4], "quote": "You may notice tingling, numbness and itching of the wound, and a hard lumpy feeling as the new scar tissue forms."},
+        {"document": "doc.061", "pages": [2], "quote": "A small amount of watery or dark bloody fluid from the incision. This is normal for several days after surgery."}
+      ]
+    },
+    {
+      "id": "chole.first_day",
+      "topic": "activity",
+      "directive": "do",
+      "active": {"end": {"offset_days": 1.5}},
+      "statement": "Have someone drive you home and stay with you for the first 24 hours. Avoid long flights of stairs for the first 24 to 36 hours.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.063", "pages": [1], "quote": "ask a friend or relative to stay with you for the first 24 hours to look after you"},
+        {"document": "doc.064", "pages": [5], "quote": "Do not climb long flights of stairs for 24 hours to 36 hours after surgery."}
+      ]
+    },
+    {
+      "id": "chole.walk",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Start walking soon after the operation and do your everyday activities as soon as you feel up to it. Short walks, stairs and light housework are fine. If something hurts or pulls on the wounds, stop doing it.",
+      "rationale": "Moving around helps the body absorb the gas and prevents blood clots in the legs.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.060", "pages": [2], "quote": "If it hurts when you do something, stop doing that activity."},
+        {"document": "doc.061", "pages": [2], "quote": "Taking short walks and using stairs are OK. Light housework is OK."},
+        {"document": "doc.064", "pages": [5], "quote": "Gently moving around helps to get rid of any gas trapped in your stomach. It also prevents blood clots in your legs."}
+      ]
+    },
+    {
+      "id": "chole.lifting",
+      "topic": "lifting",
+      "directive": "dont",
+      "statement": "For at least two weeks, don't lift anything heavy or do strenuous activity. After open surgery, don't lift anything heavy enough to hurt or pull at the wound until you have recovered, which can take several weeks.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.060", "pages": [2], "quote": "Don't do any strenuous activity or lift anything heavy for at least a couple of weeks."},
+        {"document": "doc.061", "pages": [2], "quote": "Do not lift anything heavy enough to cause pain or pull at the incision."}
+      ]
+    },
+    {
+      "id": "chole.exercise",
+      "topic": "exercise_sports",
+      "directive": "caution",
+      "statement": "Avoid heavy exercise such as running or aerobics for 10 to 15 days, and build up gently. Light jogging is fine after a week if you feel able.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.064", "pages": [5], "quote": "You need to avoid heavy exercise for 10 to 15 days after surgery. This could include running or aerobics."},
+        {"document": "doc.064", "pages": [5], "quote": "Light jogging is fine after 1 week if you feel able"}
+      ],
+      "review_notes": ["This timing is for keyhole surgery. After open surgery doc.061 says strenuous activity may take several weeks."]
+    },
+    {
+      "id": "chole.drive",
+      "topic": "driving",
+      "directive": "caution",
+      "statement": "You may be able to drive after about a week, once you are off strong painkillers and can do an emergency stop without pain.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.060", "pages": [2], "quote": "You may be able to drive after a week or so if you are not taking strong pain medicines (narcotics) and if you can move quickly without being hampered by pain if you need to react in an emergency."},
+        {"document": "doc.063", "pages": [2], "quote": "do not drive until you're able to do an emergency stop without any pain or discomfort"}
+      ]
+    },
+    {
+      "id": "chole.work",
+      "topic": "work_school",
+      "directive": "info",
+      "statement": "Most people return to work within 1 to 2 weeks. A job with heavy lifting or long periods of standing may need longer.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.063", "pages": [2], "quote": "You may be able to return to work 1 to 2 weeks after having your gallbladder removed"},
+        {"document": "doc.063", "pages": [2], "quote": "If your job involves heavy lifting or standing for long periods, you might not be able to go back to work as soon."}
+      ]
+    },
+    {
+      "id": "chole.diet",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Eat a normal, healthy diet with plenty of fibre; small meals are easier in the first few days. You may want to avoid greasy or spicy food for a while. No special diet is needed.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.063", "pages": [1], "quote": "eat a normal, healthy diet – you may find it easier to eat small meals for the first few days"},
+        {"document": "doc.060", "pages": [2], "quote": "Eat a high-fiber diet. Drink 8 to 10 glasses of water every day to help ease bowel movements. You may want to avoid greasy or spicy foods for a while."},
+        {"document": "doc.064", "pages": [4], "quote": "You do not need to follow a specific diet after your gallbladder has been removed."}
+      ]
+    },
+    {
+      "id": "chole.water",
+      "topic": "hydration",
+      "directive": "do",
+      "statement": "Drink 8 to 10 glasses of water a day to help your bowels move.",
+      "amount": {"min": 8, "max": 10, "unit": "{glass}", "per": "day", "spoken": "eight to ten glasses a day"},
+      "origin": "extracted",
+      "provenance": [{"document": "doc.060", "pages": [2], "quote": "Drink 8 to 10 glasses of water every day to help ease bowel movements."}]
+    },
+    {
+      "id": "chole.wound",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Pat the wounds dry gently; don't rub them. Don't pick at skin glue, which flakes off after 5 to 10 days, or wash off tape strips, which fall off on their own. Don't put creams or ointments on the wounds until they have healed.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.064", "pages": [4], "quote": "Do not pick at the glue. It gently flakes off after 5 to 10 days."},
+        {"document": "doc.060", "pages": [2], "quote": "If tape strips (Steri-strips) were used to close your skin, do not try to wash them off. Let them fall off on their own."},
+        {"document": "doc.064", "pages": [5], "quote": "Do not use creams or ointments on your wounds until they have fully healed."}
+      ]
+    },
+    {
+      "id": "chole.wound_dressing",
+      "topic": "wound_care",
+      "directive": "do",
+      "applies_when": {"variants_any": ["chole.closure.removable"]},
+      "statement": "If your wound is covered with a dressing, change it once a day, or sooner if it gets dirty, and wash the area with mild soap and water.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.061", "pages": [3], "quote": "Change the dressing over your surgical wound once a day, or sooner if it becomes dirty."}]
+    },
+    {
+      "id": "chole.shower",
+      "topic": "bathing_hygiene",
+      "directive": "caution",
+      "statement": "You can take off the dressings and shower the day after the operation. Do not soak in a bath or go swimming until your surgeon says it is fine.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.060", "pages": [2], "quote": "the wound dressings and take a shower the day after surgery"},
+        {"document": "doc.060", "pages": [2], "quote": "Do not soak in a bathtub or hot tub, or go swimming, until your surgeon tells you it is OK."}
+      ],
+      "review_notes": ["doc.064 says with skin glue you can 'have a shower or bath as soon as you like'. This item follows the more cautious MedlinePlus advice."]
+    },
+    {
+      "id": "chole.cough_support",
+      "topic": "pain_management",
+      "directive": "do",
+      "statement": "Press a pillow over the wound when you cough or sneeze.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.061", "pages": [2], "quote": "Press a pillow over your incision when you cough or sneeze to ease discomfort and protect your incision."}]
+    },
+    {
+      "id": "chole.drain_care",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "applies_when": {"variants_any": ["chole.drain.present"]},
+      "statement": "Look after your drain exactly as the hospital showed you. A bile drainage tube is usually removed by your surgeon after 2 to 4 weeks.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.061", "pages": [2], "quote": "You will receive instructions for caring for your drains before leaving the hospital."},
+        {"document": "doc.061", "pages": [2], "quote": "This tube will be removed by your surgeon in 2 to 4 weeks."}
+      ]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "chole.med.regular",
+      "directive": "do",
+      "drug_classes": ["paracetamol", "nsaid"],
+      "statement": "Take your painkillers regularly, at the same times each day, for the first 3 or 4 days, then reduce them gradually. Never take more than the recommended dose.",
+      "importance": "routine",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.064", "pages": [2], "quote": "It is important that you take your painkillers regularly for the first few days."},
+        {"document": "doc.061", "pages": [2], "quote": "If you are taking pain pills 3 or 4 times a day, try taking them at the same times each day for 3 to 4 days."}
+      ]
+    },
+    {
+      "id": "chole.med.opioid_constipation",
+      "directive": "caution",
+      "drug_classes": ["opioid", "laxative"],
+      "statement": "Opioid painkillers can cause constipation. If your stools are hard, take less of the opioid if you can, and ask your doctor before taking any laxative.",
+      "importance": "routine",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.061", "pages": [3], "quote": "If you can, take less of the narcotic pain medicine your provider gave you."},
+        {"document": "doc.061", "pages": [3], "quote": "Do not take any laxatives without first asking your provider."}
+      ]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "chole.rf.breathing",
+      "name": "Difficulty breathing",
+      "tier": "emergency",
+      "criteria": {"parameter": "breathing_difficulty", "op": "present"},
+      "description": "It is hard to breathe.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "Difficulty breathing after an operation needs checking straight away. Please go to the nearest hospital emergency now, or call an ambulance. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ऑपरेशन के बाद सांस लेने में तकलीफ़ की तुरंत जांच ज़रूरी है। कृपया अभी नज़दीकी अस्पताल की इमरजेंसी में जाएं, या एम्बुलेंस बुलाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.060", "pages": [2], "quote": "It is hard to breathe."},
+        {"document": "doc.064", "pages": [3], "quote": "If you think that it is an emergency, please go to your nearest emergency department (A&E)."}
+      ],
+      "review_notes": ["The sources list breathing difficulty under 'contact your provider'. It is given the emergency tier here. Confirm."]
+    },
+    {
+      "id": "chole.rf.bile_leak",
+      "name": "Severe pain with vomiting or bloating, or jaundice",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"all_of": [
+          {"parameter": "pain_unrelieved_by_painkillers", "op": "present"},
+          {"any_of": [
+            {"parameter": "persistent_vomiting", "op": "present"},
+            {"parameter": "nausea", "op": "present"},
+            {"parameter": "swollen_abdomen", "op": "present"}
+          ]}
+        ]},
+        {"parameter": "jaundice", "op": "present"},
+        {"parameter": "pale_grey_stools", "op": "present"},
+        {"parameter": "poor_oral_intake", "op": "present"}
+      ]},
+      "description": "A lot of pain that doesn't go away, especially with sickness or a swollen tummy; yellow skin or eyes; grey stools; or not being able to eat or drink.",
+      "lay_phrases": [{"language": "en", "phrases": ["eyes have gone yellow", "stool is grey", "can't eat anything"]}, {"language": "hi", "phrases": ["आंखें पीली हो गईं", "मल का रंग सफ़ेद", "कुछ खा नहीं पा रहे"]}],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 2,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "These symptoms need checking soon after gallbladder surgery. Please call your surgeon or the hospital ward now."
+      },
+      "worsens_to": ["chole.rf.breathing"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.064", "pages": [3], "quote": "a lot of pain that does not go away, especially if you feel sick or are sick (vomit) and your stomach feels larger (bloated)"},
+        {"document": "doc.060", "pages": [3], "quote": "You cannot eat or drink. Your skin or the white part of your eyes turns yellow. Your stools are a gray color."}
+      ],
+      "review_notes": ["The sources give no time frame; 2 hours is assumed because these can be signs of a bile leak or blockage."]
+    },
+    {
+      "id": "chole.rf.wound_fever",
+      "name": "Fever, wound problems, urinary difficulty or ongoing cough",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gt", "value": 38.3, "unit": "Cel"},
+        {"parameter": "wound_bleeding", "op": "present", "sustained_hours": 0.25},
+        {"parameter": "wound_redness_spreading", "op": "present"},
+        {"parameter": "wound_discharge", "op": "in", "values": ["pus", "foul_smelling"]},
+        {"parameter": "difficulty_passing_urine", "op": "present"},
+        {"parameter": "new_cough", "op": "present", "sustained_hours": 72}
+      ]},
+      "description": "A temperature above 38.3 °C (101 °F); wounds that bleed without stopping, get red, warm or swollen, or leak thick yellow or green fluid; difficulty passing urine; or a cough that doesn't go away.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Please contact your surgeon or doctor today so they can check you."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.060", "pages": [2], "quote": "Your temperature is above 101°F (38.3°C)."},
+        {"document": "doc.060", "pages": [2], "quote": "Your surgical wounds are bleeding, red, or warm to the touch, or you have a thick yellow or green drainage."},
+        {"document": "doc.060", "pages": [2], "quote": "You have a cough that does not go away."},
+        {"document": "doc.064", "pages": [3], "quote": "difficulty peeing (passing urine)"},
+        {"document": "doc.064", "pages": [3], "quote": "bleeding from your wounds that does not stop"}
+      ],
+      "review_notes": ["Durations for the bleeding (15 minutes) and the cough (3 days) are assumed."]
+    },
+    {
+      "id": "chole.sc.shoulder_pain",
+      "name": "Gas pain in the shoulders",
+      "tier": "self_care",
+      "applies_when": {"variants_any": ["chole.approach.laparoscopic"]},
+      "active": {"end": {"offset_days": 7}},
+      "criteria": {"parameter": "shoulder_tip_pain", "op": "present"},
+      "description": "Pain in one or both shoulders from the gas used during keyhole surgery.",
+      "action": {"kind": "self_care", "script": "Shoulder pain is common after keyhole surgery. It comes from the gas used in the operation and eases over several days."},
+      "self_care": ["Lie on your left side with your right knee and thigh pulled up towards your chest", "Walk around to help your body absorb the gas", "Use a heating pad on the shoulder for 10 to 15 minutes, 2 or 3 times a day", "Take painkillers as prescribed"],
+      "worsens_to": ["chole.rf.bile_leak"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.064", "pages": [2], "quote": "lie on your left side with your right knee and thigh pulled up towards your chest walk around to help your body reabsorb the gas use a heating pad on your shoulder for 10 to 15 minutes, 2 or 3 times a day"}]
+    },
+    {
+      "id": "chole.exp.recovery_symptoms",
+      "name": "Expected recovery symptoms",
+      "tier": "expected",
+      "criteria": {"any_of": [
+        {"parameter": "sore_throat", "op": "present"},
+        {"parameter": "diarrhoea", "op": "present"},
+        {"parameter": "wound_bruising", "op": "present"}
+      ]},
+      "description": "A sore throat, loose stools after eating, or bruising around the wounds.",
+      "action": {"kind": "reassure", "script": "A sore throat, loose stools after meals and some bruising are common after gallbladder removal and settle with time. Throat lozenges can help a sore throat."},
+      "self_care": ["Throat lozenges for a sore throat"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.060", "pages": [1], "quote": "A sore throat from the breathing tube. Throat lozenges may be soothing."},
+        {"document": "doc.060", "pages": [1], "quote": "Loose stools after eating. This may last 4 to 8 weeks."}
+      ]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "chole.evt.follow_up",
+      "type": "follow_up_visit",
+      "name": "Follow-up visit",
+      "due": {"start": {"offset_days": 7}, "end": {"offset_days": 14}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "A check on your recovery and your wounds.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.060", "pages": [2], "quote": "Go for a follow-up visit with your provider 1 to 2 weeks after your surgery."}]
+    },
+    {
+      "id": "chole.evt.stitch_removal",
+      "type": "suture_removal",
+      "name": "Stitch or staple removal",
+      "applies_when": {"variants_any": ["chole.closure.removable"]},
+      "due": {"start": {"offset_days": 7}, "end": {"offset_days": 14}},
+      "location": "clinic",
+      "performed_by": "clinic_nurse",
+      "purpose": "Stitches or staples that don't dissolve are removed.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.063", "pages": [1], "quote": "You'll be told if you need a follow-up appointment to have your stitches removed."}],
+      "review_notes": ["No timing in the sources; it is set to the follow-up window."]
+    },
+    {
+      "id": "chole.evt.drain_removal",
+      "type": "drain_removal",
+      "name": "Bile tube removal",
+      "applies_when": {"variants_any": ["chole.drain.present"]},
+      "due": {"start": {"offset_days": 14}, "end": {"offset_days": 28}},
+      "location": "hospital",
+      "performed_by": "doctor",
+      "purpose": "Your surgeon removes the bile drainage tube, usually after a special X-ray.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.061", "pages": [2], "quote": "This tube will be removed by your surgeon in 2 to 4 weeks."}]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "chole.ci.temp", "parameter": "body_temperature"},
+    {"id": "chole.ci.pain", "parameter": "pain_unrelieved_by_painkillers"},
+    {"id": "chole.ci.vomit", "parameter": "persistent_vomiting"},
+    {"id": "chole.ci.jaundice", "parameter": "jaundice"},
+    {"id": "chole.ci.eating", "parameter": "poor_oral_intake"},
+    {"id": "chole.ci.wound", "parameter": "wound_redness_spreading"},
+    {"id": "chole.ci.wound_leak", "parameter": "wound_discharge"},
+    {"id": "chole.ci.breathing", "parameter": "breathing_difficulty"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "chole.sched.first_week",
+      "phases": ["chole.ph.first_week"],
+      "every_hours": 24,
+      "questions": ["chole.ci.temp", "chole.ci.pain", "chole.ci.vomit", "chole.ci.jaundice", "chole.ci.eating", "chole.ci.wound", "chole.ci.breathing"],
+      "include_medication_check": true,
+      "remind_items": ["chole.walk", "chole.med.regular"]
+    },
+    {
+      "id": "chole.sched.recovery",
+      "phases": ["chole.ph.recovery"],
+      "every_hours": 120,
+      "questions": ["chole.ci.temp", "chole.ci.jaundice", "chole.ci.wound_leak"],
+      "remind_items": ["chole.lifting"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Shoulder pain in the first week after keyhole surgery is expected. Yellow eyes, grey stools, or severe pain with vomiting are not: escalate them."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.060, doc.061, doc.063 and doc.064", "author": "Claude Code"}]
+  }
+}

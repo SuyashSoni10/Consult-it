@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% block title %}Call simulator{% endblock %}
+{% block head %}
+<style>
+  .sim { display:grid; grid-template-columns: 280px 1fr; gap:18px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  select, input[type=text] { width:100%; font:inherit; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  #log { height:56vh; overflow-y:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .turn { display:flex; margin:8px 0; } .turn .bubble { max-width:78%; padding:9px 13px; border-radius:14px; border:1px solid var(--line); }
+  .turn.agent .bubble { background:#eef4ff; border-color:#d6e3fb; } .turn.caller { justify-content:flex-end; }
+  .turn.system .bubble { background:#fff7e6; font-size:13px; }
+  #say { display:flex; gap:8px; margin-top:10px; } #say input { flex:1; }
+  #mic.on { background:var(--emergency); color:#fff; border-color:var(--emergency); animation: pulse 1.2s infinite; }
+  #mic.busy { opacity:.6; cursor:wait; }
+  @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(180,35,24,.5); } 50% { box-shadow:0 0 0 8px rgba(180,35,24,0); } }
+  #micbar { display:none; align-items:center; gap:10px; margin-top:8px; padding:8px 12px; border-radius:8px;
+            background:#fef3f2; border:1px solid #fecdca; font-size:13px; }
+  #micbar.show { display:flex; }
+  #level { flex:1; height:8px; background:#fee4e2; border-radius:4px; overflow:hidden; }
+  #level > div { height:100%; width:0; background:var(--emergency); transition:width .08s; }
+</style>
+{% endblock %}
+{% block body %}
+<h1>Call simulator</h1>
+<p class="muted">Stands in for the phone line and Gnani speech while testing: it calls the same <code>/voice</code> endpoints the speech layer will use.
+  Speaking and listening use the browser's built-in speech (works best in Chrome).</p>
+<div class="sim">
+  <div class="card">
+    <label for="who">Caller</label>
+    <select id="who">
+      <option value="">Unknown number (agent asks for the patient ID)</option>
+      {% for p in patients %}<option value="{{ p.code }}">{{ p.name }} · {{ p.code }} · {{ p.conditions | join(', ') }}</option>{% endfor %}
+    </select>
+    <label for="direction">Call type</label>
+    <select id="direction"><option value="inbound">Patient calls the helpline</option><option value="outbound">Scheduled check-in call</option></select>
+    <label for="lang">Language</label>
+    <select id="lang"><option value="">Patient's preferred</option><option value="en">English</option><option value="hi">Hindi</option></select>
+    <label for="voice">Speech</label>
+    <select id="voice">
+      {% if speech_ready %}<option value="gnani">Gnani speech-to-text and voice</option>{% endif %}
+      <option value="browser">Browser speech (Chrome)</option><option value="off"{% if not speech_ready %} selected{% endif %}>Text only</option></select>
+    <p class="small muted">With Gnani: click 🎤 to start talking, click again to send.</p>
+    <p><button type="button" id="testmic">Test microphone</button></p>
+    <p><button class="primary" id="start">Start call</button> <button id="hang" disabled>Hang up</button></p>
+    <p class="small muted" id="status">Not in a call.</p>
+  </div>
+  <div>
+    <div id="log"></div>
+    <div id="micbar"><span id="micstate">●</span><div id="level"><div></div></div><span id="mictime">0:00</span></div>
+    <form id="say"><input type="text" id="text" placeholder="Type what the caller says…" autocomplete="off" disabled>
+      <button type="button" id="mic" title="Speak">🎤</button><button class="primary" id="send" disabled>Send</button></form>
+  </div>
+</div>
+<details class="debug" id="ctxbox">
+  <summary>Agent context (debugging)</summary>
+  <p class="small muted" id="ctxnote">Start a call to see exactly what the agent is working from.</p>
+  <h3>System prompt <span class="small muted" id="ctxsize"></span></h3>
+  <pre id="ctxprompt"></pre>
+  <h3>Patient profile and plans (JSON)</h3>
+  <pre id="ctxjson"></pre>
+</details>
+<script>
+const token = {{ voice_token | tojson }};
+const $ = (id) => document.getElementById(id);
+let callId = null, language = "en";
+
+function add(kind, text, meta) {
+  const row = document.createElement("div"); row.className = "turn " + kind;
+  const b = document.createElement("div"); b.className = "bubble"; b.textContent = text; row.appendChild(b);
+  if (meta) { const m = document.createElement("div"); m.className = "small muted"; m.textContent = meta; b.appendChild(m); }
+  $("log").appendChild(row); $("log").scrollTop = $("log").scrollHeight;
+}
+async function post(path, body) {
+  const headers = { "Content-Type": "application/json" }; if (token) headers["X-Voice-Token"] = token;
+  const r = await fetch(path, { method: "POST", headers, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+  return r.json();
+}
+let player = null;
+function playB64(b64) {
+  if (player) player.pause();
+  player = new Audio("data:audio/wav;base64," + b64); player.play();
+}
+async function speak(text, audioB64) {
+  const mode = $("voice").value;
+  if (mode === "off") return;
+  if (mode === "browser") {
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(text); u.lang = language === "hi" ? "hi-IN" : "en-IN";
+    speechSynthesis.cancel(); speechSynthesis.speak(u); return;
+  }
+  if (audioB64) { playB64(audioB64); return; }
+  const headers = { "Content-Type": "application/json" }; if (token) headers["X-Voice-Token"] = token;
+  const r = await fetch("/voice/speak", { method: "POST", headers, body: JSON.stringify({ text, language }) });
+  if (!r.ok) { add("system", "Gnani voice failed: " + r.status); return; }
+  if (player) player.pause();
+  player = new Audio(URL.createObjectURL(await r.blob())); player.play();
+}
+
+// ---- microphone -> 16 kHz mono WAV, for Gnani speech-to-text
+let rec = null;
+function micState(text, show = true) { $("micstate").textContent = text; $("micbar").classList.toggle("show", show); }
+function micProblem(e) {
+  const name = e && e.name;
+  if (!window.isSecureContext || !navigator.mediaDevices) return "The browser only allows the microphone on https or http://localhost. Open the simulator at http://localhost:8000/simulator.";
+  if (name === "NotAllowedError" || name === "SecurityError") return "Microphone permission was blocked. Allow it with the icon at the left of the address bar, then try again.";
+  if (name === "NotFoundError" || name === "OverconstrainedError") return "No microphone was found on this computer.";
+  if (name === "NotReadableError") return "The microphone is in use by another app.";
+  return "Microphone not available: " + (e && e.message ? e.message : e);
+}
+async function startRecording() {
+  if (!window.isSecureContext || !navigator.mediaDevices) throw new Error("insecure");
+  micState("Asking for microphone permission…");
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+  const ctx = new AudioContext();
+  if (ctx.state === "suspended") await ctx.resume();  // otherwise some browsers record silence
+  const source = ctx.createMediaStreamSource(stream);
+  const node = ctx.createScriptProcessor(4096, 1, 1);
+  const chunks = [];
+  let peak = 0;
+  node.onaudioprocess = (e) => {
+    const data = e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(data));
+    let sum = 0; for (let i = 0; i < data.length; i++) sum += data[i] * data[i];
+    const rms = Math.sqrt(sum / data.length); peak = Math.max(peak, rms);
+    document.querySelector("#level > div").style.width = Math.min(100, rms * 400) + "%";
+  };
+  source.connect(node); node.connect(ctx.destination);
+  const started = performance.now();
+  const timer = setInterval(() => {
+    const sec = Math.floor((performance.now() - started) / 1000);
+    $("mictime").textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+    if (sec >= 30) $("mic").click();  // Gnani speech-to-text takes up to 30 s per utterance here
+  }, 250);
+  rec = { stream, ctx, node, source, chunks, timer, started, peak: () => peak };
+  micState("● Recording… speak now, then click 🎤 again to send");
+}
+function stopRecording() {
+  const { stream, ctx, node, source, chunks, timer, started, peak } = rec; rec = null;
+  clearInterval(timer); source.disconnect(); node.disconnect(); stream.getTracks().forEach((t) => t.stop());
+  const rate = ctx.sampleRate; ctx.close();
+  document.querySelector("#level > div").style.width = "0";
+  const all = new Float32Array(chunks.reduce((n, c) => n + c.length, 0));
+  let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+  return { blob: wav16k(all, rate), seconds: (performance.now() - started) / 1000, peak: peak() };
+}
+function wav16k(samples, rate) {
+  const ratio = rate / 16000, n = Math.floor(samples.length / ratio), pcm = new Int16Array(n);
+  for (let i = 0; i < n; i++) {
+    const s = Math.max(-1, Math.min(1, samples[Math.floor(i * ratio)]));
+    pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+  }
+  const buf = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(buf);
+  const str = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); str(8, "WAVE"); str(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 16000, true);
+  v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, "data");
+  v.setUint32(40, pcm.length * 2, true);
+  new Int16Array(buf, 44).set(pcm);
+  return new Blob([buf], { type: "audio/wav" });
+}
+async function sendAudio(blob) {
+  const t0 = performance.now(); micState("Sending to Gnani speech-to-text…");
+  const headers = { "Content-Type": "audio/wav" }; if (token) headers["X-Voice-Token"] = token;
+  const lang = $("lang").value ? `?language=${$("lang").value}` : "";
+  const r = await fetch(`/voice/calls/${callId}/audio${lang}`, { method: "POST", headers, body: blob });
+  const body = await r.json();
+  micState("", false);
+  if (!r.ok) { add("system", "Error: " + (body.detail || r.status)); return; }
+  add("caller", body.transcript || "(nothing heard)", "heard by Gnani speech-to-text");
+  show(body, t0, body.audio_b64);
+}
+function inCall(on) {
+  ["text", "send", "hang"].forEach((id) => $(id).disabled = !on); $("start").disabled = on;
+  $("status").textContent = on ? "In a call." : "Not in a call.";
+}
+function show(r, t0, audioB64) {
+  language = r.language;
+  const ms = Math.round(performance.now() - t0);
+  add("agent", r.reply, `agent · ${ms} ms${r.patient_code ? " · " + r.patient_code : ""}`);
+  for (const e of r.escalations || []) add("system", `Alert raised: ${e.tier} · ${e.name}`);
+  if (r.transfer_to) add("system", `Speech layer would transfer the call to ${r.transfer_to}`);
+  speak(r.reply, audioB64);
+  loadContext();
+  if (r.end_call) finish();
+}
+async function loadContext() {
+  if (!callId) return;
+  const headers = {}; if (token) headers["X-Voice-Token"] = token;
+  const r = await fetch(`/voice/calls/${callId}/context`, { headers });
+  if (!r.ok) return;
+  const c = await r.json();
+  if (!c.identified) { $("ctxnote").textContent = "Caller not identified yet: no patient context."; return; }
+  $("ctxnote").textContent = `Live context for this call (language ${c.language}). Emergency scripts already spoken: ${c.spoken_rules.join(", ") || "none"}.`;
+  $("ctxsize").textContent = `(${c.system_prompt.length} characters, about ${Math.round(c.system_prompt.length / 4)} tokens)`;
+  $("ctxprompt").textContent = c.system_prompt;
+  $("ctxjson").textContent = JSON.stringify({ profile: c.profile, episodes: c.episodes }, null, 2);
+}
+async function finish() {
+  inCall(false);
+  if (!callId) return;
+  const id = callId; callId = null;
+  try { await post(`/voice/calls/${id}/end`, { status: "completed" }); } catch (e) { /* already ended by the agent */ }
+  add("system", "Call ended.");
+  const a = document.createElement("a"); a.href = `/calls/${id}`; a.textContent = "Open the transcript the doctor sees →";
+  const row = document.createElement("div"); row.className = "turn system"; row.appendChild(a); $("log").appendChild(row);
+}
+async function startCall() {
+  $("log").innerHTML = ""; const t0 = performance.now();
+  try {
+    const code = $("who").value;
+    const r = await post("/voice/calls", { direction: $("direction").value, patient_code: code || null,
+      caller_number: code ? null : "+91 00000 00999", provider: "simulator", language: $("lang").value || null });
+    callId = r.call_id; inCall(true); show(r, t0); $("text").focus();
+  } catch (e) { add("system", "Could not start: " + e.message); }
+}
+$("start").onclick = startCall;
+$("testmic").onclick = async () => {
+  if (rec) { add("system", "Already recording."); return; }
+  try {
+    await startRecording(); micState("● Testing microphone for 3 seconds… say something");
+    setTimeout(() => {
+      const { seconds, peak } = stopRecording(); micState("", false);
+      add("system", peak < 0.01
+        ? "Microphone test: permission OK, but no sound was picked up. Check the input device in your system sound settings."
+        : `Microphone test OK: heard sound (level ${Math.round(peak * 400)}%) over ${seconds.toFixed(1)} s.`);
+    }, 3000);
+  } catch (e) { micState("", false); add("system", micProblem(e)); }
+};
+$("hang").onclick = finish;
+$("say").onsubmit = async (ev) => {
+  ev.preventDefault(); const text = $("text").value.trim(); if (!text || !callId) return;
+  $("text").value = ""; add("caller", text); const t0 = performance.now(); $("send").disabled = true;
+  try { show(await post(`/voice/calls/${callId}/turns`, { text, language: $("lang").value || null }), t0); }
+  catch (e) { add("system", "Error: " + e.message); }
+  finally { if (callId) $("send").disabled = false; }
+};
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+$("mic").onclick = async () => {
+  if (!callId) {
+    add("system", "No call in progress: starting one first…");
+    await startCall();
+    if (!callId) return;
+  }
+  if ($("voice").value === "gnani") {
+    if ($("mic").classList.contains("busy")) return;
+    if (!rec) {
+      try { await startRecording(); $("mic").classList.add("on"); $("mic").title = "Click to send"; }
+      catch (e) { micState("", false); add("system", micProblem(e)); }
+    } else {
+      $("mic").classList.remove("on"); $("mic").title = "Speak";
+      const { blob, seconds, peak } = stopRecording();
+      if (seconds < 0.6) { micState("", false); add("system", "That was too short. Click 🎤, speak, then click again."); return; }
+      if (peak < 0.01) { micState("", false); add("system", "No sound reached the microphone (silence recorded). Check the input device in your system sound settings."); return; }
+      $("mic").classList.add("busy");
+      try { await sendAudio(blob); } catch (e) { micState("", false); add("system", "Error: " + e.message); }
+      finally { $("mic").classList.remove("busy"); }
+    }
+    return;
+  }
+  if (!Recognition) { add("system", "This browser has no speech recognition; type instead."); return; }
+  // (named `recog`, not `rec`: a local `rec` would shadow the Gnani recording state above and break it)
+  const recog = new Recognition(); recog.lang = language === "hi" ? "hi-IN" : "en-IN"; recog.interimResults = false;
+  $("mic").classList.add("on"); recog.start();
+  recog.onresult = (e) => { const r = e.results[0][0]; $("text").value = r.transcript; $("say").requestSubmit(); };
+  recog.onend = () => $("mic").classList.remove("on");
+};
+</script>
+{% endblock %}

@@ -1,0 +1,975 @@
+{
+  "schema_version": "1.1",
+  "id": "dengue-adult",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "dengue",
+    "name": "Dengue fever (adult, home care)",
+    "aliases": [
+      "dengue",
+      "dengue fever",
+      "breakbone fever",
+      "डेंगू"
+    ],
+    "category": "infectious_disease",
+    "codes": [
+      {
+        "system": "icd10",
+        "code": "A90",
+        "display": "Dengue fever [classical dengue]"
+      }
+    ],
+    "summary": {
+      "text": "Dengue is a viral infection spread by mosquitoes. Most people recover at home in 1 to 2 weeks with rest and plenty of fluids. The riskiest time is when the fever starts coming down, usually between day 3 and day 7.",
+      "spoken": "Dengue is a virus spread by mosquitoes. Most people get better at home in one to two weeks, with rest and lots of fluids. The time to be most careful is when the fever starts going down, usually between day three and day seven."
+    },
+    "population": {
+      "age_years": {
+        "min": 18
+      }
+    }
+  },
+  "default_language": "en",
+  "languages": [
+    "en",
+    "hi"
+  ],
+  "anchor": "symptom_onset",
+  "duration_days": 14,
+  "milestones": [
+    {
+      "id": "den.ms.afebrile_48h",
+      "name": "Fever-free for 48 hours",
+      "description": "Temperature below 37.5 °C for 48 hours in a row.",
+      "typical": {
+        "start": {
+          "offset_days": 5
+        },
+        "end": {
+          "offset_days": 9
+        }
+      },
+      "confirmation": "computed",
+      "criteria": {
+        "parameter": "body_temperature",
+        "op": "lt",
+        "value": 37.5,
+        "unit": "Cel",
+        "sustained_hours": 48
+      }
+    }
+  ],
+  "phases": [
+    {
+      "id": "den.ph.febrile",
+      "name": "Fever phase",
+      "window": {
+        "end": {
+          "offset_days": 3
+        }
+      },
+      "risk": "moderate",
+      "summary": "High fever, body aches, headache and tiredness are common in the first days.",
+      "goals": [
+        "Drink plenty of fluids",
+        "Rest",
+        "Control fever with paracetamol only"
+      ]
+    },
+    {
+      "id": "den.ph.critical",
+      "name": "Critical phase",
+      "window": {
+        "start": {
+          "offset_days": 3
+        },
+        "end": {
+          "offset_days": 7
+        }
+      },
+      "risk": "high",
+      "summary": "As the fever comes down, some people get worse instead of better. This is when warning signs must be watched closely.",
+      "goals": [
+        "Keep drinking fluids even if you feel better",
+        "Check for warning signs twice a day",
+        "Get blood tests as advised"
+      ],
+      "origin": "extracted",
+      "provenance": [
+        {
+          "document": "doc.164",
+          "pages": [
+            4
+          ],
+          "quote": "The complications associated with Dengue Fever/Dengue Haemorrhagic Fever usually appear between the third and fifth day of illness."
+        }
+      ]
+    },
+    {
+      "id": "den.ph.recovery",
+      "name": "Recovery",
+      "window": {
+        "start": {
+          "offset_days": 7
+        }
+      },
+      "risk": "low",
+      "summary": "Appetite comes back and energy slowly returns. Tiredness can last a few weeks.",
+      "goals": [
+        "Return to normal activities gradually",
+        "Eat well to rebuild strength"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "den.hyd.fluids",
+      "topic": "hydration",
+      "directive": "do",
+      "phases": [
+        "den.ph.febrile",
+        "den.ph.critical"
+      ],
+      "statement": {
+        "text": "Drink 2.5 to 3 litres of fluids every day: water, ORS, coconut water, buttermilk, soups and fresh fruit juice.",
+        "spoken": "Drink about ten to twelve glasses of fluids every day. Water, ORS, coconut water, buttermilk, soups and fresh juice all count.",
+        "translations": [
+          {
+            "language": "hi",
+            "text": "रोज़ 2.5 से 3 लीटर तरल पिएं: पानी, ओआरएस, नारियल पानी, छाछ, सूप और ताज़ा फलों का रस।"
+          }
+        ]
+      },
+      "amount": {
+        "min": 2.5,
+        "max": 3,
+        "unit": "L",
+        "per": "day",
+        "spoken": "about ten to twelve glasses a day"
+      },
+      "rationale": "Dengue can make fluid leak out of blood vessels. Drinking enough keeps blood pressure up and protects the kidneys.",
+      "examples": [
+        "Water",
+        "ORS",
+        "Coconut water",
+        "Buttermilk",
+        "Dal water or soup",
+        "Fresh fruit juice"
+      ],
+      "importance": "critical",
+      "mention_proactively": true
+    },
+    {
+      "id": "den.hyd.heart_kidney",
+      "topic": "hydration",
+      "directive": "caution",
+      "applies_when": {
+        "comorbidities_any": [
+          "heart_disease",
+          "chronic_kidney_disease"
+        ]
+      },
+      "statement": "Because of your heart or kidney condition, your doctor may want a different amount of fluid. Follow the amount written on your discharge note.",
+      "importance": "critical",
+      "mention_proactively": true
+    },
+    {
+      "id": "den.diet.light",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Eat light, home-cooked food in small portions, even if you are not hungry.",
+      "examples": [
+        "Khichdi",
+        "Dal and rice",
+        "Idli",
+        "Curd rice",
+        "Soups",
+        "Bananas and other soft fruit"
+      ]
+    },
+    {
+      "id": "den.diet.avoid",
+      "topic": "diet",
+      "directive": "dont",
+      "statement": "Avoid oily, spicy, fried and outside food until you have recovered."
+    },
+    {
+      "id": "den.alcohol",
+      "topic": "smoking_alcohol",
+      "directive": "dont",
+      "statement": "Do not drink alcohol until you have fully recovered and your doctor says it is safe.",
+      "rationale": "Alcohol dehydrates you and adds strain on the liver, which dengue can affect.",
+      "importance": "important"
+    },
+    {
+      "id": "den.rest",
+      "topic": "sleep_rest",
+      "directive": "do",
+      "active": {
+        "end": {
+          "milestone": "den.ms.afebrile_48h"
+        }
+      },
+      "statement": "Rest at home and stay off work, school or college until you have had no fever for two full days."
+    },
+    {
+      "id": "den.household.acute",
+      "topic": "household_work",
+      "directive": "dont",
+      "phases": [
+        "den.ph.febrile",
+        "den.ph.critical"
+      ],
+      "statement": "Avoid household work while you have fever and during the critical days. Let family members help.",
+      "progression": "den.household"
+    },
+    {
+      "id": "den.household.recovery",
+      "topic": "household_work",
+      "directive": "caution",
+      "phases": [
+        "den.ph.recovery"
+      ],
+      "statement": "Light work like cooking or folding clothes is fine once the fever has gone. Avoid heavy work such as lifting buckets, mopping or carrying gas cylinders for one more week.",
+      "progression": "den.household"
+    },
+    {
+      "id": "den.sports",
+      "topic": "exercise_sports",
+      "directive": "dont",
+      "active": {
+        "end": {
+          "milestone": "den.ms.afebrile_48h",
+          "offset_days": 14
+        }
+      },
+      "statement": "Avoid running, gym, cycling and contact sports until two weeks after the fever has gone.",
+      "rationale": "Platelets can stay low for a while, so a fall or knock can cause bleeding."
+    },
+    {
+      "id": "den.bath",
+      "topic": "bathing_hygiene",
+      "directive": "info",
+      "statement": "You can bathe or shower with lukewarm water. Avoid very cold water while you have fever."
+    },
+    {
+      "id": "den.prev.net",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "phases": [
+        "den.ph.febrile",
+        "den.ph.critical"
+      ],
+      "statement": "Sleep under a mosquito net and use repellent while you have fever. A mosquito that bites you now can spread dengue to your family.",
+      "importance": "important",
+      "mention_proactively": true
+    },
+    {
+      "id": "den.prev.breeding",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "statement": "Empty and clean anything that holds still water at least once a week: coolers, flower pots, buckets, old tyres."
+    },
+    {
+      "id": "den.tips.recovery",
+      "topic": "recovery_tips",
+      "directive": "do",
+      "phases": [
+        "den.ph.recovery"
+      ],
+      "statement": "Build up activity slowly, eat protein-rich food like dal, eggs, paneer or curd, and sleep well. Feeling tired for a few weeks is normal."
+    }
+  ],
+  "medication_rules": [
+    {
+      "id": "den.med.no_nsaids",
+      "directive": "dont",
+      "drug_classes": [
+        "nsaid",
+        "salicylate"
+      ],
+      "drugs": [
+        "ibuprofen",
+        "aspirin",
+        "diclofenac",
+        "naproxen",
+        "mefenamic acid"
+      ],
+      "statement": {
+        "text": "Do not take ibuprofen, aspirin, diclofenac or any painkiller other than paracetamol, including combination tablets like Combiflam.",
+        "translations": [
+          {
+            "language": "hi",
+            "text": "पैरासिटामोल के अलावा कोई भी दर्द की दवा न लें, जैसे आइबुप्रोफ़ेन, एस्पिरिन, डाइक्लोफ़ेनाक या कॉम्बिफ़्लैम।"
+          }
+        ]
+      },
+      "rationale": "These medicines increase the risk of bleeding in dengue.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {
+          "document": "doc.164",
+          "pages": [
+            4
+          ],
+          "quote": "Do not take Aspirin or Brufen or Ibubrufen."
+        }
+      ]
+    },
+    {
+      "id": "den.med.paracetamol",
+      "directive": "caution",
+      "drug_classes": [
+        "paracetamol"
+      ],
+      "statement": "Take paracetamol only at the dose and times on your prescription. Never take extra doses, even if the fever comes back quickly.",
+      "rationale": "Too much paracetamol can damage the liver.",
+      "importance": "critical"
+    },
+    {
+      "id": "den.med.nothing_new",
+      "directive": "dont",
+      "statement": "Do not take any new medicine, injection or herbal remedy without asking your doctor first."
+    }
+  ],
+  "symptom_rules": [
+    {
+      "id": "den.rf.bleeding",
+      "name": "Mucosal or gastrointestinal bleeding",
+      "tier": "emergency",
+      "criteria": {
+        "any_of": [
+          {
+            "parameter": "bleeding_gums_or_nose",
+            "op": "present"
+          },
+          {
+            "parameter": "blood_in_vomit_or_stool",
+            "op": "present"
+          }
+        ]
+      },
+      "description": "Bleeding from the gums or nose, vomiting blood, or black or bloody stools.",
+      "lay_phrases": [
+        {
+          "language": "en",
+          "phrases": [
+            "gums bleed when I brush",
+            "nosebleed",
+            "black stool",
+            "black potty",
+            "vomiting blood"
+          ]
+        },
+        {
+          "language": "hi",
+          "phrases": [
+            "मसूड़ों से खून",
+            "नाक से खून",
+            "खून की उल्टी",
+            "काला मल"
+          ]
+        }
+      ],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "This is a warning sign in dengue. Please go to the nearest hospital emergency right now. Do not wait. If you cannot travel safely, call an ambulance. Your care team is being informed.",
+          "translations": [
+            {
+              "language": "hi",
+              "text": "यह डेंगू में ख़तरे का संकेत है। कृपया अभी तुरंत नज़दीकी अस्पताल की इमरजेंसी में जाएं। इंतज़ार न करें। अगर आप सुरक्षित रूप से नहीं जा सकते, तो एम्बुलेंस बुलाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"
+            }
+          ]
+        }
+      },
+      "rationale": "Mucosal bleeding is a WHO dengue warning sign."
+    },
+    {
+      "id": "den.rf.dehydration",
+      "name": "Persistent vomiting or poor urine output",
+      "tier": "emergency",
+      "criteria": {
+        "any_of": [
+          {
+            "unresolved": "frequent vomiting",
+            "parameter": "vomiting_episodes_24h",
+            "suggestion": "3 or more vomits in 24 hours"
+          },
+          {
+            "parameter": "unable_to_keep_fluids_down",
+            "op": "present"
+          },
+          {
+            "parameter": "hours_since_last_urination",
+            "op": "gte",
+            "value": 6,
+            "unit": "h"
+          }
+        ]
+      },
+      "description": "Vomiting again and again, not able to keep any drinks down, or not passing urine for 6 hours or more.",
+      "lay_phrases": [
+        {
+          "language": "en",
+          "phrases": [
+            "can't stop vomiting",
+            "everything comes back up",
+            "haven't peed since morning"
+          ]
+        },
+        {
+          "language": "hi",
+          "phrases": [
+            "बार-बार उल्टी",
+            "पेशाब नहीं आया"
+          ]
+        }
+      ],
+      "clarifying_questions": [
+        {
+          "ask": "How many times have you vomited since this time yesterday?",
+          "parameter": "vomiting_episodes_24h"
+        },
+        {
+          "ask": "When did you last pass urine?",
+          "parameter": "hours_since_last_urination"
+        }
+      ],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": "This is a warning sign in dengue. You may need fluids through a drip. Please go to the nearest hospital emergency right now. Your care team is being informed."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {
+          "document": "doc.164",
+          "pages": [
+            4
+          ],
+          "quote": "frequent vomiting"
+        }
+      ],
+      "review_notes": [
+        "Source gives no urine-output threshold; 6 hours comes from WHO guidance, confirm."
+      ]
+    },
+    {
+      "id": "den.rf.danger_signs",
+      "name": "Severe abdominal pain, altered sensorium or respiratory distress",
+      "tier": "emergency",
+      "criteria": {
+        "any_of": [
+          {
+            "parameter": "abdominal_pain_score",
+            "op": "gte",
+            "value": 7
+          },
+          {
+            "parameter": "drowsiness_or_confusion",
+            "op": "present"
+          },
+          {
+            "parameter": "breathing_difficulty",
+            "op": "present"
+          }
+        ]
+      },
+      "description": "Severe stomach pain, being very sleepy, restless or confused, or difficulty breathing.",
+      "lay_phrases": [
+        {
+          "language": "en",
+          "phrases": [
+            "stomach pain is very bad",
+            "very sleepy",
+            "not responding properly",
+            "breathless"
+          ]
+        },
+        {
+          "language": "hi",
+          "phrases": [
+            "पेट में तेज़ दर्द",
+            "बहुत सुस्ती",
+            "सांस लेने में तकलीफ़"
+          ]
+        }
+      ],
+      "clarifying_questions": [
+        {
+          "ask": "On a scale of 0 to 10, how bad is the stomach pain?",
+          "parameter": "abdominal_pain_score"
+        }
+      ],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": "This is a serious warning sign in dengue. Please go to the nearest hospital emergency right now, or call an ambulance. Your care team is being informed."
+      }
+    },
+    {
+      "id": "den.rf.platelets_falling",
+      "name": "Low and falling platelet count",
+      "tier": "urgent_visit",
+      "criteria": {
+        "all_of": [
+          {
+            "parameter": "platelet_count",
+            "op": "lt",
+            "value": 100,
+            "unit": "10*3/uL"
+          },
+          {
+            "parameter": "platelet_count",
+            "op": "falling",
+            "over_hours": 24
+          }
+        ]
+      },
+      "description": "The platelet count on the blood report is below 100,000 and lower than the previous report.",
+      "clarifying_questions": [
+        {
+          "ask": "What was the platelet count on today's report, and on the one before?",
+          "parameter": "platelet_count"
+        }
+      ],
+      "action": {
+        "kind": "visit_clinic",
+        "within_hours": 4,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Your platelet count is low and still falling. Please see your doctor today, within the next few hours, and take your blood reports with you."
+      }
+    },
+    {
+      "id": "den.rf.persistent_fever",
+      "name": "High or prolonged fever",
+      "tier": "contact_doctor",
+      "criteria": {
+        "any_of": [
+          {
+            "parameter": "body_temperature",
+            "op": "gte",
+            "value": 39.0,
+            "unit": "Cel",
+            "sustained_hours": 24
+          },
+          {
+            "parameter": "body_temperature",
+            "op": "gte",
+            "value": 38.0,
+            "unit": "Cel",
+            "sustained_hours": 120
+          },
+          {
+            "parameter": "feels_feverish",
+            "op": "present",
+            "sustained_hours": 120
+          }
+        ]
+      },
+      "description": "Temperature of 39 °C (102.2 °F) or more for a whole day despite paracetamol, or any fever lasting more than 5 days.",
+      "clarifying_questions": [
+        {
+          "ask": "Did you measure it with a thermometer? What was the reading?",
+          "parameter": "body_temperature"
+        },
+        {
+          "ask": "Since which day have you had the fever?"
+        }
+      ],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Your fever is higher or longer than expected. Please call your doctor today so they can check you."
+      },
+      "worsens_to": [
+        "den.rf.danger_signs"
+      ]
+    },
+    {
+      "id": "den.sc.fever",
+      "name": "Fever in the febrile phase",
+      "tier": "self_care",
+      "phases": [
+        "den.ph.febrile"
+      ],
+      "criteria": {
+        "parameter": "body_temperature",
+        "op": "between",
+        "value": 37.6,
+        "value_high": 39.0,
+        "unit": "Cel"
+      },
+      "description": "Fever in the first three days is expected in dengue and can be managed at home.",
+      "action": {
+        "kind": "self_care",
+        "script": "Fever in the first few days is expected with dengue. You can manage it at home."
+      },
+      "self_care": [
+        "Take paracetamol exactly as prescribed",
+        "Sponge with lukewarm water",
+        "Keep drinking fluids"
+      ],
+      "worsens_to": [
+        "den.rf.persistent_fever"
+      ]
+    },
+    {
+      "id": "den.exp.body_aches",
+      "name": "Myalgia and headache",
+      "tier": "expected",
+      "phases": [
+        "den.ph.febrile",
+        "den.ph.critical"
+      ],
+      "criteria": {
+        "parameter": "body_aches",
+        "op": "present"
+      },
+      "description": "Body aches, joint pain and headache are very common in dengue.",
+      "action": {
+        "kind": "reassure",
+        "script": "Body aches and headache are common with dengue. They usually ease as the fever settles."
+      },
+      "self_care": [
+        "Rest",
+        "Take paracetamol as prescribed"
+      ],
+      "worsens_to": [
+        "den.rf.danger_signs"
+      ]
+    },
+    {
+      "id": "den.exp.rash",
+      "name": "Convalescent rash",
+      "tier": "expected",
+      "phases": [
+        "den.ph.recovery"
+      ],
+      "criteria": {
+        "parameter": "itchy_rash",
+        "op": "present"
+      },
+      "description": "An itchy red rash, often on the hands and feet, can appear during recovery.",
+      "action": {
+        "kind": "reassure",
+        "script": "An itchy rash during recovery is common with dengue. It usually settles on its own in a few days."
+      },
+      "self_care": [
+        "Keep the skin cool",
+        "Wear loose cotton clothes"
+      ]
+    },
+    {
+      "id": "den.exp.fatigue",
+      "name": "Post-viral fatigue",
+      "tier": "expected",
+      "phases": [
+        "den.ph.recovery"
+      ],
+      "criteria": {
+        "parameter": "fatigue",
+        "op": "present"
+      },
+      "description": "Tiredness and weakness for a few weeks after dengue are normal.",
+      "action": {
+        "kind": "reassure",
+        "script": "Feeling tired for a few weeks after dengue is normal. Your energy will come back slowly."
+      }
+    }
+  ],
+  "home_procedures": [
+    {
+      "id": "den.proc.sponging",
+      "name": "Sponging to bring fever down",
+      "purpose": "Cools the body safely alongside paracetamol.",
+      "performed_by": "caregiver",
+      "phases": [
+        "den.ph.febrile"
+      ],
+      "steps": [
+        "Use lukewarm water, not cold water or ice.",
+        "Wipe the forehead, arms, legs and back with a damp cloth for 10 to 15 minutes.",
+        "Let the skin dry in the air. Stop if the person starts shivering."
+      ],
+      "supplies": [
+        "Bowl of lukewarm water",
+        "Soft cloth"
+      ],
+      "stop_and_call_if": [
+        "den.rf.danger_signs"
+      ]
+    },
+    {
+      "id": "den.proc.log",
+      "name": "Temperature and fluid diary",
+      "purpose": "Helps you and the care team spot warning signs early.",
+      "performed_by": "self",
+      "phases": [
+        "den.ph.febrile",
+        "den.ph.critical"
+      ],
+      "frequency": {
+        "every_hours": 12
+      },
+      "steps": [
+        "Check the temperature in the morning and evening and write it down.",
+        "Write down roughly how many glasses you drank and when you last passed urine."
+      ],
+      "supplies": [
+        "Thermometer",
+        "Notebook or phone"
+      ]
+    }
+  ],
+  "care_schedule": [
+    {
+      "id": "den.evt.cbc",
+      "type": "lab_test",
+      "name": "Blood test: platelet count and haematocrit (CBC)",
+      "due": {
+        "start": {
+          "offset_days": 3
+        },
+        "end": {
+          "offset_days": 4
+        }
+      },
+      "recurrence": {
+        "every_hours": 24,
+        "until": {
+          "offset_days": 7
+        }
+      },
+      "location": "lab",
+      "performed_by": "lab",
+      "purpose": "Checks platelets and blood thickness every day during the critical phase.",
+      "remind_before_hours": [
+        12
+      ]
+    },
+    {
+      "id": "den.evt.review",
+      "type": "follow_up_visit",
+      "name": "Review with your doctor",
+      "due": {
+        "start": {
+          "milestone": "den.ms.afebrile_48h"
+        },
+        "end": {
+          "milestone": "den.ms.afebrile_48h",
+          "offset_days": 3
+        }
+      },
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Confirms you are recovering and checks your latest blood report.",
+      "preparation": [
+        "Bring all your blood test reports",
+        "Bring your temperature and fluid diary"
+      ]
+    }
+  ],
+  "check_in_questions": [
+    {
+      "id": "den.ci.temp",
+      "parameter": "body_temperature"
+    },
+    {
+      "id": "den.ci.fluids",
+      "parameter": "fluid_intake"
+    },
+    {
+      "id": "den.ci.urine",
+      "parameter": "hours_since_last_urination"
+    },
+    {
+      "id": "den.ci.vomit",
+      "parameter": "vomiting_episodes_24h"
+    },
+    {
+      "id": "den.ci.bleed",
+      "parameter": "bleeding_gums_or_nose"
+    },
+    {
+      "id": "den.ci.stool",
+      "parameter": "blood_in_vomit_or_stool"
+    },
+    {
+      "id": "den.ci.abdo",
+      "parameter": "abdominal_pain_score"
+    },
+    {
+      "id": "den.ci.drowsy",
+      "parameter": "drowsiness_or_confusion"
+    },
+    {
+      "id": "den.ci.platelets",
+      "parameter": "platelet_count",
+      "required": false
+    },
+    {
+      "id": "den.ci.fatigue",
+      "parameter": "fatigue"
+    }
+  ],
+  "check_in_schedules": [
+    {
+      "id": "den.sched.febrile",
+      "phases": [
+        "den.ph.febrile"
+      ],
+      "every_hours": 24,
+      "questions": [
+        "den.ci.temp",
+        "den.ci.fluids",
+        "den.ci.urine",
+        "den.ci.vomit",
+        "den.ci.bleed"
+      ],
+      "remind_items": [
+        "den.hyd.fluids",
+        "den.med.no_nsaids",
+        "den.prev.net"
+      ]
+    },
+    {
+      "id": "den.sched.critical",
+      "phases": [
+        "den.ph.critical"
+      ],
+      "every_hours": 12,
+      "questions": [
+        "den.ci.temp",
+        "den.ci.fluids",
+        "den.ci.urine",
+        "den.ci.vomit",
+        "den.ci.bleed",
+        "den.ci.stool",
+        "den.ci.abdo",
+        "den.ci.drowsy",
+        "den.ci.platelets"
+      ],
+      "remind_items": [
+        "den.hyd.fluids",
+        "den.med.no_nsaids"
+      ]
+    },
+    {
+      "id": "den.sched.recovery",
+      "phases": [
+        "den.ph.recovery"
+      ],
+      "every_hours": 72,
+      "questions": [
+        "den.ci.temp",
+        "den.ci.fatigue"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "id": "den.faq.papaya",
+      "kind": "myth",
+      "questions": [
+        {
+          "language": "en",
+          "phrases": [
+            "Should I drink papaya leaf juice?",
+            "Does papaya leaf increase platelets?",
+            "Can I take giloy or kiwi for platelets?"
+          ]
+        },
+        {
+          "language": "hi",
+          "phrases": [
+            "क्या पपीते के पत्ते का रस पीना चाहिए?",
+            "प्लेटलेट्स बढ़ाने के लिए क्या खाएं?"
+          ]
+        }
+      ],
+      "answer": "Home remedies like papaya leaf juice are not part of your treatment plan. Please don't take them in place of fluids or your prescribed medicine. Ask your doctor before taking any herbal remedy. Drinking enough fluids is what helps most.",
+      "refs": [
+        "den.hyd.fluids",
+        "den.med.nothing_new"
+      ]
+    },
+    {
+      "id": "den.faq.painkiller",
+      "questions": [
+        {
+          "language": "en",
+          "phrases": [
+            "Can I take a painkiller for my body ache?",
+            "Can I take Combiflam?"
+          ]
+        }
+      ],
+      "answer": "Only paracetamol, at the dose on your prescription. Other painkillers like ibuprofen, aspirin or Combiflam can cause bleeding in dengue.",
+      "refs": [
+        "den.med.no_nsaids",
+        "den.med.paracetamol"
+      ]
+    },
+    {
+      "id": "den.faq.better_now",
+      "questions": [
+        {
+          "language": "en",
+          "phrases": [
+            "My fever has gone, am I okay now?",
+            "Fever is down, can I go back to work?"
+          ]
+        }
+      ],
+      "answer": "It's good that the fever has come down, but the next two days are the most important to watch. Keep drinking fluids, keep resting, and tell us straight away about any warning sign.",
+      "refs": [
+        "den.rest",
+        "den.hyd.fluids",
+        "den.rf.bleeding",
+        "den.rf.dehydration",
+        "den.rf.danger_signs"
+      ]
+    }
+  ],
+  "agent_instructions": [
+    "When the fever comes down between day 3 and day 7, treat it as the start of the critical phase, not as recovery. Ask about every warning sign on every call in this phase.",
+    "Never suggest any painkiller other than paracetamol at the prescribed dose.",
+    "If the patient has no thermometer, ask whether they feel feverish and ask a family member to check, and suggest they get a thermometer."
+  ],
+  "governance": {
+    "authors": [
+      {
+        "name": "UNREVIEWED EXAMPLE",
+        "role": "Schema example only. Not clinical advice."
+      }
+    ],
+    "changelog": [
+      {
+        "version": 1,
+        "date": "2026-11-29",
+        "summary": "Example plan to exercise the schema",
+        "author": "Claude Code"
+      }
+    ]
+  },
+  "source_documents": [
+    "doc.164"
+  ]
+}
