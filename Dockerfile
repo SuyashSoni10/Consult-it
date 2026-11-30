@@ -14,7 +14,7 @@ COPY data ./data
 COPY migrations ./migrations
 COPY alembic.ini README.md ./
 COPY docker/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
 
 ENV PATH="/app/.venv/bin:$PATH"
 EXPOSE 8000

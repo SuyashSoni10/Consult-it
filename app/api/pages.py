@@ -87,21 +87,18 @@ async def escalation_action(
 
 @router.get("/add-patient", response_class=HTMLResponse)
 async def add_patient_page(request: Request, session: SessionDep):
-    from app.care_plans.patient_plan import Route
-    from app.db.repositories import load_vocabulary
+    from .enrolment import enrolment_options
 
-    from .enrolment import care_plan_options
-
-    vocab = await load_vocabulary(session)
+    opts = await enrolment_options(session)
     return templates.TemplateResponse(
         request,
         "add_patient.html",
         {
-            "plans": await care_plan_options(session),
-            "drug_classes": [{"id": d.id, "name": d.name} for d in vocab.drug_classes],
-            "comorbidities": [{"id": c.id, "name": c.name} for c in vocab.comorbidities],
-            "routes": [r.value for r in Route],
-            "timezone": get_settings().hospital_timezone,
+            "plans": opts.plans,
+            "drug_classes": opts.drug_classes,
+            "comorbidities": opts.comorbidities,
+            "routes": opts.routes,
+            "timezone": opts.timezone,
         },
     )
 

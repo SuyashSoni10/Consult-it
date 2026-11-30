@@ -6,12 +6,33 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Path, Query, status
 
+from app.db.config import get_settings
 from app.db.models.activity import ActorKind, AuditEntry, Escalation, EscalationStatus
 
 from . import enrolment, views
 from .deps import SessionDep
 
 router = APIRouter(prefix="/api", tags=["clinic"])
+
+
+@router.get("/capabilities")
+async def capabilities() -> dict[str, object]:
+    """Runtime capabilities exposed to the web UI without revealing secret keys."""
+    s = get_settings()
+    return {
+        "hospital_name": s.hospital_name,
+        "emergency_number": s.emergency_number,
+        "timezone": s.hospital_timezone,
+        "llm_provider": s.llm_provider,
+        "llm_ready": s.llm_key_set,
+        "speech_ready": s.gnani_api_key is not None,
+    }
+
+
+@router.get("/enrolment/options")
+async def get_enrolment_options(session: SessionDep) -> enrolment.EnrolmentOptions:
+    """Templates, vocabulary items, routes and timezone for the patient enrolment form."""
+    return await enrolment.enrolment_options(session)
 
 
 @router.get("/patients")

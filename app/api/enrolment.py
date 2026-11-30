@@ -118,6 +118,29 @@ class EnrolResult(BaseModel):
     problems: list[str] = Field(default_factory=list)
 
 
+class EnrolmentOptions(BaseModel):
+    """Everything the enrolment UI needs to render care-plan, medication and profile choices."""
+
+    plans: list[CarePlanOption]
+    drug_classes: list[dict[str, str]]
+    comorbidities: list[dict[str, str]]
+    routes: list[str]
+    timezone: str
+
+
+async def enrolment_options(session: AsyncSession) -> EnrolmentOptions:
+    from app.care_plans.patient_plan import Route
+
+    vocab = await load_vocabulary(session)
+    return EnrolmentOptions(
+        plans=await care_plan_options(session),
+        drug_classes=[{"id": d.id, "name": d.name} for d in vocab.drug_classes],
+        comorbidities=[{"id": c.id, "name": c.name} for c in vocab.comorbidities],
+        routes=[r.value for r in Route],
+        timezone=get_settings().hospital_timezone,
+    )
+
+
 async def care_plan_options(session: AsyncSession) -> list[CarePlanOption]:
     rows = await session.scalars(
         select(CarePlanTemplateRecord)

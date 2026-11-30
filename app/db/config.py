@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     min_stt_confidence: float = 0.45  # below this, ask the caller to repeat instead of guessing
     emergency_number: str = "108"  # said when the system itself can't help (India: 108 ambulance)
     voice_api_token: SecretStr | None = None  # if set, the speech layer must send it as X-Voice-Token
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
     @property
     def llm_key_set(self) -> bool:
