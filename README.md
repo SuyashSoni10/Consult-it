@@ -152,8 +152,8 @@ sequenceDiagram
 | `app/db/` | SQLAlchemy async models (`models/`), repositories, config, Alembic seed (`seed.py`) and demo data (`demo.py`) |
 | `data/` | 20 care plan JSON templates, clinical vocabulary, and source registry |
 | `migrations/` | Alembic schema migrations including Postgres `uuidv7()` and append-only transcript triggers |
-| `docker/` & `Dockerfile` | Container definition and startup entrypoint (`entrypoint.sh`) running migrations, seeding, and Uvicorn |
-| `docker-compose.yml` | Multi-container stack (`db`: PostgreSQL 18 + `app`: FastAPI backend) |
+| `docker/`, `Dockerfile`, `Frontend/Dockerfile` | Container definitions for the backend and the web app; `entrypoint.sh` runs migrations, seeding and Uvicorn |
+| `docker-compose.yml` | One-command stack: `frontend` (Next.js, port 3000) + `backend` (FastAPI) + `db` (PostgreSQL 18) |
 
 ---
 
@@ -166,67 +166,74 @@ sequenceDiagram
 
 ---
 
-## Quick Start (Recommended: Docker Backend + Next.js Frontend)
-
-This repository is set up so the backend + PostgreSQL 18 run cleanly inside Docker, while the Next.js frontend runs on Node.js.
+## Quick Start (one command, Docker)
 
 ### Prerequisites
 
-- **Docker Desktop** (or Docker Engine + Compose v2)
-- **Node.js 20+** (tested with Node 24) and **npm** or **pnpm**
+- **Docker Desktop** (or Docker Engine + Compose v2). Nothing else: no Node, Python or API keys needed.
 
-### 1. Configure Environment Variables (Optional)
+### Run
 
-You can start the stack with **zero API keys** to explore the UI, enrolment flow, rule engine, and demo patients. To enable live AI responses and Gnani speech, copy `.env.example` to `.env` in the repository root and add your keys:
-
-```bash
-cp .env.example .env
-```
-
-Key settings in `.env`:
-
-```env
-# LLM (optional: without a key, the agent returns a safe "not set up yet" message)
-LLM_PROVIDER=groq
-GROQ_API_KEY=your_groq_key_here
-# ANTHROPIC_API_KEY=your_anthropic_key_here
-
-# Speech (optional: without it, the UI uses browser speech or text input)
-GNANI_API_KEY=your_gnani_key_here
-
-# Frontend -> Backend proxy settings
-CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
-BACKEND_URL=http://127.0.0.1:8000
-```
-
-### 2. Start PostgreSQL 18 & FastAPI via Docker
-
-From the repository root (`scalerXwhisprflow/`):
+From the repository root:
 
 ```bash
 docker compose up --build
 ```
 
-On startup, `docker/entrypoint.sh` automatically:
-1. Waits for PostgreSQL 18 (`db`) to become healthy.
-2. Runs `alembic upgrade head` (creates tables and append-only triggers).
-3. Runs `python -m app.db.seed` (loads the 20 care plan templates, vocabulary, and sources).
-4. Runs `python -m app.db.demo` (seeds 4 demo patients with dates anchored relative to today).
-5. Starts FastAPI on `http://localhost:8000`.
+Then open **http://localhost:3000**. (First build takes a few minutes; later starts are fast.)
 
-### 3. Start the Next.js Frontend
+| Page | URL |
+|---|---|
+| Doctor dashboard: patient list | http://localhost:3000/doctor |
+| Patient case (record, alerts, call transcripts) | http://localhost:3000/doctor/patients/PT-20481 |
+| Enrol a new patient | http://localhost:3000/doctor/enrol |
+| Live escalations | http://localhost:3000/doctor/alerts |
+| Patient app (mobile-first) | http://localhost:3000/patient |
+| Voice call helpline | http://localhost:3000/call (add `?patient=PT-30002` to preselect a patient) |
 
-In a second terminal:
+This starts three containers:
+
+| Service | What it is | Port |
+|---|---|---|
+| `frontend` | Next.js web app | **3000** (published) |
+| `backend` | FastAPI voice agent + API | 8000, internal only (the frontend proxies to it) |
+| `db` | PostgreSQL 18 | 5432, internal only |
+
+On startup the backend automatically runs migrations (`alembic upgrade head`), loads the 20 care plans
+(`python -m app.db.seed`) and seeds 4 demo patients with dates anchored to today (`python -m app.db.demo`).
+The frontend waits until the backend is healthy.
+
+If port 3000 is taken: `APP_PORT=3001 docker compose up --build`.
+
+### API keys
+
+Working Groq (LLM) and Gnani (speech) keys are built into `docker-compose.yml` as defaults, so the app is
+fully functional out of the box. To use your own keys instead, export them or put them in a `.env` file
+next to `docker-compose.yml`; anything you set overrides the built-in value:
+
+```env
+LLM_PROVIDER=groq              # or anthropic
+GROQ_API_KEY=your_groq_key
+# ANTHROPIC_API_KEY=your_anthropic_key
+GNANI_API_KEY=your_gnani_key
+```
+
+### Stop / reset
+
+```bash
+docker compose down            # stop
+docker compose down -v         # stop and wipe the database (re-seeded on next start)
+```
+
+---
+
+## Alternative: Running the Frontend Locally Without Docker
 
 ```bash
 cd Frontend
-npm install
-npm run dev
+pnpm install                   # or npm install
+BACKEND_URL=http://127.0.0.1:8000 pnpm dev
 ```
-
-*(If you use `pnpm`: `pnpm install` then `pnpm dev`.)*
-
-Open **http://localhost:3000** in your browser.
 
 > **Note for production builds on Windows:** Next.js 16 uses Turbopack by default. If `npm run build` encounters a Turbopack worker error on Windows, build with Webpack instead:
 > ```bash
@@ -278,7 +285,7 @@ Four demo patients are seeded automatically (with dates shifted relative to toda
 
 ## API Overview
 
-Interactive Swagger docs are available at **http://localhost:8000/docs**.
+Interactive Swagger docs are available at **http://localhost:8000/docs** when the backend runs locally (in Docker the backend is internal only).
 
 ### Clinic API (`/api`)
 - `GET /api/capabilities` — Hospital metadata, timezone, LLM & Gnani readiness flags

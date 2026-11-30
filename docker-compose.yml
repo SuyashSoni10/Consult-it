@@ -1,9 +1,13 @@
-# Start everything with:  docker compose up --build
-# Then open http://localhost:8000  (simulator: http://localhost:8000/simulator)
+# One command starts everything:   docker compose up --build
+# Then open http://localhost:3000
 #
-# No keys are needed to start. Without GROQ_API_KEY the agent replies with a "not set up yet"
-# message; without GNANI_API_KEY the simulator uses text or browser speech. To enable them,
-# put the keys in a .env file next to this one (see .env.example) or export them in your shell.
+#   frontend  Next.js web app          -> published on host port 3000
+#   backend   FastAPI voice agent       -> internal only (frontend proxies to it)
+#   db        PostgreSQL 18             -> internal only
+#
+# API keys: working keys are built in below as defaults, so no setup is needed.
+# To use your own instead, export them in your shell or put them in a .env file next to
+# this one (e.g. GROQ_API_KEY=...); anything you set overrides the built-in value.
 
 services:
   db:
@@ -19,11 +23,12 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+    restart: unless-stopped
 
-  app:
+  backend:
     build: .
-    ports:
-      - "${APP_PORT:-8000}:8000"   # host port: change with APP_PORT=... if 8000 is taken
+    expose:
+      - "8000"                  # reachable by the frontend only, not published to the host
     depends_on:
       db:
         condition: service_healthy
@@ -32,9 +37,30 @@ services:
       HOSPITAL_NAME: ${HOSPITAL_NAME:-Main hospital}
       LLM_PROVIDER: ${LLM_PROVIDER:-groq}
       AGENT_MODEL: ${AGENT_MODEL:-}
-      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      AGENT_EFFORT: ${AGENT_EFFORT:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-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}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      GNANI_API_KEY: ${GNANI_API_KEY:-}
+      GNANI_API_KEY: ${GNANI_API_KEY:-vach_1ytE2CY5X2DTlTBOPrL15hK49sb2lK4xhwLEu5TAhXUpOOmHQE49oo5hUCveUB6D1eB1v7NyjhCx9Fogex4SttZhZf5XpgjG_eaf5145b2af362681cb1b00aff129019}
+      VOICE_API_TOKEN: ${VOICE_API_TOKEN:-}
+    healthcheck:
+      # First start runs migrations + seeding before the server comes up, so allow time.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/capabilities', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 180s
+    restart: unless-stopped
+
+  frontend:
+    build: ./Frontend
+    ports:
+      - "${APP_PORT:-3000}:3000"  # host port: change with APP_PORT=... if 3000 is taken
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND_URL: http://backend:8000
+      VOICE_API_TOKEN: ${VOICE_API_TOKEN:-}
     restart: unless-stopped
 
 volumes:

@@ -11,3 +11,8 @@ care_plans_files
 **/__pycache__
 .ruff_cache
 .pytest_cache
+# The web app has its own image (Frontend/Dockerfile); keep it out of the backend's.
+Frontend
+.next
+node_modules
+debug_images

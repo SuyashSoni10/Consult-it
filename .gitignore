@@ -18,3 +18,7 @@ wheels/
 # Source PDFs (copyrighted; kept outside version control)
 app/care_plans_files/
 care_plans_files/
+
+# Node / Next.js build output
+node_modules/
+.next/
