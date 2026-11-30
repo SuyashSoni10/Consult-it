@@ -31,7 +31,7 @@ import {
   listEscalations,
   listPatients,
   updateEscalation,
-} from '@/lib/api/postop'
+} from '@/lib/api/consult-it'
 import type {
   AppMode,
   CallSummary,
@@ -91,7 +91,7 @@ export default function VoiceCareApp() {
       setBackendError(
         err instanceof Error
           ? err.message
-          : 'Cannot connect to Postop backend. Start FastAPI (`uv run fastapi dev` or `docker compose up`).',
+          : 'Cannot connect to Consult-it backend. Start FastAPI (`uv run fastapi dev` or `docker compose up`).',
       )
     } finally {
       setLoadingList(false)
@@ -176,7 +176,7 @@ export default function VoiceCareApp() {
           <span className="brand-mark">
             <HeartPulse size={17} />
           </span>
-          <strong>{capabilities?.hospital_name ?? 'Postop'}</strong>
+          <strong>{capabilities?.hospital_name ?? 'Consult-it'}</strong>
           <span className="prototype-label">CONNECTED POC</span>
         </div>
 
@@ -252,7 +252,7 @@ export default function VoiceCareApp() {
                 <HeartPulse size={18} />
               </span>
               <div>
-                <b>Postop Clinic</b>
+                <b>Consult-it Clinic</b>
                 <small>{capabilities?.hospital_name ?? 'CARE WORKSPACE'}</small>
               </div>
               <button className="icon-btn mobile-menu-close" onClick={() => setMobileNav(false)} aria-label="Close menu">

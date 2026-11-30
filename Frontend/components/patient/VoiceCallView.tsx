@@ -9,7 +9,7 @@ import {
   sendVoiceAudio,
   sendVoiceTurn,
   startVoiceCall,
-} from '@/lib/api/postop'
+} from '@/lib/api/consult-it'
 import { speakReply, stopSpeaking } from '@/lib/audio/speechSynthesis'
 import { PATIENT_COPY } from '@/lib/i18n/translations'
 import type {
@@ -256,7 +256,7 @@ export function VoiceCallView({
               <HeartPulse size={19} />
             </span>
             <div>
-              <strong>{capabilities?.hospital_name ?? 'Postop Helpline'}</strong>
+              <strong>{capabilities?.hospital_name ?? 'Consult-it Helpline'}</strong>
               <small>{t.callTitle}</small>
             </div>
           </div>
@@ -335,7 +335,7 @@ export function VoiceCallView({
         <div className="active-call-content">
           <div className="call-top">
             <span className="live-dot" /> CONNECTED <span>·</span>{' '}
-            {(capabilities?.hospital_name ?? 'POSTOP HELPLINE').toUpperCase()}
+            {(capabilities?.hospital_name ?? 'CONSULT-IT HELPLINE').toUpperCase()}
           </div>
 
           <div className="call-person">

@@ -55,7 +55,7 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
       headers: resHeaders,
     })
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unable to connect to Postop backend'
+    const message = err instanceof Error ? err.message : 'Unable to connect to Consult-it backend'
     return NextResponse.json(
       { detail: `Backend unreachable at ${backendBaseUrl()}: ${message}` },
       { status: 502 },

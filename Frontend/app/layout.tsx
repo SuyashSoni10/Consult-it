@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Voice Care Companion | Connected care, between visits',
+  title: 'Consult-it | Connected care, between visits',
   description: 'A voice-first healthcare companion keeping doctors and patients connected between appointments.',
   generator: 'v0.app',
   icons: {

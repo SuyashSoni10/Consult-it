@@ -77,7 +77,7 @@ export function PatientsListView({
           <h1>
             Care team workspace <span className="wave">✳</span>
           </h1>
-          <p>Live patient episodes, call transcripts, readings, and clinical escalations from Postop.</p>
+          <p>Live patient episodes, call transcripts, readings, and clinical escalations from Consult-it.</p>
         </div>
         <div className="detail-header-actions">
           <button className="button button-outline" onClick={onRefresh} disabled={loading}>

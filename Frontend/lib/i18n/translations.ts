@@ -46,7 +46,7 @@ export const PATIENT_COPY: Record<
   }
 > = {
   en: {
-    brandTitle: 'Postop Companion',
+    brandTitle: 'Consult-it Companion',
     brandSubtitle: 'CONNECTED RECOVERY HELPLINE',
     appTab: 'Patient app',
     callTab: 'Voice call',
@@ -88,7 +88,7 @@ export const PATIENT_COPY: Record<
     emergencyFoot: 'For emergencies, call 108 immediately.',
   },
   hi: {
-    brandTitle: 'पोस्टऑप साथी',
+    brandTitle: 'कंसल्ट-इट साथी',
     brandSubtitle: 'अस्पताल रिकवरी हेल्पलाइन',
     appTab: 'मरीज ऐप',
     callTab: 'वॉइस कॉल',

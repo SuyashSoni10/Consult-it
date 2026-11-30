@@ -16,7 +16,7 @@ import {
   RefreshCw,
 } from 'lucide-react'
 import { StatusBadge } from '@/components/common/StatusBadge'
-import { getCall } from '@/lib/api/postop'
+import { getCall } from '@/lib/api/consult-it'
 import type { CallDetail, PatientDetail } from '@/types/care'
 
 interface CaseDetailViewProps {

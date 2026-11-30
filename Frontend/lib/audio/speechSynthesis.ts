@@ -1,4 +1,4 @@
-import { synthesizeSpeech } from '@/lib/api/postop'
+import { synthesizeSpeech } from '@/lib/api/consult-it'
 import type { SpeechMode } from '@/types/care'
 
 let activeAudio: HTMLAudioElement | null = null

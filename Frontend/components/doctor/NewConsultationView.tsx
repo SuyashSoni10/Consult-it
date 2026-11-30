@@ -13,7 +13,7 @@ import {
   UserRound,
   X,
 } from 'lucide-react'
-import { ApiError, enrolPatient, getCarePlanRequirements, getEnrolmentOptions } from '@/lib/api/postop'
+import { ApiError, enrolPatient, getCarePlanRequirements, getEnrolmentOptions } from '@/lib/api/consult-it'
 import type { EnrolmentOptions, Requirements } from '@/types/care'
 
 interface NewConsultationViewProps {

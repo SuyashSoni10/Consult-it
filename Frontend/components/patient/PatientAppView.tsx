@@ -25,7 +25,7 @@ import {
   sendVoiceAudio,
   sendVoiceTurn,
   startVoiceCall,
-} from '@/lib/api/postop'
+} from '@/lib/api/consult-it'
 import { speakReply, stopSpeaking } from '@/lib/audio/speechSynthesis'
 import { PATIENT_COPY } from '@/lib/i18n/translations'
 import type {
