@@ -1,0 +1,599 @@
+{
+  "version": "2026.11.1",
+  "parameters": [
+    {
+      "id": "body_temperature",
+      "name": "Body temperature",
+      "description": "Temperature measured with a thermometer (mouth or armpit).",
+      "value_type": "number",
+      "unit": "Cel",
+      "accepted_units": [
+        {
+          "unit": "[degF]",
+          "factor": 0.5555555556,
+          "offset": -17.7777777778
+        }
+      ],
+      "plausible": {
+        "min": 34,
+        "max": 43
+      },
+      "worse_when": "higher",
+      "sources": [
+        "self_measured",
+        "clinician"
+      ],
+      "ask": {
+        "text": "Have you checked your temperature today? What did the thermometer show?",
+        "translations": [
+          {
+            "language": "hi",
+            "text": "क्या आपने आज थर्मामीटर से बुखार नापा? कितना आया?"
+          }
+        ]
+      },
+      "lay_terms": [
+        "fever",
+        "temperature",
+        "bukhar",
+        "बुखार"
+      ],
+      "codes": [
+        {
+          "system": "loinc",
+          "code": "8310-5",
+          "display": "Body temperature"
+        }
+      ]
+    },
+    {
+      "id": "body_weight",
+      "name": "Body weight",
+      "description": "Weight on home scales, measured each morning after using the toilet and before eating.",
+      "value_type": "number",
+      "unit": "kg",
+      "accepted_units": [
+        {
+          "unit": "[lb_av]",
+          "factor": 0.45359237
+        }
+      ],
+      "plausible": {
+        "min": 2,
+        "max": 300
+      },
+      "worse_when": "higher",
+      "sources": [
+        "self_measured",
+        "clinician"
+      ],
+      "ask": "What did your weight show on the scale this morning?",
+      "lay_terms": [
+        "weight",
+        "वज़न"
+      ],
+      "codes": [
+        {
+          "system": "loinc",
+          "code": "29463-7",
+          "display": "Body weight"
+        }
+      ]
+    },
+    {
+      "id": "feels_feverish",
+      "name": "Feels feverish",
+      "description": "Patient feels hot, shivery or has chills. Used when no thermometer is available.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Do you feel feverish, hot or shivery right now?",
+      "lay_terms": [
+        "feeling hot",
+        "chills",
+        "shivering",
+        "ठंड लगना"
+      ]
+    },
+    {
+      "id": "body_aches",
+      "name": "Body aches or headache",
+      "description": "Aching muscles, joints, headache or pain behind the eyes.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Do you have body aches or a headache?"
+    },
+    {
+      "id": "vomiting_episodes_24h",
+      "name": "Vomiting episodes in the last 24 hours",
+      "description": "Number of times the patient has vomited in the past 24 hours.",
+      "value_type": "count",
+      "unit": "{episodes}/d",
+      "plausible": {
+        "min": 0,
+        "max": 50
+      },
+      "worse_when": "higher",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "How many times have you vomited in the last 24 hours?"
+    },
+    {
+      "id": "unable_to_keep_fluids_down",
+      "name": "Unable to keep fluids down",
+      "description": "Vomits soon after every drink, or cannot drink at all.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Are you able to keep water down, or does it come back up every time?"
+    },
+    {
+      "id": "fluid_intake",
+      "name": "Fluid intake",
+      "description": "Total drinks (water, ORS, juice, soup) over the previous day.",
+      "value_type": "number",
+      "unit": "L/d",
+      "accepted_units": [
+        {
+          "unit": "{glass}/d",
+          "factor": 0.25
+        }
+      ],
+      "plausible": {
+        "min": 0,
+        "max": 10
+      },
+      "worse_when": "lower",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Roughly how many glasses of water, ORS or other drinks did you have yesterday?"
+    },
+    {
+      "id": "hours_since_last_urination",
+      "name": "Hours since last passing urine",
+      "description": "Time since the patient last passed urine.",
+      "value_type": "number",
+      "unit": "h",
+      "plausible": {
+        "min": 0,
+        "max": 72
+      },
+      "worse_when": "higher",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "When did you last pass urine? About how many hours ago?"
+    },
+    {
+      "id": "abdominal_pain_score",
+      "name": "Abdominal pain score",
+      "description": "Stomach pain rated from 0 (none) to 10 (worst imaginable).",
+      "value_type": "scale",
+      "scale": {
+        "min": 0,
+        "max": 10,
+        "anchors": [
+          {
+            "value": 0,
+            "label": "no pain"
+          },
+          {
+            "value": 5,
+            "label": "moderate"
+          },
+          {
+            "value": 10,
+            "label": "worst imaginable"
+          }
+        ]
+      },
+      "worse_when": "higher",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "On a scale of 0 to 10, where 10 is the worst pain you can imagine, how bad is any stomach pain right now?"
+    },
+    {
+      "id": "bleeding_gums_or_nose",
+      "name": "Bleeding from gums or nose",
+      "description": "Any bleeding from the gums (e.g. when brushing) or nose.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Have you noticed any bleeding from your gums or nose?"
+    },
+    {
+      "id": "blood_in_vomit_or_stool",
+      "name": "Blood in vomit or stool",
+      "description": "Vomiting blood or coffee-ground material, or black, tarry or bloody stools.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Have you seen any blood when vomiting, or any black or bloody stools?"
+    },
+    {
+      "id": "drowsiness_or_confusion",
+      "name": "Drowsiness, restlessness or confusion",
+      "description": "Unusually sleepy, hard to wake, restless or confused. Often reported by a caregiver.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Is the patient unusually sleepy, hard to wake up, restless or confused?"
+    },
+    {
+      "id": "breathing_difficulty",
+      "name": "Difficulty breathing",
+      "description": "Shortness of breath at rest or with light activity.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Are you having any difficulty breathing, or feeling short of breath?"
+    },
+    {
+      "id": "chest_pain",
+      "name": "Chest pain",
+      "description": "Any new pain or tightness in the chest.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Do you have any pain or tightness in your chest?"
+    },
+    {
+      "id": "itchy_rash",
+      "name": "Itchy rash",
+      "description": "Itchy red rash, often on hands and feet, during dengue recovery.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Do you have any itchy rash on your skin?"
+    },
+    {
+      "id": "fatigue",
+      "name": "Tiredness",
+      "description": "Feeling weak or tired more easily than usual.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Are you feeling more tired or weak than usual?"
+    },
+    {
+      "id": "platelet_count",
+      "name": "Platelet count",
+      "description": "Platelets from a blood test report.",
+      "value_type": "number",
+      "unit": "10*3/uL",
+      "accepted_units": [
+        {
+          "unit": "/uL",
+          "factor": 0.001
+        },
+        {
+          "unit": "10*9/L",
+          "factor": 1
+        }
+      ],
+      "plausible": {
+        "min": 1,
+        "max": 1500
+      },
+      "worse_when": "lower",
+      "sources": [
+        "lab"
+      ],
+      "ask": "Did you get your blood test report? What was the platelet count?",
+      "lay_terms": [
+        "platelets",
+        "plates",
+        "प्लेटलेट्स"
+      ],
+      "codes": [
+        {
+          "system": "loinc",
+          "code": "777-3",
+          "display": "Platelets [#/volume] in Blood by Automated count"
+        }
+      ]
+    },
+    {
+      "id": "incision_pain_score",
+      "name": "Wound pain score",
+      "description": "Pain at the surgical wound rated from 0 to 10.",
+      "value_type": "scale",
+      "scale": {
+        "min": 0,
+        "max": 10,
+        "anchors": [
+          {
+            "value": 0,
+            "label": "no pain"
+          },
+          {
+            "value": 5,
+            "label": "moderate"
+          },
+          {
+            "value": 10,
+            "label": "worst imaginable"
+          }
+        ]
+      },
+      "worse_when": "higher",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "On a scale of 0 to 10, how much pain do you have around your wound right now?"
+    },
+    {
+      "id": "wound_redness_spreading",
+      "name": "Spreading redness around the wound",
+      "description": "Redness, warmth or swelling around the wound that is getting bigger.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Is there any redness or swelling around your wound that is spreading or getting bigger?"
+    },
+    {
+      "id": "wound_discharge",
+      "name": "Wound discharge",
+      "description": "What, if anything, is leaking from the wound.",
+      "value_type": "category",
+      "categories": [
+        {
+          "id": "none",
+          "label": "Nothing",
+          "lay_phrases": [
+            "dry",
+            "nothing coming out"
+          ]
+        },
+        {
+          "id": "clear",
+          "label": "Clear or slightly watery",
+          "lay_phrases": [
+            "watery",
+            "clear fluid"
+          ]
+        },
+        {
+          "id": "blood_tinged",
+          "label": "Pink or a little blood",
+          "lay_phrases": [
+            "pinkish",
+            "a few drops of blood"
+          ]
+        },
+        {
+          "id": "pus",
+          "label": "Thick yellow or green",
+          "lay_phrases": [
+            "pus",
+            "yellow stuff",
+            "मवाद"
+          ]
+        },
+        {
+          "id": "foul_smelling",
+          "label": "Bad-smelling",
+          "lay_phrases": [
+            "smells bad",
+            "बदबू"
+          ]
+        }
+      ],
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Is anything leaking from your wound? If so, what does it look like?"
+    },
+    {
+      "id": "wound_opening",
+      "name": "Wound opening",
+      "description": "Edges of the wound have come apart.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Has any part of the wound opened up or come apart?"
+    },
+    {
+      "id": "scar_numbness",
+      "name": "Numbness around the scar",
+      "description": "Numb or tingling skin around the incision.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Does the skin around your scar feel numb or tingly?"
+    },
+    {
+      "id": "vaginal_bleeding_pads_per_hour",
+      "name": "Vaginal bleeding rate",
+      "description": "How many full-size sanitary pads are soaked through in one hour.",
+      "value_type": "number",
+      "unit": "{pads}/h",
+      "plausible": {
+        "min": 0,
+        "max": 10
+      },
+      "worse_when": "higher",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "How quickly are you soaking through sanitary pads? About how many full pads in an hour?"
+    },
+    {
+      "id": "passing_large_clots",
+      "name": "Passing large clots",
+      "description": "Blood clots larger than a lemon.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Are you passing any blood clots? Are any of them bigger than a lemon?"
+    },
+    {
+      "id": "calf_pain_or_swelling",
+      "name": "Calf pain or swelling",
+      "description": "Pain, swelling, redness or warmth in one leg, especially the calf.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Is either of your legs painful, swollen, red or warm, especially the calf?"
+    },
+    {
+      "id": "severe_headache_or_vision_changes",
+      "name": "Severe headache or vision changes",
+      "description": "Severe headache that won't go away, blurred vision or seeing flashing lights.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Have you had a severe headache that won't go away, or any blurred vision or flashing lights?"
+    },
+    {
+      "id": "self_harm_thoughts",
+      "name": "Thoughts of self-harm",
+      "description": "Thoughts of harming oneself or the baby.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Some new mothers have frightening thoughts, like harming themselves or the baby. Have you had any thoughts like that?"
+    },
+    {
+      "id": "breast_red_painful_area",
+      "name": "Red, painful area on the breast",
+      "description": "A hot, red, painful or hard area on one breast.",
+      "value_type": "boolean",
+      "sources": [
+        "patient_reported"
+      ],
+      "ask": "Do you have any red, hot or painful area on either breast?"
+    }
+  ],
+  "comorbidities": [
+    {
+      "id": "diabetes",
+      "name": "Diabetes",
+      "synonyms": [
+        "sugar",
+        "शुगर"
+      ]
+    },
+    {
+      "id": "hypertension",
+      "name": "High blood pressure",
+      "synonyms": [
+        "BP",
+        "बीपी"
+      ]
+    },
+    {
+      "id": "chronic_kidney_disease",
+      "name": "Chronic kidney disease"
+    },
+    {
+      "id": "heart_disease",
+      "name": "Heart disease"
+    },
+    {
+      "id": "liver_disease",
+      "name": "Liver disease"
+    },
+    {
+      "id": "asthma_copd",
+      "name": "Asthma or COPD"
+    },
+    {
+      "id": "bleeding_disorder",
+      "name": "Bleeding disorder"
+    }
+  ],
+  "drug_classes": [
+    {
+      "id": "paracetamol",
+      "name": "Paracetamol",
+      "synonyms": [
+        "acetaminophen",
+        "Crocin",
+        "Dolo",
+        "Calpol"
+      ]
+    },
+    {
+      "id": "nsaid",
+      "name": "NSAID painkillers",
+      "synonyms": [
+        "ibuprofen",
+        "diclofenac",
+        "naproxen",
+        "mefenamic acid",
+        "Brufen",
+        "Combiflam"
+      ]
+    },
+    {
+      "id": "salicylate",
+      "name": "Aspirin",
+      "synonyms": [
+        "aspirin",
+        "Disprin",
+        "Ecosprin"
+      ]
+    },
+    {
+      "id": "antimalarial",
+      "name": "Antimalarials",
+      "synonyms": [
+        "artemether-lumefantrine",
+        "artesunate",
+        "chloroquine",
+        "primaquine"
+      ]
+    },
+    {
+      "id": "antibiotic",
+      "name": "Antibiotics"
+    },
+    {
+      "id": "anticoagulant",
+      "name": "Blood thinners",
+      "synonyms": [
+        "enoxaparin",
+        "heparin",
+        "warfarin"
+      ]
+    },
+    {
+      "id": "opioid",
+      "name": "Opioid painkillers",
+      "synonyms": [
+        "tramadol",
+        "morphine"
+      ]
+    },
+    {
+      "id": "laxative",
+      "name": "Laxatives and stool softeners",
+      "synonyms": [
+        "lactulose",
+        "isabgol"
+      ]
+    }
+  ]
+}

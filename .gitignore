@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Source PDFs (copyrighted; kept outside version control)
+app/care_plans_files/
+care_plans_files/

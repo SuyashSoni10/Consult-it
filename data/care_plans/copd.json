@@ -1,0 +1,351 @@
+{
+  "schema_version": "1.1",
+  "id": "copd",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "copd",
+    "name": "COPD: after a flare-up",
+    "aliases": ["COPD", "chronic bronchitis", "emphysema", "lung disease", "सीओपीडी", "दमा जैसी बीमारी"],
+    "category": "medical",
+    "codes": [{"system": "icd10", "code": "J44", "display": "Other chronic obstructive pulmonary disease"}],
+    "summary": {
+      "text": "COPD is a long-term lung disease that makes it hard to breathe. There is no cure, but treatment, a written action plan, staying active and avoiding smoke help you live well and spot flare-ups early.",
+      "spoken": "COPD is a long-term lung disease that makes breathing hard. There's no cure, but your medicines, an action plan, staying active and avoiding smoke help you live well and catch flare-ups early."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "discharge",
+  "duration_days": 90,
+  "source_documents": ["doc.139", "doc.140", "doc.135"],
+
+  "variant_groups": [
+    {
+      "id": "copd.oxygen",
+      "name": "Home oxygen",
+      "question": "Does the patient use oxygen at home?",
+      "options": [
+        {"id": "copd.oxygen.no", "name": "No home oxygen"},
+        {"id": "copd.oxygen.yes", "name": "Home oxygen"}
+      ]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "copd.ph.first_week",
+      "name": "First week after discharge",
+      "window": {"end": {"offset_days": 7}},
+      "risk": "high",
+      "summary": "Recovering from the flare-up. Finish any short courses of medicine and go to the follow-up visit one week after discharge.",
+      "goals": ["Use medicines and inhalers correctly", "Go to the one-week follow-up"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.135", "pages": [1], "quote": "SCHEDULE FOLLOW UP VISIT ONE WEEK AFTER DISCHARGE"}]
+    },
+    {
+      "id": "copd.ph.ongoing",
+      "name": "Living with COPD",
+      "window": {"start": {"offset_days": 7}},
+      "risk": "moderate",
+      "summary": "Use your action plan every day: green means carry on, yellow means a flare-up is starting, red means urgent help.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.140", "pages": [16], "quote": "Have a written COPD management plan that you fill out with your doctor."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "copd.action_plan",
+      "topic": "self_monitoring",
+      "directive": "do",
+      "statement": "Have a written COPD action plan, filled in with your doctor. It tells you how and when to take your medicines, how to tell when symptoms are getting worse, when to call your doctor, and when to get help right away.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.140", "pages": [16], "quote": "Have a written COPD management plan that you fill out with your doctor."}]
+    },
+    {
+      "id": "copd.green_zone",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "A good day (green zone): your usual activity, your usual amount of cough and phlegm, sleeping well and eating well. Keep taking your daily medicines and use oxygen as prescribed.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.139", "pages": [1], "quote": "Usual activity and exercise level"}]
+    },
+    {
+      "id": "copd.inhaler_technique",
+      "topic": "medications",
+      "directive": "do",
+      "statement": "Make sure your doctor, nurse or pharmacist has shown you how to use your inhaler properly, and ask them to check it at each visit, at least every two years.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.140", "pages": [14], "quote": "I was shown how to use my inhaler or other medication delivery device within the past 2 years"},
+        {"document": "doc.135", "pages": [1], "quote": "Ensure compliance and proper inhaler technique at each visit."}
+      ]
+    },
+    {
+      "id": "copd.smoking",
+      "topic": "smoking_alcohol",
+      "directive": "dont",
+      "lifelong": true,
+      "statement": "If you smoke, stopping is one of the most important parts of your treatment. It is never too late, and you don't have to do it alone.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.140", "pages": [14], "quote": "If you smoke, quitting smoking is an important part of your treatment plan. It is never too late and you do not have to quit alone."}]
+    },
+    {
+      "id": "copd.air_pollution",
+      "topic": "infection_prevention",
+      "directive": "dont",
+      "lifelong": true,
+      "statement": "Avoid smoke and polluted air indoors and outdoors: tobacco smoke, smoke from cooking on wood, coal or dung fires, mould, dust and traffic fumes. These can trigger a flare-up.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.140", "pages": [18], "quote": "Avoid indoor and outdoor air pollution. This can include tobacco smoke, mold, dust and exhaust fumes. These can trigger a COPD flare-up, also called an exacerbation."},
+        {"document": "doc.135", "pages": [1], "quote": "use of solid fuels for cooking"}
+      ]
+    },
+    {
+      "id": "copd.stay_active",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Stay active. It gets oxygen round your body and strengthens the muscles you breathe with. Ask your doctor what activity suits you, and whether pulmonary rehabilitation (an exercise and education programme) is right for you.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.140", "pages": [16], "quote": "Staying active helps you feel better. It gets oxygen to your body and it strengthens the muscles that help you breathe."},
+        {"document": "doc.140", "pages": [15], "quote": "Pulmonary rehabilitation is a program that includes education and exercise."}
+      ]
+    },
+    {
+      "id": "copd.five_ps",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Save your energy: pace yourself and rest between activities, plan ahead and spread out tiring jobs, sit down to do things when you can, do the most important things when you have the most energy, and use pursed-lip breathing during activities.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.140", "pages": [19], "quote": "Pace yourself – rest between your daily activities. 2. Plan ahead – space out activities that require a lot of energy. 3. Position yourself – sit when you can to get activities done. 4. Prioritize activities"}]
+    },
+    {
+      "id": "copd.vaccines",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "Get the vaccines your doctor recommends, such as flu, pneumonia and COVID-19 vaccines.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.140", "pages": [18], "quote": "Get vaccinations that your doctor recommends for you."}]
+    },
+    {
+      "id": "copd.diet",
+      "topic": "diet",
+      "directive": "info",
+      "statement": "The food you eat can help you breathe easier. Ask a dietitian what foods are good for you.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.140", "pages": [18], "quote": "The food you eat can help you breathe easier."}]
+    },
+    {
+      "id": "copd.emotional",
+      "topic": "mental_wellbeing",
+      "directive": "do",
+      "statement": "Living with COPD can make you feel sad, afraid or worried. Tell your doctor how you feel, and consider a support group.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.140", "pages": [17], "quote": "Living with COPD can affect your emotional health. You might feel sad, fear, or worry. Talk to your doctor and let them know how you feel."}]
+    },
+    {
+      "id": "copd.home_oxygen",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "applies_when": {"variants_any": ["copd.oxygen.yes"]},
+      "statement": "Use your oxygen exactly as prescribed, at the settings your doctor gave for rest, activity and sleep.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.139", "pages": [1], "quote": "Use oxygen as prescribed"}]
+    },
+    {
+      "id": "copd.annual_review",
+      "topic": "follow_up_care",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "At least once a year, see your lung doctor to review your medicines, your usual symptoms and your action plan.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.140", "pages": [25], "quote": "At least once a year I should do these things: See my lung doctor."}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "copd.med.daily",
+      "directive": "do",
+      "drug_classes": ["inhaler_controller", "inhaler_reliever"],
+      "statement": "Take your COPD medicines the right way and at the right times, and keep taking your daily medicines even on good days.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.140", "pages": [13], "quote": "You need to take your medicine the right way so that it can help you."}]
+    },
+    {
+      "id": "copd.med.rescue_pack",
+      "directive": "caution",
+      "drug_classes": ["corticosteroid", "antibiotic"],
+      "statement": "Start a steroid or antibiotic for a flare-up only if your doctor has prescribed it in your action plan, at the dose and for the days written there.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.139", "pages": [1], "quote": "Start an oral corticosteroid (specify name, dose, and duration)"}],
+      "review_notes": ["Rescue medicines are patient-specific; record them on the patient's prescriptions."]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "copd.rf.red_zone",
+      "name": "Red zone: severe flare-up",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "chest_pain", "op": "present"},
+        {"parameter": "coughing_blood", "op": "present"},
+        {"parameter": "drowsiness_or_confusion", "op": "present"},
+        {"parameter": "blue_lips_or_fingertips", "op": "present"},
+        {"parameter": "feels_feverish", "op": "present"},
+        {"parameter": "oxygen_saturation", "op": "lt", "value": 88, "unit": "%"},
+        {"parameter": "heart_rate", "op": "gt", "value": 110, "unit": "/min"},
+        {"parameter": "systolic_bp", "op": "lt", "value": 90, "unit": "mm[Hg]"}
+      ]},
+      "description": "Severe breathlessness even at rest, or too breathless to do anything or sleep; fever or shaking chills; confusion or drowsiness; chest pain; coughing up blood; or blue lips or fingers. A home oxygen reading below 88%, a heart rate above 110 or a top blood pressure below 90 are also red flags.",
+      "lay_phrases": [{"language": "en", "phrases": ["can't breathe even sitting", "too breathless to talk", "lips going blue"]}, {"language": "hi", "phrases": ["बैठे-बैठे सांस नहीं आ रही", "होंठ नीले", "बहुत सुस्ती"]}],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These are red zone signs. You need urgent medical care. Call an ambulance or go to the nearest hospital emergency right now. Use your reliever inhaler and pursed-lip breathing while you wait. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ये रेड ज़ोन के संकेत हैं। आपको तुरंत इलाज की ज़रूरत है। अभी एम्बुलेंस बुलाएं या तुरंत नज़दीकी अस्पताल की इमरजेंसी में जाएं। इंतज़ार करते समय अपना इनहेलर लें और होंठ सिकोड़कर धीरे-धीरे सांस छोड़ें। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.139", "pages": [1], "quote": "Severe shortness of breath even at rest"},
+        {"document": "doc.139", "pages": [1], "quote": "Fever or shaking chills"},
+        {"document": "doc.139", "pages": [1], "quote": "Feeling confused or very drowsy"},
+        {"document": "doc.139", "pages": [1], "quote": "Coughing up blood"},
+        {"document": "doc.140", "pages": [24], "quote": "I have blue around my lips or fingers."},
+        {"document": "doc.135", "pages": [1], "quote": "spO2 <88% despite therapy • Heart rate >110 bpm • Systolic blood pressure <90 mm Hg"}
+      ],
+      "review_notes": ["The oxygen, heart rate and blood pressure limits are clinician red flags from the Indian workflow. Patients with COPD may have a lower usual oxygen level; set a personal target per patient."]
+    },
+    {
+      "id": "copd.rf.yellow_zone",
+      "name": "Yellow zone: flare-up starting",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "breathless_on_activity_worse", "op": "present"},
+        {"parameter": "sputum_change", "op": "present"},
+        {"parameter": "reliever_use_increased", "op": "present"},
+        {"parameter": "ankle_swelling", "op": "present"},
+        {"parameter": "new_cough", "op": "present"},
+        {"parameter": "fatigue", "op": "present"},
+        {"parameter": "poor_sleep", "op": "present"},
+        {"parameter": "low_appetite", "op": "present"},
+        {"parameter": "medicine_not_helping", "op": "present"}
+      ]},
+      "description": "More breathless than usual, less energy, more or thicker or different-coloured phlegm, using the reliever more often, more ankle swelling, more coughing or a new cough, poor sleep, a poor appetite, or medicines not helping.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 24,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "These sound like yellow zone signs: a flare-up may be starting. Follow the yellow zone steps in your action plan, and call your doctor today to report these symptoms."
+      },
+      "self_care": [
+        "Keep taking your daily medicines",
+        "Use your reliever inhaler as your plan says",
+        "Start the extra medicines in your action plan only if your doctor prescribed them",
+        "Use oxygen as prescribed",
+        "Rest, and use pursed-lip breathing",
+        "Stay away from smoke and other things that irritate your lungs"
+      ],
+      "worsens_to": ["copd.rf.red_zone"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.139", "pages": [1], "quote": "Increased or thicker phlegm/mucus"},
+        {"document": "doc.139", "pages": [1], "quote": "Using quick relief inhaler/nebulizer more often"},
+        {"document": "doc.139", "pages": [1], "quote": "Call provider immediately if symptoms do not improve"},
+        {"document": "doc.140", "pages": [24], "quote": "I will call my doctor today to report these symptoms."}
+      ],
+      "review_notes": ["doc.139 says take yellow zone actions and call 'if symptoms do not improve'; doc.140 says call the doctor today. This rule follows doc.140."]
+    }
+  ],
+
+  "home_procedures": [
+    {
+      "id": "copd.proc.pursed_lip",
+      "name": "Pursed-lip breathing",
+      "purpose": "Slows your breathing and eases breathlessness.",
+      "performed_by": "self",
+      "steps": [
+        "Sit in a chair and relax your neck and shoulders.",
+        "Breathe in slowly through your nose, with your mouth closed, for a count of two.",
+        "Purse your lips as if blowing out a candle, and breathe out slowly for a count of four, longer than you breathed in."
+      ],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.140", "pages": [15], "quote": "Sit in a chair and relax your neck and shoulder muscles. 2. Breathe in slowly through your nose with your mouth closed, for a count of one, two."}]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "copd.evt.follow_up",
+      "type": "follow_up_visit",
+      "name": "Follow-up one week after discharge",
+      "due": {"start": {"offset_days": 6}, "end": {"offset_days": 9}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Checks your recovery after the flare-up, your inhaler technique and your action plan.",
+      "remind_before_hours": [48, 24],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.135", "pages": [1], "quote": "SCHEDULE FOLLOW UP VISIT ONE WEEK AFTER DISCHARGE"}]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "copd.ci.breathless", "parameter": "breathless_on_activity_worse"},
+    {"id": "copd.ci.rest_breathing", "parameter": "breathing_difficulty"},
+    {"id": "copd.ci.sputum", "parameter": "sputum_change"},
+    {"id": "copd.ci.reliever", "parameter": "reliever_use_increased"},
+    {"id": "copd.ci.oxygen", "parameter": "oxygen_saturation", "required": false},
+    {"id": "copd.ci.fever", "parameter": "feels_feverish"},
+    {"id": "copd.ci.swelling", "parameter": "ankle_swelling"},
+    {"id": "copd.ci.confusion", "parameter": "drowsiness_or_confusion"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "copd.sched.first_week",
+      "phases": ["copd.ph.first_week"],
+      "every_hours": 24,
+      "questions": ["copd.ci.breathless", "copd.ci.rest_breathing", "copd.ci.sputum", "copd.ci.reliever", "copd.ci.oxygen", "copd.ci.fever", "copd.ci.confusion"],
+      "include_medication_check": true,
+      "remind_items": ["copd.med.daily", "copd.smoking"]
+    },
+    {
+      "id": "copd.sched.ongoing",
+      "phases": ["copd.ph.ongoing"],
+      "every_hours": 168,
+      "questions": ["copd.ci.breathless", "copd.ci.sputum", "copd.ci.reliever", "copd.ci.swelling"],
+      "include_medication_check": true,
+      "remind_items": ["copd.stay_active", "copd.air_pollution"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Use the action plan zones: green is the patient's usual, yellow is 'call the doctor today and follow the yellow steps', red is an emergency.",
+    "Compare symptoms with the patient's own usual level: 'more breathless than usual' matters more than breathlessness itself."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.139, doc.140 and doc.135", "author": "Claude Code"}]
+  }
+}

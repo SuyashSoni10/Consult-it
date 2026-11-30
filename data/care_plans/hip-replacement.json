@@ -1,0 +1,629 @@
+{
+  "schema_version": "1.1",
+  "id": "hip-replacement",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "hip-replacement",
+    "name": "Recovery after hip replacement",
+    "aliases": ["hip replacement", "total hip replacement", "THR", "hip arthroplasty", "कूल्हे का प्रत्यारोपण", "हिप रिप्लेसमेंट"],
+    "category": "surgical",
+    "codes": [{"system": "icd10", "code": "Z96.64", "display": "Presence of artificial hip joint"}],
+    "summary": {
+      "text": "The worn parts of the hip joint have been replaced with metal and plastic parts. The wound heals in 4 to 6 weeks, most people feel back to themselves by about 12 weeks, and bone and muscle keep strengthening for up to 6 months. Regular exercise and walking are key to a good result.",
+      "spoken": "The worn parts of your hip have been replaced. The wound heals in four to six weeks, and most people feel like themselves again by about three months. Doing your exercises and walking every day are the keys to a good result."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "procedure",
+  "duration_days": 180,
+  "source_documents": ["doc.016", "doc.017", "doc.019", "doc.021"],
+
+  "phases": [
+    {
+      "id": "hip.ph.first_2_weeks",
+      "name": "First 2 weeks",
+      "window": {"end": {"offset_days": 14}},
+      "risk": "high",
+      "summary": "Home with crutches or a frame. Someone should be with you. Exercises five times a day, short walks often, and careful movement to protect the new hip.",
+      "goals": ["Exercises five times a day", "Short walk every waking hour", "Follow hip precautions"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.016", "pages": [1], "quote": "You will need to have someone with you at home for 1 to 2 weeks after you leave the hospital or rehab center."}]
+    },
+    {
+      "id": "hip.ph.weeks_2_6",
+      "name": "Weeks 2 to 6",
+      "window": {"start": {"offset_days": 14}, "end": {"offset_days": 42}},
+      "risk": "moderate",
+      "summary": "Stitches out and wound checked. More exercise repetitions, gentle walks outside, and many people move down to one crutch.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.019", "pages": [14], "quote": "Continue with all the exercises you were given in hospital but do more repetitions if you feel able"}]
+    },
+    {
+      "id": "hip.ph.weeks_6_12",
+      "name": "Weeks 6 to 12",
+      "window": {"start": {"offset_days": 42}, "end": {"offset_days": 84}},
+      "risk": "low",
+      "summary": "Driving and work become possible for most people. Start the more advanced exercises. Follow-up appointment with the surgeon.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.019", "pages": [14], "quote": "Start to do the more advanced exercises below when you feel able to."}]
+    },
+    {
+      "id": "hip.ph.after_12_weeks",
+      "name": "After 12 weeks",
+      "window": {"start": {"offset_days": 84}},
+      "risk": "low",
+      "summary": "Most people feel back to themselves and walk without aids. Keep exercising; improvement continues for over a year.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.019", "pages": [19], "quote": "Most patients really feel back to themselves again at this point, although improvements can continue for over a year."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "hip.expect.early",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "phases": ["hip.ph.first_2_weeks", "hip.ph.weeks_2_6"],
+      "statement": "Some pain, stiffness and swelling of the hip, leg and foot is normal and settles over a few weeks, though soreness can last a few months. Bruising around the wound and slightly red skin next to it are normal. You will tire quickly at first.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.017", "pages": [1], "quote": "You'll probably have some pain and swelling in your legs and feet. These symptoms usually get better in a few weeks."},
+        {"document": "doc.016", "pages": [3], "quote": "You may have bruising around your wound. This is normal, and it will go away on its own. The skin around your incision may be a little red. This is normal too."},
+        {"document": "doc.019", "pages": [2], "quote": "The stiffness and soreness may last a few months until the muscles and structures around the hip have fully healed and strengthened."}
+      ]
+    },
+    {
+      "id": "hip.expect.timeline",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "It usually takes 4 to 6 weeks for the wound to heal, 6 weeks for the ligaments and soft tissues to heal and another 6 to strengthen, and up to 6 months for bone and muscle. Most people stop needing crutches or a frame after 2 to 4 weeks, but check with your surgeon first.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.019", "pages": [3], "quote": "four to six weeks for the wound to heal six weeks for the ligaments and joint soft tissues to heal a further six weeks for them to strengthen up to six months for the bone and muscles to fully heal and strengthen"},
+        {"document": "doc.016", "pages": [1], "quote": "Most people do not need them after 2 to 4 weeks. Check with your surgeon about when to stop using crutches."}
+      ]
+    },
+    {
+      "id": "hip.someone_with_you",
+      "topic": "recovery_tips",
+      "directive": "do",
+      "phases": ["hip.ph.first_2_weeks"],
+      "statement": "Have someone with you at home for the first 1 to 2 weeks to help with meals, bathing and moving around. Get dressed in your normal clothes each day, and watch your weight.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [1], "quote": "You will need help preparing meals, bathing, moving around the house, and doing other daily activities."},
+        {"document": "doc.019", "pages": [1], "quote": "Do watch your weight"}
+      ]
+    },
+    {
+      "id": "hip.precautions",
+      "topic": "movement_precautions",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 84}},
+      "statement": "To avoid dislocating the new hip, especially in the first few months: don't cross your legs or ankles, don't bend your hip past a right angle, don't bend down to touch your feet, and don't sit in low chairs, soft sofas or low toilet seats. Keep your knees and feet pointing straight ahead, and take small steps when turning instead of twisting.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.017", "pages": [2], "quote": "do not sit with your legs crossed do not bend your hip more than 90"},
+        {"document": "doc.017", "pages": [2], "quote": "do not bend down to touch your feet or ankles do not sit down in a low chair or toilet seat, or a chair without arms"},
+        {"document": "doc.021", "pages": [3], "quote": "Take small steps when you are turning. Try not to pivot."}
+      ],
+      "review_notes": ["Hip precautions depend on the surgeon and approach; doc.019 (Cambridge) is less strict. The 12-week end date is assumed from 'the first few months'. Confirm the hospital's precautions."]
+    },
+    {
+      "id": "hip.sitting",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "Sit in a firm chair with a straight back and armrests, with your hips higher than your knees; sit on a cushion if needed. Keep your feet about 15 cm apart. To stand, slide to the edge of the chair and push up on the arms. Don't sit for more than 30 to 45 minutes at a time; get up and move around.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.021", "pages": [2], "quote": "Your hips should be higher than your knees when you are sitting. Sit on a pillow or cushion if you have to."},
+        {"document": "doc.021", "pages": [2], "quote": "Keep your feet about 6 inches (15 centimeters) apart."},
+        {"document": "doc.016", "pages": [2], "quote": "Try not to sit for more than 45 minutes at a time."}
+      ]
+    },
+    {
+      "id": "hip.sleeping",
+      "topic": "movement_precautions",
+      "directive": "caution",
+      "active": {"end": {"offset_days": 84}},
+      "statement": "Lying on your back is usually most comfortable. If you lie on your side, lie on the side that wasn't operated on, with a pillow between your thighs. Don't sleep on your stomach or on the new hip unless your surgeon says it's fine.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.021", "pages": [3], "quote": "Do not sleep on the side of your new hip or on your stomach. If you are sleeping on your other side, place a pillow between your thighs."},
+        {"document": "doc.019", "pages": [2], "quote": "If you lie on the un- operated side it may be more comfortable to put a pillow between your legs."}
+      ],
+      "review_notes": ["doc.019 allows lying on either side if comfortable; doc.021 forbids the operated side. Confirm."]
+    },
+    {
+      "id": "hip.dressing",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "active": {"end": {"offset_days": 84}},
+      "statement": "Sit down to dress, on a chair or the edge of the bed. Put trousers and socks on the operated leg first, and take them off it last. Use a reacher, a long shoehorn, elastic laces and a sock aid so you don't bend too far.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.021", "pages": [2], "quote": "Do not dress standing up. Sit on a chair or the edge of your bed, if it is stable."},
+        {"document": "doc.021", "pages": [2], "quote": "When you are getting dressed, first put pants, socks, or pantyhose on the leg that had surgery. When you undress, remove clothes from your surgery side last."}
+      ]
+    },
+    {
+      "id": "hip.weight_bearing",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "Put only as much weight on the new hip as your surgeon or physiotherapist told you. Use your crutches or frame until your surgeon says you can stop. When you move to one crutch, hold it in the hand opposite the new hip and move it forward with the operated leg.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.021", "pages": [3], "quote": "Put only the amount of weight your surgeon or physical therapist told you was OK to put on your hip that had surgery."},
+        {"document": "doc.019", "pages": [14], "quote": "The one crutch should be in the hand on the opposite side of the new hip and the crutch is put forward at the same time as the operated leg."}
+      ]
+    },
+    {
+      "id": "hip.walking",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Keep moving. Once you can walk with your aids, take a short walk every waking hour, and walk a little further each day. From about two weeks, take gentle walks outside with someone. Walking is one of the best exercises for the new hip.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.019", "pages": [3], "quote": "aim to stand and take a little walk every hour of the day that you are awake"},
+        {"document": "doc.019", "pages": [14], "quote": "Weather permitting you should be trying to take gentle walks outside. Take someone with you for confidence."}
+      ]
+    },
+    {
+      "id": "hip.exercises",
+      "topic": "exercise_sports",
+      "directive": "do",
+      "statement": "Do the exercises you were taught at least five times a day. Start with 5 of each and build up to 20. If an exercise causes sharp, unexpected pain, stop that one and ask your physiotherapist, but carry on with the others. Lie flat for half an hour twice a day to stretch the hip.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.019", "pages": [3], "quote": "Start by completing five repetitions of each exercise and, as you get stronger, increase the repetitions until you can manage twenty of each. Practice all the exercises shown five times a day."},
+        {"document": "doc.019", "pages": [10], "quote": "If any of the exercises in this leaflet are causing you sharp unexpected pain, stop that exercise immediately and ask your physiotherapist for further advice"},
+        {"document": "doc.019", "pages": [2], "quote": "Do lie flat for half an hour twice a day to stretch the hip and to restore good posture"}
+      ]
+    },
+    {
+      "id": "hip.sports",
+      "topic": "exercise_sports",
+      "directive": "caution",
+      "phases": ["hip.ph.after_12_weeks"],
+      "statement": "Once recovered you can do lower-impact activities such as walking, swimming, gardening, yoga, tennis and golf. Avoid high-impact activities such as running, jumping, heavy weights, contact sports and downhill skiing. Ask your surgeon about any particular sport.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [2], "quote": "You will need to avoid some sports, such as downhill skiing or contact sports like football and soccer. But you should be able to do low impact activities, such as hiking, gardening, swimming, playing tennis, and golfing."},
+        {"document": "doc.019", "pages": [19], "quote": "High impact sports or activities like running, jumping or"}
+      ]
+    },
+    {
+      "id": "hip.stairs",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "On stairs, go one step at a time and always hold the rail. Going up, step up with the good leg first. Going down, step down with the operated leg first.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.021", "pages": [2], "quote": "When you are going up, step first with your leg on the side that did not have surgery. When you are going down, step first with your leg on the side that had surgery. Use the stair railings all of the time."},
+        {"document": "doc.019", "pages": [10], "quote": "The golden rules for walking up or down stairs are one step at a time and hold the rail in one hand."}
+      ]
+    },
+    {
+      "id": "hip.home_safety",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "Prevent falls: remove loose rugs and wires, use good lighting, put a non-slip mat in the shower, and fit rails by the toilet and shower if you can. Don't carry things while walking; use a bag on your walker. Wear shoes with non-slip soles, not slippers, and go slowly on wet or uneven ground.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [2], "quote": "Remove loose wires or cords from areas you walk through to get from one room to another. Remove loose throw rugs."},
+        {"document": "doc.016", "pages": [2], "quote": "Do not carry anything when you are walking around. You may need your hands to help you balance."},
+        {"document": "doc.021", "pages": [3], "quote": "Wear shoes with nonskid soles. Avoid wearing slippers as they can make you fall."}
+      ]
+    },
+    {
+      "id": "hip.home_setup",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "statement": "Set up your home so you don't need the stairs: a bed and a toilet on the ground floor if possible. Your bed should let your feet touch the floor with your hips higher than your knees. Use a raised toilet seat and firm chairs with arms.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [2], "quote": "Set up your home so that you do not have to climb steps."},
+        {"document": "doc.016", "pages": [2], "quote": "Your bed should also be high enough so that your hips are higher than your knees when you sit on the edge."},
+        {"document": "doc.021", "pages": [2], "quote": "Use an elevated toilet seat to keep your knees lower than your hips when you are using the toilet, if you need one."}
+      ]
+    },
+    {
+      "id": "hip.housework",
+      "topic": "household_work",
+      "directive": "caution",
+      "phases": ["hip.ph.first_2_weeks", "hip.ph.weeks_2_6"],
+      "statement": "After a few days you can do simple jobs like making a cup of tea or a simple meal. Don't do heavier chores such as sweeping, mopping, vacuuming or laundry, don't squat down to clean, and avoid standing for long. Don't lift or move heavy things until you're told it's safe.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [3], "quote": "After a few days you may be able to do simple household chores. Do not try to do heavier chores, such as vacuuming or laundry."},
+        {"document": "doc.016", "pages": [3], "quote": "Do not squat down to clean."},
+        {"document": "doc.017", "pages": [2], "quote": "do not lift or move heavy objects until you're told it's safe for you to do so"}
+      ]
+    },
+    {
+      "id": "hip.shower",
+      "topic": "bathing_hygiene",
+      "directive": "caution",
+      "statement": "Don't shower until your surgeon or nurse says you can, usually from 3 or 4 days to 2 weeks after surgery. Let water run over the wound without scrubbing. Don't soak in a bath, hot tub or pool, and don't sit in the bottom of a bathtub. In the shower, use a non-slip mat and a shower chair, a long-handled sponge, and don't bend, squat or reach.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [3], "quote": "Do not shower until 3 to 4 days after your surgery, or when your surgeon told you to shower. When you can shower, let water run over your incision but do not scrub it or let the water beat down on it. Do not soak in a bathtub, hot tub, or swimming pool."},
+        {"document": "doc.021", "pages": [2], "quote": "Do not bend, squat, or reach for anything while you are showering. Use a shower sponge with a long handle for washing."},
+        {"document": "doc.021", "pages": [2], "quote": "Do not sit down in the bottom of a regular bathtub."}
+      ],
+      "review_notes": ["Timing differs: doc.016 allows showering from day 3 to 4; doc.019 waits until the wound check at about 2 weeks."]
+    },
+    {
+      "id": "hip.wound",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Keep the dressing clean and dry, and change it when you were told to or if it gets wet or dirty. Wash your hands first. Check the wound for signs of infection: increasing swelling, redness, or leaking that smells bad.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [3], "quote": "Keep your dressing (bandage) on your wound clean and dry."},
+        {"document": "doc.016", "pages": [3], "quote": "Check your wound for signs of infection. These include severe swelling and redness and drainage that has a bad odor."}
+      ]
+    },
+    {
+      "id": "hip.ice",
+      "topic": "pain_management",
+      "directive": "do",
+      "statement": "An ice pack can reduce pain and swelling. Wrap it in a clean damp tea towel, never directly on the skin, and apply it to the hip for 20 minutes. Rest with your legs up at least once a day.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.019", "pages": [10], "quote": "Wrap an ice pack in e.g. a clean damp tea towel to avoid direct contact with the skin. Apply to the hip for 20 minutes."},
+        {"document": "doc.019", "pages": [14], "quote": "try to take a rest with your legs up at least once a day"}
+      ]
+    },
+    {
+      "id": "hip.pain_relief",
+      "topic": "pain_management",
+      "directive": "do",
+      "statement": "Take your pain medicine when the pain starts; don't wait until it's bad. Taking it about 30 minutes before exercise or walking helps. You need enough pain control to keep doing your exercises; if the pain is severe, call your doctor.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [3], "quote": "Take your pain medicine when you start having pain. Waiting too long to take it will allow your pain to get more severe than it should."},
+        {"document": "doc.016", "pages": [3], "quote": "taking pain medicine about 30 minutes before you increase your activity or do your physical therapy can help control pain"},
+        {"document": "doc.019", "pages": [13], "quote": "If you are suffering high levels of pain following discharge from hospital, please seek advice from your General Practitioner (GP)."}
+      ]
+    },
+    {
+      "id": "hip.stockings",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "If you were given compression stockings, wear them for about 6 weeks; they help prevent blood clots.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.016", "pages": [4], "quote": "You may be asked to wear special compression stockings on your legs for about 6 weeks. These will help prevent blood clots from forming."}]
+    },
+    {
+      "id": "hip.driving",
+      "topic": "driving",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "You can be a passenger straight away. Don't drive for at least 6 weeks, and only when your surgeon says it's fine, you're off strong painkillers and you can do an emergency stop without hesitating. To get into a car, slide the seat back, sit on the edge facing out, then swing your legs in together.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.019", "pages": [11], "quote": "You should not drive for at least six weeks or at your surgeon's discretion."},
+        {"document": "doc.019", "pages": [14], "quote": "If you feel able to perform an emergency stop without hesitation and are off strong painkillers, most people can return to driving at about six weeks."},
+        {"document": "doc.019", "pages": [12], "quote": "Sit onto the side of the seat facing out of the door."}
+      ]
+    },
+    {
+      "id": "hip.travel",
+      "topic": "travel",
+      "directive": "do",
+      "statement": "Break up long car journeys: stop, get out and walk about at least every 1 to 2 hours. Car seats shouldn't be too low; sit on a cushion if needed.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.021", "pages": [3], "quote": "Break up long car rides. Stop, get out, and walk about every 2 hours."},
+        {"document": "doc.019", "pages": [11], "quote": "Break up long journeys hourly."}
+      ]
+    },
+    {
+      "id": "hip.work",
+      "topic": "work_school",
+      "directive": "info",
+      "statement": "Go back to work when you feel ready, usually after about 6 weeks, depending on the type of work you do.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.017", "pages": [2], "quote": "return to work when you feel ready – this usually takes about 6 weeks, but will depend on the type of work you do"}]
+    },
+    {
+      "id": "hip.sex",
+      "topic": "sexual_activity",
+      "directive": "caution",
+      "active": {"end": {"offset_days": 56}},
+      "statement": "Try to avoid sex for 6 to 8 weeks after the operation. Your surgeon will tell you when it's fine.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.017", "pages": [2], "quote": "try to avoid sex for 6 to 8 weeks after your operation"},
+        {"document": "doc.016", "pages": [4], "quote": "Your surgeon will tell you when it is OK to start sexual activity again."}
+      ]
+    },
+    {
+      "id": "hip.infection_dental",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "An artificial joint needs protecting from infection. Tell your dentist and any other doctor who treats you that you have a hip replacement, and ask your surgeon whether you need antibiotics before dental work.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [4], "quote": "People who have a prosthesis, such as an artificial joint, need to carefully protect themselves against infection."},
+        {"document": "doc.016", "pages": [4], "quote": "Make sure to check with your surgeon, and tell your dentist or other surgeons about your hip replacement."}
+      ]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "hip.med.blood_thinners",
+      "directive": "do",
+      "drug_classes": ["anticoagulant"],
+      "statement": "You may need blood-thinning medicine for 2 to 4 weeks to prevent clots. Take it exactly as prescribed and don't stop early.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.016", "pages": [4], "quote": "You may also need to take blood thinners for 2 to 4 weeks to lower your risk for blood clots."}]
+    },
+    {
+      "id": "hip.med.fill",
+      "directive": "do",
+      "drug_classes": ["paracetamol", "opioid", "nsaid"],
+      "statement": "Get your pain medicine prescription filled when you go home, so you have it when you need it.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.016", "pages": [3], "quote": "Get it filled when you go home so you have it when you need it."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "hip.rf.chest_breathing",
+      "name": "Chest pain or breathlessness",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "chest_pain", "op": "present"},
+        {"parameter": "breathing_difficulty", "op": "present"}
+      ]},
+      "description": "New chest pain or shortness of breath, which can mean a blood clot in the lungs.",
+      "lay_phrases": [{"language": "en", "phrases": ["can't breathe properly", "pain in my chest when I breathe"]}, {"language": "hi", "phrases": ["सांस नहीं आ रही", "सीने में दर्द"]}],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "Chest pain or breathlessness after a hip replacement can be a blood clot in the lungs. Call an ambulance now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "हिप रिप्लेसमेंट के बाद सीने में दर्द या सांस फूलना फेफड़ों में ख़ून के थक्के का संकेत हो सकता है। अभी एम्बुलेंस बुलाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.016", "pages": [4], "quote": "Chest pain or shortness of breath"}],
+      "review_notes": ["The source lists this under 'contact your surgeon'. It is given the emergency tier here, as in the hip fracture plan. Confirm."]
+    },
+    {
+      "id": "hip.rf.dislocation",
+      "name": "Hip may have dislocated",
+      "tier": "urgent_visit",
+      "criteria": {"parameter": "joint_out_of_place", "op": "present"},
+      "description": "The hip feels as if it has slipped or is out of position.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 2,
+        "contact": "nearest_emergency_department",
+        "notify_care_team": true,
+        "script": "Your hip may have come out of place. Don't try to move it back or walk on it. Please get to the emergency department now; ask someone to take you. We are letting your care team know."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.016", "pages": [4], "quote": "Feel like your hip have slipped or out of position"}],
+      "review_notes": ["The source says 'contact your surgeon'; urgent_visit (emergency department within 2 hours) is assumed. Confirm."]
+    },
+    {
+      "id": "hip.rf.leg_clot",
+      "name": "Possible blood clot in the leg",
+      "tier": "urgent_visit",
+      "criteria": {"parameter": "calf_pain_or_swelling", "op": "present"},
+      "description": "Pain in the calf, or swelling of one leg that is red and warmer than the other.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 4,
+        "contact": "nearest_emergency_department",
+        "notify_care_team": true,
+        "script": "Calf pain or one swollen leg after a hip replacement needs checking today for a blood clot. Please go to the hospital within the next few hours. If you become breathless or get chest pain, call an ambulance."
+      },
+      "worsens_to": ["hip.rf.chest_breathing"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.016", "pages": [4], "quote": "Swelling in one of your legs (it will be red and warmer than the other leg) Pain in your calf"}],
+      "review_notes": ["'Contact your surgeon' in the source; the urgent tier and 4 hours are assumed, as in the hip fracture plan."]
+    },
+    {
+      "id": "hip.rf.wound_fever",
+      "name": "Wound infection, fever or urine infection",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gt", "value": 38.3, "unit": "Cel"},
+        {"parameter": "wound_redness_spreading", "op": "present"},
+        {"parameter": "wound_opening", "op": "present"},
+        {"parameter": "wound_discharge", "op": "in", "values": ["clear", "blood_tinged", "pus", "foul_smelling"]},
+        {"parameter": "pain_increasing", "op": "present"},
+        {"parameter": "pain_unrelieved_by_painkillers", "op": "present"},
+        {"parameter": "urinary_frequency", "op": "present"},
+        {"parameter": "urination_pain_burning", "op": "present"}
+      ]},
+      "description": "Fever over 38.3 C; redness or increasing pain around the wound, or any leaking from it; a sudden increase in hip pain or pain your medicines don't control; or passing urine often or with burning.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Your surgeon needs to know about this. Please call your care team today."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [4], "quote": "increase in pain Chest pain or shortness of breath Frequent urination or burning when you urinate Redness or increasing pain around your incision Drainage from your incision"},
+        {"document": "doc.016", "pages": [4], "quote": "Fever greater than 101°F (38.3°C) Pain that is not controlled by your pain medicines"}
+      ]
+    },
+    {
+      "id": "hip.rf.bleeding",
+      "name": "Bleeding while on blood thinners",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "blood_in_vomit_or_stool", "op": "present"},
+        {"parameter": "bleeding_gums_or_nose", "op": "present"},
+        {"parameter": "blood_in_urine", "op": "present"}
+      ]},
+      "description": "Blood in the stools or dark stools, nosebleeds, or blood in the urine.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 4,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "This may be related to your blood-thinning medicine. Please call your care team now, and don't take your next dose until you have spoken to them."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.016", "pages": [4], "quote": "Blood in your stools, or your stools turn dark"}, {"document": "doc.016", "pages": [4], "quote": "Nosebleeds or blood in your urine or stools if you are taking blood thinners"}],
+      "review_notes": ["'Don't take your next dose until you've spoken to them' is not in the source. Confirm or remove."]
+    },
+    {
+      "id": "hip.rf.mobility",
+      "name": "Hip movement getting worse, or a fall",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "mobility_problem", "op": "present"},
+        {"parameter": "recent_fall", "op": "present"}
+      ]},
+      "description": "Can't move the hip as much as before, more difficulty walking or bending the hip, or a fall or injury to the operated leg.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 24,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Please call your care team about this so they can check your new hip."
+      },
+      "worsens_to": ["hip.rf.dislocation"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.016", "pages": [4], "quote": "Cannot move your hip as much as you could before Fall or hurt your leg on the side that had surgery Have increased pain in your hip Have difficulty with walking and bending your hip"}]
+    },
+    {
+      "id": "hip.exp.normal",
+      "name": "Expected after hip replacement",
+      "tier": "expected",
+      "phases": ["hip.ph.first_2_weeks", "hip.ph.weeks_2_6"],
+      "criteria": {"any_of": [
+        {"parameter": "wound_bruising", "op": "present"},
+        {"parameter": "wound_slightly_red_or_sore", "op": "present"},
+        {"parameter": "ankle_swelling", "op": "present"}
+      ]},
+      "description": "Bruising around the wound, slightly red skin next to it, or swelling of the hip, leg or foot in the first weeks.",
+      "action": {"kind": "reassure", "script": "That is normal after a hip replacement and settles over a few weeks. Rest with your legs up once a day and use an ice pack if it helps. Tell us if one calf becomes painful, red or warm."},
+      "worsens_to": ["hip.rf.leg_clot", "hip.rf.wound_fever"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [3], "quote": "You may have bruising around your wound. This is normal, and it will go away on its own."},
+        {"document": "doc.019", "pages": [14], "quote": "You may still have swelling around the hip or even lower down your leg, this is perfectly normal."}
+      ]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "hip.evt.wound_check",
+      "type": "suture_removal",
+      "name": "Wound check and stitch or clip removal",
+      "due": {"start": {"offset_days": 10}, "end": {"offset_days": 14}},
+      "location": "clinic",
+      "performed_by": "clinic_nurse",
+      "purpose": "The nurse removes the dressing, checks the wound and takes out any clips or stitches, and tells you whether you can shower.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.016", "pages": [3], "quote": "Sutures (stitches) or staples will be removed about 10 to 14 days after surgery."},
+        {"document": "doc.019", "pages": [14], "quote": "At around two weeks you should be going to your GP Practice nurse to have the dressing removed, the wound checked and any clips or stitches taken out if needed."}
+      ]
+    },
+    {
+      "id": "hip.evt.physio",
+      "type": "rehabilitation",
+      "name": "Outpatient physiotherapy",
+      "due": {"start": {"offset_days": 3}, "end": {"offset_days": 21}},
+      "location": "clinic",
+      "performed_by": "physiotherapist",
+      "purpose": "The local physiotherapy service progresses your exercises.",
+      "booked_by": "hospital",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.019", "pages": [13], "quote": "You will be referred to your local physiotherapy service on discharge. They will progress your exercises as and when appropriate."}],
+      "review_notes": ["The timing window is assumed; the source gives none."]
+    },
+    {
+      "id": "hip.evt.follow_up",
+      "type": "follow_up_visit",
+      "name": "Follow-up with the surgeon",
+      "due": {"start": {"offset_days": 42}, "end": {"offset_days": 84}},
+      "location": "hospital",
+      "performed_by": "doctor",
+      "purpose": "Checks how you are recovering; often when you are cleared to drive.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.017", "pages": [1], "quote": "You'll also have a follow-up appointment around 6 to 12 weeks after your surgery to check how you are recovering."}]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "hip.ci.pain", "parameter": "incision_pain_score"},
+    {"id": "hip.ci.temp", "parameter": "body_temperature"},
+    {"id": "hip.ci.wound", "parameter": "wound_redness_spreading"},
+    {"id": "hip.ci.wound_leak", "parameter": "wound_discharge"},
+    {"id": "hip.ci.calf", "parameter": "calf_pain_or_swelling"},
+    {"id": "hip.ci.breathing", "parameter": "breathing_difficulty"},
+    {"id": "hip.ci.mobility", "parameter": "mobility_problem"},
+    {"id": "hip.ci.fall", "parameter": "recent_fall"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "hip.sched.early",
+      "phases": ["hip.ph.first_2_weeks"],
+      "every_hours": 48,
+      "questions": ["hip.ci.pain", "hip.ci.temp", "hip.ci.wound", "hip.ci.wound_leak", "hip.ci.calf", "hip.ci.breathing", "hip.ci.fall"],
+      "include_medication_check": true,
+      "remind_items": ["hip.precautions", "hip.exercises", "hip.walking"]
+    },
+    {
+      "id": "hip.sched.middle",
+      "phases": ["hip.ph.weeks_2_6"],
+      "every_hours": 96,
+      "questions": ["hip.ci.pain", "hip.ci.wound", "hip.ci.calf", "hip.ci.mobility", "hip.ci.fall"],
+      "include_medication_check": true,
+      "remind_items": ["hip.exercises", "hip.precautions"]
+    },
+    {
+      "id": "hip.sched.late",
+      "phases": ["hip.ph.weeks_6_12", "hip.ph.after_12_weeks"],
+      "every_hours": 336,
+      "questions": ["hip.ci.pain", "hip.ci.mobility", "hip.ci.fall"],
+      "include_medication_check": false,
+      "remind_items": ["hip.exercises"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Swelling of the operated leg is expected early on; always ask whether one calf is painful, red or warm, which may be a clot.",
+    "If the patient follows different hip precautions from their own surgeon, the surgeon's advice wins."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.016, doc.017, doc.019 and doc.021", "author": "Claude Code"}]
+  }
+}

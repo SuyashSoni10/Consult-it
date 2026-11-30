@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.1",
+  "id": "cataract-surgery",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "cataract-surgery",
+    "name": "Recovery after cataract surgery",
+    "aliases": ["cataract operation", "cataract surgery", "lens replacement", "मोतियाबिंद का ऑपरेशन"],
+    "category": "surgical",
+    "codes": [{"system": "icd10", "code": "Z96.1", "display": "Presence of intraocular lens"}],
+    "summary": {
+      "text": "The cloudy lens in your eye was replaced with an artificial lens. Most people recover quickly; the eye usually settles within 2 to 4 weeks. You will use eye drops for about 4 weeks.",
+      "spoken": "The cloudy lens in your eye was replaced with a new one. Most people recover quickly, and the eye usually settles within two to four weeks. You will use eye drops for about four weeks."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "procedure",
+  "duration_days": 42,
+  "source_documents": ["doc.076", "doc.077", "doc.078", "doc.079", "doc.080"],
+
+  "variant_groups": [
+    {
+      "id": "cat.eye",
+      "name": "Operated eye",
+      "question": "Which eye was operated on?",
+      "options": [
+        {"id": "cat.eye.left", "name": "Left eye"},
+        {"id": "cat.eye.right", "name": "Right eye"}
+      ]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "cat.ph.first_days",
+      "name": "First 3 days",
+      "window": {"end": {"offset_days": 3}},
+      "risk": "moderate",
+      "summary": "Vision is blurred and the eye is red and watery. Take things easy and keep the shield on at night.",
+      "goals": ["Start the eye drops the morning after surgery", "Rest and avoid strenuous activity"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.076", "pages": [2], "quote": "Avoid strenuous activity and take things easy for the first 2–3 days after surgery"}]
+    },
+    {
+      "id": "cat.ph.healing",
+      "name": "Days 3 to 28",
+      "window": {"start": {"offset_days": 3}, "end": {"offset_days": 28}},
+      "risk": "moderate",
+      "summary": "Keep using the drops, keep water and dust out of the eye, and avoid swimming, gardening and sports.",
+      "goals": ["Use the drops exactly as prescribed", "Go to your follow-up check"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.076", "pages": [4], "quote": "The eye usually settles within 2–4 weeks, although mild grittiness can last longer."}]
+    },
+    {
+      "id": "cat.ph.after",
+      "name": "Weeks 4 to 6",
+      "window": {"start": {"offset_days": 28}},
+      "risk": "low",
+      "summary": "The drops usually finish around four weeks. New glasses can be prescribed 4 to 6 weeks after surgery.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.076", "pages": [3], "quote": "You can usually have your glasses updated 4–6 weeks after surgery."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "cat.expect",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "It is normal for the eye to be red, watery, gritty or itchy, for vision to be blurred for a few days, and to be sensitive to light. Tears may be blood-stained for 2 to 3 days. Colours may look brighter or bluer. You should never have severe pain.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.076", "pages": [1], "quote": "It is normal for the eye to be: • Red or watery • Blurred for 24–72 hours • Sensitive to light"},
+        {"document": "doc.078", "pages": [1], "quote": "It is normal for your eye to water and for tears to be blood stained for 2-3 days."},
+        {"document": "doc.077", "pages": [2], "quote": "It is normal to experience some redness, watering, or grittiness of the eye, but you should never have severe pain."},
+        {"document": "doc.076", "pages": [4], "quote": "After surgery, colours may appear brighter or bluer, especially in the early weeks."}
+      ]
+    },
+    {
+      "id": "cat.no_rub",
+      "topic": "eye_care",
+      "directive": "dont",
+      "statement": "Do not rub, touch or press on the operated eye.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.079", "pages": [1], "quote": "Do not rub, touch, or press on your eye."}]
+    },
+    {
+      "id": "cat.shield",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "active": {"end": {"offset_days": 14}},
+      "statement": "Keep the shield on until the morning after surgery. Then wear it at night, taped on, for two weeks, so you don't rub the eye in your sleep. Wash it every day in warm soapy water and dry it carefully.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.079", "pages": [1], "quote": "Continue to wear the eye shield at night for two weeks, securing it with medical tape."},
+        {"document": "doc.077", "pages": [5], "quote": "Wash the eye shield every day using warm water and soap, then rinse and dry it carefully."}
+      ],
+      "review_notes": ["Leaflets differ: 1 week at night (doc.076, doc.077) or 2 weeks (doc.078, doc.079). This uses 2 weeks."]
+    },
+    {
+      "id": "cat.water",
+      "topic": "bathing_hygiene",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 7}},
+      "statement": "For the first week, don't splash water into the eye or put your head under water. You can wash your face and hair carefully with a clean face cloth, keeping soap and shampoo away from the eye.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.076", "pages": [1], "quote": "Avoid splashing water directly into the eye for one week"},
+        {"document": "doc.076", "pages": [3], "quote": "Avoid using soap and shampoo close to the eye area."}
+      ]
+    },
+    {
+      "id": "cat.hygiene",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "statement": "Wash your hands well before touching near the eye or using drops, and keep your nails clean. Use disposable tissues, not cloth handkerchiefs.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.078", "pages": [4], "quote": "It is recommended that re-usable handkerchiefs should not be used at all after surgery. Disposable tissues only are advised."},
+        {"document": "doc.079", "pages": [2], "quote": "Always use disposable tissues to blow your nose and discard them after use."}
+      ]
+    },
+    {
+      "id": "cat.makeup",
+      "topic": "eye_care",
+      "directive": "dont",
+      "statement": "Don't wear eye make-up until you have finished all the drops and been discharged by your eye doctor or optometrist.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.078", "pages": [4], "quote": "It is essential that eye make-up is not worn until all drops have been discontinued and you have been discharged by your doctor/optometrist."}]
+    },
+    {
+      "id": "cat.bending_lifting",
+      "topic": "lifting",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 14}},
+      "statement": "For two weeks, don't do any heavy lifting, and avoid bending over, for example to tie shoes or pick things up.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.079", "pages": [1], "quote": "Avoid heavy lifting for two weeks."},
+        {"document": "doc.076", "pages": [2], "quote": "Do not bend over, such as when tying your shoes or picking up items"}
+      ]
+    },
+    {
+      "id": "cat.sports_swimming",
+      "topic": "exercise_sports",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 28}},
+      "statement": "For four weeks, avoid swimming (even with goggles), gardening, contact and other strenuous sports, and working with animals, because of the risk of infection.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.079", "pages": [1], "quote": "Avoid strenuous activities such as sports, swimming, gardening, and working with animals (due to increased infection risk) for four weeks."},
+        {"document": "doc.076", "pages": [2], "quote": "Do not go swimming, even with goggles"}
+      ],
+      "review_notes": ["Leaflets differ: 2 weeks (doc.076), 4 weeks (doc.079), at least 1 month (doc.077). This uses 4 weeks."]
+    },
+    {
+      "id": "cat.sunglasses",
+      "topic": "eye_care",
+      "directive": "do",
+      "statement": "Wear sunglasses outdoors and in bright light, and a shield or glasses in windy or dusty weather, to keep dust out of the eye.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.076", "pages": [3], "quote": "Please use sun glasses for outdoors to avoid any dust particles or foreign bodies to enter in the eyes."},
+        {"document": "doc.076", "pages": [2], "quote": "Wear an eye shield or glasses if you go out in windy weather"}
+      ]
+    },
+    {
+      "id": "cat.reading_tv",
+      "topic": "activity",
+      "directive": "info",
+      "statement": "Reading and watching TV are safe from the day after surgery and will not harm the eye.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.076", "pages": [3], "quote": "There are no restrictions for reading and watching television from the next day of your surgery onwards."}]
+    },
+    {
+      "id": "cat.safety_at_home",
+      "topic": "movement_precautions",
+      "directive": "caution",
+      "statement": "Take extra care on stairs and stepping off kerbs, because your judgement of distance may be off. Avoid boiling kettles, stoves and other hazards until you can see clearly.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.077", "pages": [3], "quote": "Take extra care when stepping off pavements and when going up or down stairs, as your depth perception may be affected."},
+        {"document": "doc.077", "pages": [3], "quote": "we recommend avoiding boiling kettles, stoves and other hazards until you can see clearly"}
+      ]
+    },
+    {
+      "id": "cat.drive",
+      "topic": "driving",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 14}},
+      "statement": "Do not drive for at least two weeks, and only once your optician or eye doctor confirms your vision meets the legal driving standard.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.076", "pages": [3], "quote": "You should not drive for at least two weeks and only return to driving once your optician or eye doctor confirms your vision meets legal driving standard"}]
+    },
+    {
+      "id": "cat.flying",
+      "topic": "travel",
+      "directive": "caution",
+      "statement": "Ask your doctor before flying.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.076", "pages": [2], "quote": "Do not fly without seeking advice from your doctor"}]
+    },
+    {
+      "id": "cat.glasses",
+      "topic": "eye_care",
+      "directive": "info",
+      "statement": "Don't put your old glasses lens or a contact lens on the operated eye. New glasses can usually be prescribed 4 to 6 weeks after surgery, after your follow-up check. Most people still need reading glasses.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.079", "pages": [2], "quote": "Do not use your old glasses or contact lenses for the operated eye."},
+        {"document": "doc.076", "pages": [3], "quote": "You can usually have your glasses updated 4–6 weeks after surgery."}
+      ],
+      "review_notes": ["doc.078 says you can wear your original glasses if comfortable. Decide which advice to give."]
+    },
+    {
+      "id": "cat.work",
+      "topic": "work_school",
+      "directive": "info",
+      "statement": "Many people go back to light or office work within a few days. Jobs with heavy lifting or dust may need up to two weeks off.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.076", "pages": [4], "quote": "If your job involves heavy lifting or dusty"}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "cat.med.eye_drops",
+      "directive": "do",
+      "drug_classes": ["eye_drops_antibiotic", "eye_drops_steroid"],
+      "statement": "Use your eye drops exactly as prescribed, in the operated eye only, usually four times a day for about four weeks. Finish the course. Use a steroid drop only for the prescribed number of days. If you use more than one kind, wait at least 5 minutes between them. Throw a bottle away 4 weeks after opening, never share your drops, and get more from your doctor if you run out early.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.076", "pages": [2], "quote": "Use your eye drops, four times daily until instructed to stop (usually four weeks after surgery)."},
+        {"document": "doc.077", "pages": [2], "quote": "If you have been prescribed a steroid, such as dexamethasone, please make sure you only use it for the prescribed number of days."},
+        {"document": "doc.078", "pages": [3], "quote": "Leave at least 5 minutes between each drop."},
+        {"document": "doc.079", "pages": [3], "quote": "Dispose of eye drops no later than four weeks after opening, or as stated on the label."},
+        {"document": "doc.079", "pages": [4], "quote": "If you run out of drops early, please contact your GP."},
+        {"document": "doc.077", "pages": [7], "quote": "It's important that you finish your treatment as prescribed."}
+      ]
+    },
+    {
+      "id": "cat.med.painkillers",
+      "directive": "do",
+      "drug_classes": ["paracetamol", "nsaid"],
+      "statement": "For discomfort, simple painkillers like paracetamol or ibuprofen are fine. If you already take a painkiller for another condition, carry on with that, but don't take both.",
+      "importance": "routine",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.078", "pages": [1], "quote": "If you are already taking pain relief medication for a different condition continue with these, but do not take both."}]
+    },
+    {
+      "id": "cat.med.glaucoma",
+      "directive": "info",
+      "drugs": ["glaucoma eye drops"],
+      "statement": "If you use glaucoma eye drops, keep using them unless your doctor told you to stop. Open a new bottle for the operated eye.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.077", "pages": [2], "quote": "If you use eye drops for glaucoma, you can continue using these unless the doctor has asked you to stop."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "cat.rf.severe_pain_vision",
+      "name": "Severe pain or rapidly worsening vision",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "eye_pain_severe", "op": "present"},
+        {"parameter": "vision_sudden_loss", "op": "present"}
+      ]},
+      "description": "Severe eye pain, or a sudden loss or very fast worsening of vision in the operated eye.",
+      "lay_phrases": [{"language": "en", "phrases": ["eye hurts very badly", "can't see from that eye", "vision going dark"]}, {"language": "hi", "phrases": ["आंख में बहुत तेज़ दर्द", "दिखना बंद हो गया"]}],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "Severe eye pain or a sudden drop in vision after cataract surgery is an emergency. Please go to the eye hospital or the nearest emergency department now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "मोतियाबिंद के ऑपरेशन के बाद आंख में तेज़ दर्द या अचानक कम दिखना एक इमरजेंसी है। कृपया अभी आंखों के अस्पताल या नज़दीकी इमरजेंसी में जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.077", "pages": [4], "quote": "If you have severe pain or your vision is worsening very quickly, it is an emergency."},
+        {"document": "doc.079", "pages": [3], "quote": "Severe pain that is not relieved by simple pain relief."}
+      ]
+    },
+    {
+      "id": "cat.rf.infection",
+      "name": "Possible eye infection",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "eye_redness_increasing", "op": "present"},
+        {"parameter": "eyelid_swelling", "op": "present"},
+        {"parameter": "eye_discharge_sticky", "op": "present"}
+      ]},
+      "description": "Increasing redness, pain and blurring in the days or weeks after surgery, swollen eyelids, or a sticky, yellow or green discharge.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These could be signs of an eye infection, which must be treated as an emergency. Please go to the eye hospital or the nearest emergency department today, as soon as possible. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ये आंख में संक्रमण के संकेत हो सकते हैं, जिसका इलाज इमरजेंसी में होना चाहिए। कृपया आज ही, जितनी जल्दी हो सके, आंखों के अस्पताल या नज़दीकी इमरजेंसी में जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.077", "pages": [4], "quote": "severe pain after surgery swelling of the eyelids increasing redness, pain and blurring of vision in the days or weeks after surgery"},
+        {"document": "doc.077", "pages": [5], "quote": "These symptoms could be a sign of infection. This is very rare but it has to be treated as an emergency."},
+        {"document": "doc.076", "pages": [1], "quote": "Seek urgent medical advice if you experience: • Increasing pain or redness • Worsening vision • Yellow or green discharge"}
+      ]
+    },
+    {
+      "id": "cat.rf.retina",
+      "name": "Possible retinal detachment",
+      "tier": "urgent_visit",
+      "criteria": {"any_of": [
+        {"parameter": "flashes_floaters_new", "op": "present"},
+        {"parameter": "vision_shadow_distortion", "op": "present"}
+      ]},
+      "description": "New or suddenly increased floaters, flashes of light, a dark curtain or shadow across your vision, or new wavy, distorted vision.",
+      "action": {
+        "kind": "visit_clinic",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "New floaters, flashes or a shadow in your vision need an urgent eye check. Please contact the eye clinic now and be seen today."
+      },
+      "worsens_to": ["cat.rf.severe_pain_vision"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.079", "pages": [3], "quote": "A sudden loss or disturbance of vision, or a sudden increase in floaters or flashing lights."},
+        {"document": "doc.080", "pages": [5], "quote": "These could be signs of a detached retina."},
+        {"document": "doc.077", "pages": [5], "quote": "distorted vision, wavy lines, flashing light or floaters that were not there before"}
+      ]
+    },
+    {
+      "id": "cat.rf.pressure_or_allergy",
+      "name": "Severe headache with sickness, or reaction to drops",
+      "tier": "urgent_visit",
+      "criteria": {"any_of": [
+        {"all_of": [
+          {"parameter": "severe_headache", "op": "present"},
+          {"any_of": [
+            {"parameter": "nausea", "op": "present"},
+            {"parameter": "vomiting_episodes_24h", "op": "gte", "value": 1}
+          ]}
+        ]},
+        {"parameter": "eye_drop_reaction", "op": "present"}
+      ]},
+      "description": "A severe headache with nausea or vomiting, or the eye or eyelid getting redder, swollen or itchy after using the drops.",
+      "action": {
+        "kind": "visit_clinic",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "This needs to be checked by the eye team. Please contact the eye clinic today."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.078", "pages": [4], "quote": "You have excessive pain or severe headache with nausea or vomiting."}]
+    },
+    {
+      "id": "cat.exp.mild",
+      "name": "Expected eye symptoms",
+      "tier": "expected",
+      "criteria": {"parameter": "eye_mild_symptoms", "op": "present"},
+      "description": "Mild redness, watering, grittiness, itching, blurring, double vision or light sensitivity.",
+      "action": {"kind": "reassure", "script": "A slightly red, watery or gritty eye, and some blurring, are normal after cataract surgery. They usually settle within two to four weeks. Keep using your drops."},
+      "self_care": ["Paracetamol or ibuprofen for discomfort", "Sunglasses if light is uncomfortable"],
+      "worsens_to": ["cat.rf.infection"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.079", "pages": [2], "quote": "It is normal to experience some of the following: • Double vision or other visual distortions. • Redness or a bloodshot eye. • Itchy, gritty, or irritated sensation. • Mild pain, discomfort, or watering."}]
+    }
+  ],
+
+  "home_procedures": [
+    {
+      "id": "cat.proc.clean_eye",
+      "name": "Cleaning the eye",
+      "purpose": "Removes stickiness and crusting without introducing infection.",
+      "performed_by": "self",
+      "phases": ["cat.ph.first_days", "cat.ph.healing"],
+      "frequency": {"every_hours": 12},
+      "steps": [
+        "Wash and dry your hands.",
+        "Pour cooled boiled water into a small clean container.",
+        "Dip clean cotton wool in it and wipe the eyelid once, from the inner corner near the nose outwards.",
+        "Use fresh cotton wool for each wipe, then wash your hands again."
+      ],
+      "supplies": ["Cooled boiled water", "Clean container", "Cotton wool"],
+      "stop_and_call_if": ["cat.rf.infection"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.078", "pages": [3], "quote": "Clean your eyelids from the inside corner, (near your nose) outwards, using clean cotton wool or tissues dipped into the water. Use fresh cotton wool or tissue each time you wipe."}],
+      "review_notes": ["Twice a day comes from doc.076 ('at least twice a day'); other leaflets say 'as needed'."]
+    },
+    {
+      "id": "cat.proc.eye_drops",
+      "name": "Putting in eye drops",
+      "purpose": "Gets the drop into the eye without contaminating the bottle.",
+      "performed_by": "self",
+      "steps": [
+        "Read the label and use the drops only in the operated eye.",
+        "Wash your hands.",
+        "Sit down, tilt your head back and look up.",
+        "Gently pull down the lower eyelid and put one drop into the gap. Don't let the bottle tip touch the eye or lashes.",
+        "Close the eye gently for a slow count of 60, then wipe away any extra with a clean tissue.",
+        "Put the cap back on straight away. If you use more than one kind of drop, wait at least 5 minutes before the next."
+      ],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.079", "pages": [3], "quote": "Sit down, tilt your head back, and look upward. 4. Gently pull down your lower eyelid."},
+        {"document": "doc.078", "pages": [3], "quote": "Close your eye gently and keep it closed for a slow count of 60."}
+      ]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "cat.evt.follow_up",
+      "type": "follow_up_visit",
+      "name": "Follow-up eye check",
+      "due": {"start": {"offset_days": 14}, "end": {"offset_days": 42}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "An eye doctor or optometrist checks the eye and your vision, and advises on driving and glasses.",
+      "booked_by": "hospital",
+      "chase_if_unbooked_by": {"offset_days": 10},
+      "remind_before_hours": [48, 24],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.079", "pages": [4], "quote": "This will be arranged within 10 days of your surgery and will take place within four weeks."},
+        {"document": "doc.079", "pages": [4], "quote": "If you have not received an appointment within 10 days, please call"},
+        {"document": "doc.077", "pages": [8], "quote": "This is usually within 6 weeks after surgery."}
+      ],
+      "review_notes": ["Timing varies by hospital: about 3 weeks (doc.076), 4 weeks (doc.078, doc.079), within 6 weeks (doc.077)."]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "cat.ci.pain", "parameter": "eye_pain_severe"},
+    {"id": "cat.ci.vision", "parameter": "vision_sudden_loss"},
+    {"id": "cat.ci.redness", "parameter": "eye_redness_increasing"},
+    {"id": "cat.ci.discharge", "parameter": "eye_discharge_sticky"},
+    {"id": "cat.ci.floaters", "parameter": "flashes_floaters_new"},
+    {"id": "cat.ci.mild", "parameter": "eye_mild_symptoms"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "cat.sched.first_days",
+      "phases": ["cat.ph.first_days"],
+      "every_hours": 24,
+      "questions": ["cat.ci.pain", "cat.ci.vision", "cat.ci.redness", "cat.ci.discharge", "cat.ci.mild"],
+      "include_medication_check": true,
+      "remind_items": ["cat.no_rub", "cat.shield", "cat.med.eye_drops"]
+    },
+    {
+      "id": "cat.sched.healing",
+      "phases": ["cat.ph.healing"],
+      "every_hours": 96,
+      "questions": ["cat.ci.pain", "cat.ci.vision", "cat.ci.redness", "cat.ci.floaters"],
+      "include_medication_check": true,
+      "remind_items": ["cat.med.eye_drops", "cat.sports_swimming"]
+    }
+  ],
+
+  "agent_instructions": [
+    "On every call during the first four weeks, ask whether the eye drops are being used, because missed drops raise the risk of infection and inflammation.",
+    "Say 'your operated eye' and use the left or right side from the patient's plan, so drops go in the right eye."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.076, doc.077, doc.078, doc.079 and doc.080", "author": "Claude Code"}]
+  }
+}

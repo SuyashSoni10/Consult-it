@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.1",
+  "id": "appendicectomy",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "appendicectomy",
+    "name": "Recovery after uncomplicated appendicectomy (children)",
+    "aliases": ["appendix operation", "appendectomy", "appendicectomy", "अपेंडिक्स का ऑपरेशन"],
+    "category": "surgical",
+    "codes": [{"system": "icd10", "code": "K35", "display": "Acute appendicitis"}],
+    "summary": {
+      "text": "Your child had an operation to remove the appendix. Most children recover well at home within a few weeks.",
+      "spoken": "Your child had an operation to remove the appendix. Most children get better at home within a few weeks."
+    },
+    "population": {"age_years": {"max": 17}}
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "procedure",
+  "duration_days": 56,
+  "source_documents": ["doc.048"],
+
+  "variant_groups": [
+    {
+      "id": "appx.approach",
+      "name": "Approach",
+      "question": "Was the operation keyhole (laparoscopic) or open?",
+      "options": [
+        {"id": "appx.approach.laparoscopic", "name": "Keyhole (laparoscopic)"},
+        {"id": "appx.approach.open", "name": "Open"}
+      ]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "appx.ph.first_week",
+      "name": "First week",
+      "window": {"end": {"offset_days": 7}},
+      "risk": "moderate",
+      "summary": "Some discomfort is expected. Most children need up to a week off school.",
+      "goals": ["Give pain relief regularly for the first two days", "Short walks", "Plenty of fluids and fibre"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [3], "quote": "Children may need up to a 1 week off school after leaving hospital."}]
+    },
+    {
+      "id": "appx.ph.weeks_2_3",
+      "name": "Weeks 2 and 3",
+      "window": {"start": {"offset_days": 7}, "end": {"offset_days": 21}},
+      "risk": "low",
+      "summary": "Back to school, but still no contact sports, heavy lifting or strenuous play.",
+      "goals": ["Avoid rough play and contact sports"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [3], "quote": "No contact sports, heavy lifting or strenuous activity up to 3 weeks after surgery"}]
+    },
+    {
+      "id": "appx.ph.later",
+      "name": "Weeks 3 to 8",
+      "window": {"start": {"offset_days": 21}},
+      "risk": "low",
+      "summary": "Normal activities return. The follow-up appointment is between 3 and 8 weeks after discharge.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [4], "quote": "You should see your child's surgical team 3-8 weeks after discharge."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "appx.dressings",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Leave the dressings on for 7 to 10 days. If one falls off earlier, it does not need replacing; you can cover the wound with a plaster until the 7 to 10 days are up.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [2], "quote": "Leave dressings in place for 7-10 days. If they fall off earlier, they do not need to be replaced"}]
+    },
+    {
+      "id": "appx.stitches_glue",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "The stitches dissolve on their own. If the wounds were glued, your child should not scratch at the glue.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [2], "quote": "The stitches in the wounds are dissolvable. If the wounds were glued, then your child should not scratch at the glue."}]
+    },
+    {
+      "id": "appx.shower",
+      "topic": "bathing_hygiene",
+      "directive": "do",
+      "statement": "Your child can shower after leaving hospital. Gently pat the dressings dry afterwards.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [2], "quote": "Your child can shower after leaving the hospital. Gently pat the dressings dry afterwards."}]
+    },
+    {
+      "id": "appx.no_bath",
+      "topic": "bathing_hygiene",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 10}},
+      "statement": "No baths or swimming until the dressings have been removed.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [2], "quote": "Avoid baths and swimming until dressing are removed."}]
+    },
+    {
+      "id": "appx.diet",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Normal healthy food, with plenty of fibre, plenty of fluids and some walking, to prevent constipation.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.048", "pages": [3], "quote": "Normal healthy foods – can have foods high in fibre to reduce the risk of constipation."},
+        {"document": "doc.048", "pages": [3], "quote": "Your child should have plenty of fluids to drink, walking and increased fibre in foods."}
+      ]
+    },
+    {
+      "id": "appx.constipation",
+      "topic": "bowel_bladder",
+      "directive": "info",
+      "statement": "If constipation continues, a stool softener or suppository from the chemist can help. See your doctor if you are worried.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [3], "quote": "Stool softeners or suppositories from the chemist can be useful if constipation persists. See your GP if concerned."}]
+    },
+    {
+      "id": "appx.school",
+      "topic": "work_school",
+      "directive": "info",
+      "statement": "Your child can go back to school once they are comfortable and no longer need pain relief, usually within a week of leaving hospital.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.048", "pages": [3], "quote": "Once your child is comfortable and does require pain relief, then they may return to school."},
+        {"document": "doc.048", "pages": [3], "quote": "Children may need up to a 1 week off school after leaving hospital."}
+      ],
+      "review_notes": ["The source says 'does require pain relief'; this is read as 'does not', which is clearly what is meant. Confirm."]
+    },
+    {
+      "id": "appx.school_bag",
+      "topic": "lifting",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 21}},
+      "statement": "For three weeks, someone else should carry a heavy school bag.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [3], "quote": "Their school bag may need to be carried for them for 3 weeks if it is heavy."}]
+    },
+    {
+      "id": "appx.no_sports",
+      "topic": "exercise_sports",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 21}},
+      "statement": "No contact sports, heavy lifting or strenuous activity for three weeks, including trampolines, bikes and scooters. Avoid rough play with brothers, sisters and friends.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.048", "pages": [3], "quote": "No contact sports, heavy lifting or strenuous activity up to 3 weeks after surgery (including trampolines, bikes and scooters)."},
+        {"document": "doc.048", "pages": [3], "quote": "Avoid rough activities with siblings, family and/or friends."}
+      ]
+    },
+    {
+      "id": "appx.own_pace",
+      "topic": "activity",
+      "directive": "info",
+      "statement": "Activities your child controls, and can stop if they feel discomfort, are usually fine. A simple rule: if it hurts, don't do it.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [3], "quote": "Activities where your child is in control and can stop if they experience discomfort are usually OK."}]
+    },
+    {
+      "id": "appx.car",
+      "topic": "travel",
+      "directive": "info",
+      "statement": "In the car your child wears a seatbelt as normal, with no extra padding, and booster seats can be used as normal. Teenagers who drive can start again once there is no more tummy discomfort.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.048", "pages": [3], "quote": "When your child is in the car, they should wear their seatbelt as normal with no extra padding."},
+        {"document": "doc.048", "pages": [3], "quote": "If your child is old enough to drive, they can resume driving when there is no more abdominal discomfort."}
+      ]
+    },
+    {
+      "id": "appx.vaccines",
+      "topic": "other",
+      "directive": "info",
+      "statement": "Your child can have vaccines from one week after the operation, if they are feeling well.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [3], "quote": "Your child can have vaccines from 1 week after surgery if they are feeling well."}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "appx.med.pain_relief",
+      "directive": "do",
+      "drug_classes": ["paracetamol", "nsaid"],
+      "statement": "Give paracetamol regularly for the first 48 hours, then only when needed. If your child is still uncomfortable while having regular paracetamol, ibuprofen can be added once the nurse says it is safe to start. Follow the dose on the prescription or packet.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.048", "pages": [2], "quote": "Paracetamol should be given regularly for 48 hours. It can be given as needed afterwards if your child experiences discomfort."},
+        {"document": "doc.048", "pages": [2], "quote": "Your nurse will advise you when it is safe to start giving Ibuprofen at home."}
+      ]
+    },
+    {
+      "id": "appx.med.no_antibiotics",
+      "directive": "info",
+      "drug_classes": ["antibiotic"],
+      "statement": "After an uncomplicated appendix operation, no antibiotics are needed at home.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [2], "quote": "No antibiotics are needed."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "appx.rf.emergency",
+      "name": "Breathing difficulty, loss of consciousness or intense pain",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "collapse", "op": "present"},
+        {"parameter": "severe_pain", "op": "present"}
+      ]},
+      "description": "Any difficulty breathing, loss of consciousness, or intense pain.",
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These are emergency signs. Please call an ambulance now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ये इमरजेंसी के संकेत हैं। कृपया अभी एम्बुलेंस बुलाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [4], "quote": "urgent issues such as any difficulties with breathing, loss of consciousness or intense pain"}],
+      "review_notes": ["Severe shoulder pain in the first 48 hours after keyhole surgery is expected (appx.sc.shoulder_pain). Make sure the agent does not treat it as intense pain."]
+    },
+    {
+      "id": "appx.rf.emergency_department",
+      "name": "Fever, vomiting, diarrhoea, urinary difficulty, swollen abdomen or increasing pain",
+      "tier": "urgent_visit",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gt", "value": 37.5, "unit": "Cel"},
+        {"parameter": "vomiting_episodes_24h", "op": "gte", "value": 1},
+        {"parameter": "diarrhoea", "op": "present"},
+        {"parameter": "difficulty_passing_urine", "op": "present"},
+        {"parameter": "swollen_abdomen", "op": "present"},
+        {"parameter": "pain_increasing", "op": "present"}
+      ]},
+      "description": "A fever above 37.5 °C, vomiting, diarrhoea, difficulty passing urine, a swollen tummy, or pain that is increasing, within 6 weeks of surgery.",
+      "active": {"end": {"offset_days": 42}},
+      "clarifying_questions": [{"ask": "Did you measure the temperature? What was it?", "parameter": "body_temperature"}],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 4,
+        "contact": "nearest_emergency_department",
+        "notify_care_team": true,
+        "script": "Your child needs to be checked at the hospital emergency department. Please take them today, as soon as you can."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [4], "quote": "if your child has a fever above 37.5 degrees, vomiting, diarrhoea, difficulty passing urine, swollen abdomen and/or increased onset of pain within 6 weeks of surgery"}],
+      "review_notes": ["The source gives no time frame for the emergency department; 4 hours is assumed."]
+    },
+    {
+      "id": "appx.rf.see_doctor",
+      "name": "Wound problems, unrelieved discomfort or constipation",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "wound_redness_spreading", "op": "present"},
+        {"parameter": "wound_discharge", "op": "in", "values": ["clear", "blood_tinged", "pus", "foul_smelling"]},
+        {"parameter": "wound_bleeding", "op": "present"},
+        {"parameter": "pain_unrelieved_by_painkillers", "op": "present"},
+        {"parameter": "constipation", "op": "present", "sustained_hours": 72}
+      ]},
+      "description": "Redness, swelling, ooze or bleeding from a wound; discomfort that paracetamol and ibuprofen don't relieve; or constipation that keeps going.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 24,
+        "contact": "family_doctor",
+        "script": "Please have your child seen by your doctor for a check-up today or tomorrow."
+      },
+      "worsens_to": ["appx.rf.emergency_department"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.048", "pages": [2], "quote": "Watch for redness, swelling, ooze or blood from wounds – if this occurs see your GP or doctor."},
+        {"document": "doc.048", "pages": [4], "quote": "wound checks, increased discomfort and management of constipation"}
+      ],
+      "review_notes": ["'Constipation persists' has no duration in the source; 72 hours is assumed. The timing of 24 hours is also assumed."]
+    },
+    {
+      "id": "appx.sc.shoulder_pain",
+      "name": "Shoulder pain after keyhole surgery",
+      "tier": "self_care",
+      "applies_when": {"variants_any": ["appx.approach.laparoscopic"]},
+      "active": {"end": {"offset_days": 2}},
+      "criteria": {"parameter": "shoulder_tip_pain", "op": "present"},
+      "description": "In the first 24 to 48 hours children can have severe shoulder pain from the gas used in keyhole surgery.",
+      "action": {"kind": "self_care", "script": "Shoulder pain is common in the first day or two after keyhole surgery. It comes from the gas used in the operation and passes on its own."},
+      "self_care": ["Lie on one side", "Take short walks", "Use a warm or cold pack on the shoulder"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [2], "quote": "For the first 24-48 hours children can experience severe shoulder pain from the gas used in keyhole surgery."}]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "appx.evt.follow_up",
+      "type": "follow_up_visit",
+      "name": "Follow-up with the surgical team",
+      "due": {"start": {"event": "discharge", "offset_days": 21}, "end": {"event": "discharge", "offset_days": 56}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "A routine check-up, and the results of the tests on the appendix.",
+      "booked_by": "patient",
+      "remind_before_hours": [72, 24],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.048", "pages": [4], "quote": "This appointment is a routine check-up and to learn about the pathology results from your child's surgery."}]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "appx.ci.temp", "parameter": "body_temperature"},
+    {"id": "appx.ci.vomit", "parameter": "vomiting_episodes_24h"},
+    {"id": "appx.ci.pain", "parameter": "pain_increasing"},
+    {"id": "appx.ci.pain_relief", "parameter": "pain_unrelieved_by_painkillers"},
+    {"id": "appx.ci.wound", "parameter": "wound_redness_spreading"},
+    {"id": "appx.ci.wound_leak", "parameter": "wound_discharge"},
+    {"id": "appx.ci.bowels", "parameter": "constipation"},
+    {"id": "appx.ci.tummy", "parameter": "swollen_abdomen"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "appx.sched.first_week",
+      "phases": ["appx.ph.first_week"],
+      "every_hours": 24,
+      "questions": ["appx.ci.temp", "appx.ci.vomit", "appx.ci.pain", "appx.ci.pain_relief", "appx.ci.wound", "appx.ci.bowels", "appx.ci.tummy"],
+      "include_medication_check": true,
+      "remind_items": ["appx.med.pain_relief", "appx.no_sports"]
+    },
+    {
+      "id": "appx.sched.after",
+      "phases": ["appx.ph.weeks_2_3", "appx.ph.later"],
+      "every_hours": 168,
+      "questions": ["appx.ci.temp", "appx.ci.pain", "appx.ci.wound_leak"],
+      "remind_items": ["appx.no_sports"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Callers are usually parents. Ask about the child, and give doses only from the prescription.",
+    "Severe shoulder pain in the first two days after keyhole surgery is expected; do not escalate it on its own."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.048 (children's discharge sheet)", "author": "Claude Code"}]
+  }
+}

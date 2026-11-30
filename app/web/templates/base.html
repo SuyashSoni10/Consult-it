@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Postop{% endblock %} · {{ hospital() }}</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5d6678; --line:#e3e6ec; --bg:#f6f7f9; --card:#fff; --accent:#1f5fbf;
+          --emergency:#b42318; --urgent:#c4320a; --contact:#b54708; --self:#1f7a4d; --expected:#475467; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:12px 24px; display:flex; gap:24px; align-items:center; }
+  header b { font-size:16px; } header a { color:var(--muted); text-decoration:none; } header a:hover { color:var(--accent); }
+  main { max-width:1100px; margin:24px auto; padding:0 24px; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:28px 0 10px; }
+  .muted { color:var(--muted); } .small { font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:#fafbfc; }
+  tr:last-child td { border-bottom:0; }
+  a { color:var(--accent); }
+  .tier { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; color:#fff; white-space:nowrap; }
+  .tier-emergency { background:var(--emergency); } .tier-urgent_visit { background:var(--urgent); }
+  .tier-contact_doctor { background:var(--contact); } .tier-self_care { background:var(--self); } .tier-expected { background:var(--expected); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; background:#eef2f8; color:var(--muted); }
+  button, .btn { font:inherit; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  form.inline { display:inline; }
+  details.debug { margin-top:32px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; }
+  details.debug summary { cursor:pointer; font-weight:600; }
+  details.debug pre { white-space:pre-wrap; word-break:break-word; font-size:12px; background:#f6f8fa; padding:12px; border-radius:8px; max-height:60vh; overflow:auto; }
+  .empty { padding:14px; color:var(--muted); background:var(--card); border:1px dashed var(--line); border-radius:10px; }
+</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+<header><b>{{ hospital() }} · Recovery helpline</b>
+  <a href="/">Dashboard</a><a href="/add-patient">Add patient</a><a href="/simulator">Call simulator</a><a href="/docs">API</a></header>
+<main>
+{% for msg in key_status() %}<div style="background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:13px">⚠ {{ msg }}</div>{% endfor %}
+{% block body %}{% endblock %}</main>
+</body>
+</html>

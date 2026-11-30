@@ -1,0 +1,505 @@
+{
+  "schema_version": "1.1",
+  "id": "stroke",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "stroke",
+    "name": "Recovery after a stroke",
+    "aliases": ["stroke", "brain attack", "paralysis attack", "लकवा", "स्ट्रोक", "ब्रेन स्ट्रोक"],
+    "category": "medical",
+    "codes": [{"system": "icd10", "code": "I63", "display": "Cerebral infarction"}],
+    "summary": {
+      "text": "A stroke happens when blood flow to part of the brain stops. Recovery differs for everyone: some problems improve within weeks, others take months or longer, and rehabilitation keeps helping after you leave hospital.",
+      "spoken": "A stroke happens when blood stops flowing to part of the brain. Recovery is different for everyone. Some problems get better in weeks, others take months, and therapy keeps helping after you go home."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "discharge",
+  "duration_days": 180,
+  "source_documents": ["doc.114", "doc.116", "doc.117", "doc.110"],
+
+  "variant_groups": [
+    {
+      "id": "stroke.swallowing",
+      "name": "Swallowing",
+      "question": "Does the patient need a modified diet for swallowing problems?",
+      "options": [
+        {"id": "stroke.swallowing.normal", "name": "Normal diet"},
+        {"id": "stroke.swallowing.modified", "name": "Modified diet (thickened liquids, pureed food) or feeding tube"}
+      ]
+    },
+    {
+      "id": "stroke.mobility",
+      "name": "Mobility",
+      "question": "How does the patient get around?",
+      "options": [
+        {"id": "stroke.mobility.walking", "name": "Walking, with or without an aid"},
+        {"id": "stroke.mobility.wheelchair", "name": "Wheelchair or mostly in bed"}
+      ]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "stroke.ph.first_month",
+      "name": "First month at home",
+      "window": {"end": {"offset_days": 30}},
+      "risk": "high",
+      "summary": "Settling in at home with help. Therapy continues. The risk of another stroke and of complications is highest early on.",
+      "goals": ["Take every medicine to prevent another stroke", "Keep up therapy exercises", "Make the home safe from falls"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.114", "pages": [2], "quote": "Rehabilitation often continues to improve function even after leaving the hospital."}]
+    },
+    {
+      "id": "stroke.ph.months_1_6",
+      "name": "Months 1 to 6",
+      "window": {"start": {"offset_days": 30}},
+      "risk": "moderate",
+      "summary": "Many problems keep improving for months. Depression can appear at any time in the first two years.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.116", "pages": [3], "quote": "Depression can start soon after a stroke, but symptoms may not begin for up to 2 years after the stroke."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "stroke.expect",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Recovery is different for everyone. Some problems improve within weeks; others take months or longer. Speech can take up to 2 years to recover, and not everyone recovers fully. You may need help with daily activities and physical, speech or occupational therapy.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [2], "quote": "The recovery process varies from person to person. Some symptoms improve within weeks, while others may take months or longer."},
+        {"document": "doc.116", "pages": [2], "quote": "It can take up to 2 years to recover speech. Not everyone will fully recover."}
+      ]
+    },
+    {
+      "id": "stroke.mood",
+      "topic": "mental_wellbeing",
+      "directive": "info",
+      "statement": "Depression and anxiety are common after a stroke, soon after or up to 2 years later. Tell your doctor about persistent sadness, loss of interest, anxiety, poor sleep or feeling hopeless; these are treatable.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.114", "pages": [2], "quote": "Tell your provider if you have persistent sadness, loss of interest, anxiety, difficulty sleeping, or thoughts of hopelessness. These conditions are treatable."}]
+    },
+    {
+      "id": "stroke.no_driving",
+      "topic": "driving",
+      "directive": "dont",
+      "statement": "Don't drive without your doctor's permission. Vision problems, weakness and poor coordination can affect driving; you may need a driving safety assessment.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [2], "quote": "your car without your provider's permission."},
+        {"document": "doc.117", "pages": [4], "quote": "Ask your care team if your stroke has affected your ability to drive safely. You may need a driving safety assessment."}
+      ]
+    },
+    {
+      "id": "stroke.home_safety",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "Make the home safe: prevent falls, make the bathroom safe, keep the bed and bathroom easy to reach, and remove loose rugs. A commode chair near where you sit most of the day can help.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [2], "quote": "Find out about what you can do to prevent falls and keep your bathroom safe to use."},
+        {"document": "doc.116", "pages": [4], "quote": "It can also help to place a commode chair close to where you sit most of the day."}
+      ]
+    },
+    {
+      "id": "stroke.caregiver_joints",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "Family and carers may need to help with exercises to keep the elbows, shoulders and other joints loose, watch for joints tightening, use splints correctly, and keep arms and legs in a good position when sitting or lying.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.114", "pages": [2], "quote": "Exercises to keep your elbows, shoulders, and other joints loose Watching for joint tightening (contractures) Making sure splints are used in the correct way Making sure arms and legs are in a good position when sitting or lying"}]
+    },
+    {
+      "id": "stroke.stay_active",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Keep your muscles as strong as possible and stay as active as you can, even if you cannot walk. Regular activity, as your therapists recommend, improves strength, balance and recovery.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.116", "pages": [4], "quote": "Keep all of your muscles as strong as possible and stay as physically active as possible, even if you cannot walk"},
+        {"document": "doc.114", "pages": [5], "quote": "Regular physical activity, as recommended by your providers, can improve strength, balance, endurance, and overall recovery."}
+      ]
+    },
+    {
+      "id": "stroke.pressure_sores",
+      "topic": "other",
+      "directive": "do",
+      "applies_when": {"variants_any": ["stroke.mobility.wheelchair"]},
+      "statement": "Check the skin every day for pressure sores at the heels, ankles, knees, hips, tailbone and elbows. In a wheelchair, change position several times an hour, and make sure the wheelchair fits well. Clean up promptly after any incontinence.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [3], "quote": "Check every day for pressure sores at the heels, ankles, knees, hips, tailbone, and elbows. Change positions in the wheelchair several times per hour during the day to prevent pressure ulcers."},
+        {"document": "doc.114", "pages": [2], "quote": "If you or your loved one is using a wheelchair, follow-up visits to make sure it fits well are important to prevent skin ulcers."}
+      ]
+    },
+    {
+      "id": "stroke.clothing",
+      "topic": "recovery_tips",
+      "directive": "info",
+      "statement": "Clothes are easier with Velcro instead of buttons and zips, fastenings at the front, pullover tops and slip-on shoes.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.114", "pages": [3], "quote": "Velcro is much easier than buttons and zippers. All buttons and zippers should be on the front of a piece of clothing. Use pullover clothes and slip-on shoes."}]
+    },
+    {
+      "id": "stroke.communication",
+      "topic": "recovery_tips",
+      "directive": "do",
+      "statement": "For carers talking with someone after a stroke: keep noise and distractions down, speak slowly in simple words and short sentences, ask yes-or-no questions, give plenty of time to answer, and break instructions into small steps. Gestures, pictures or a phone can help. Be patient.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [3], "quote": "Allow plenty of time for the person to answer questions and understand instructions."},
+        {"document": "doc.114", "pages": [3], "quote": "Use simple words and sentences, speak slowly. Ask questions in a way that can be answered with a yes or no."}
+      ]
+    },
+    {
+      "id": "stroke.bowels",
+      "topic": "bowel_bladder",
+      "directive": "do",
+      "statement": "Keep a bowel routine: try at the same time each day, such as after a meal or a warm bath, and allow 15 to 45 minutes. Gently rubbing the tummy can help. Prevent constipation with more fluids, more activity and high-fibre food.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [3], "quote": "Pick a regular time, such as after a meal or a warm bath, to try to have a bowel movement. Be patient. It may take 15 to 45 minutes to have bowel movements."},
+        {"document": "doc.114", "pages": [4], "quote": "Try gently rubbing your stomach to help stool move through your colon. Avoid constipation: Drink more fluids. Stay active or become more active as much as possible. Eat foods with lots of fiber."}
+      ]
+    },
+    {
+      "id": "stroke.swallowing_diet",
+      "topic": "diet",
+      "directive": "do",
+      "applies_when": {"variants_any": ["stroke.swallowing.modified"]},
+      "statement": "Follow your special diet exactly, such as thickened drinks or pureed food, to make eating safe. Watch for coughing or choking during or after eating, a gurgling voice, or clearing the throat after drinking.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [4], "quote": "If you have problems with swallowing, you must learn to follow a special diet that makes eating safer."},
+        {"document": "doc.116", "pages": [5], "quote": "Diet changes, such as thickening liquids or eating pureed foods, may be needed."}
+      ]
+    },
+    {
+      "id": "stroke.heart_healthy_diet",
+      "topic": "diet",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "Eat a heart-healthy diet with plenty of vegetables, fruit, whole grains, lean protein and healthy fats. Avoid salty and fatty foods and fast food. If you have diabetes, keep your sugar at the level your doctor recommends.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [5], "quote": "Avoid salty and fatty foods and stay away from fast food restaurants"},
+        {"document": "doc.114", "pages": [4], "quote": "If you have diabetes, regulate your blood sugar at the level your provider recommends."}
+      ]
+    },
+    {
+      "id": "stroke.alcohol_smoking",
+      "topic": "smoking_alcohol",
+      "directive": "caution",
+      "lifelong": true,
+      "statement": "Don't smoke, and don't let anyone smoke in your home. Ask your doctor whether alcohol is safe for you; if it is, no more than 1 drink a day for women or 2 for men.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [5], "quote": "Do not smoke. Ask your provider for help quitting if you need to. Do not let anybody smoke in your home."},
+        {"document": "doc.114", "pages": [5], "quote": "Limit how much alcohol you drink to a maximum of 1 drink a day if you are a woman and 2 drinks a day if you are a man. Ask your provider if it is OK for you to drink alcohol."}
+      ]
+    },
+    {
+      "id": "stroke.blood_pressure",
+      "topic": "self_monitoring",
+      "directive": "do",
+      "statement": "If you were given a blood pressure machine, check your blood pressure as often as your doctor advises, and tell them about changes.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.117", "pages": [4], "quote": "Check your blood pressure as often as your PCP or stroke team advises."}]
+    },
+    {
+      "id": "stroke.sleep_apnoea",
+      "topic": "sleep_rest",
+      "directive": "do",
+      "statement": "Untreated sleep apnoea is strongly linked to another stroke. If you snore loudly, stop breathing in your sleep or don't wake rested, tell your doctor. If you have a CPAP machine, use it.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [5], "quote": "Stroke recurrence is strongly linked to untreated sleep apnea."},
+        {"document": "doc.117", "pages": [4], "quote": "If you snore loudly, your breathing stops while you are asleep, or you don't wake well rested, talk with your PCP"}
+      ]
+    },
+    {
+      "id": "stroke.work",
+      "topic": "work_school",
+      "directive": "info",
+      "statement": "You may not be able to return to work straight away. When you do, start with half days a few days a week and build up slowly.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.117", "pages": [4], "quote": "When you do go back to work, plan to work half days for a few days a week at first."}]
+    },
+    {
+      "id": "stroke.vaccines",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "Get a flu vaccine every year, and ask your doctor about the pneumonia and COVID-19 vaccines.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.114", "pages": [5], "quote": "Get a flu shot every year."}]
+    },
+    {
+      "id": "stroke.heart_monitor",
+      "topic": "devices_equipment",
+      "directive": "info",
+      "statement": "If you went home with a heart rhythm monitor, wear it for as long as your team asked, usually 30 days. It helps find the cause of the stroke.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.117", "pages": [3], "quote": "A 30-day heart rhythm monitor."}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "stroke.med.prevention",
+      "directive": "do",
+      "drug_classes": ["antiplatelet", "salicylate", "anticoagulant", "statin", "ace_inhibitor_arb", "beta_blocker", "diuretic"],
+      "statement": "Take your medicines to prevent another stroke (blood thinners, blood pressure and cholesterol medicines) exactly as prescribed. Never stop any of them without talking to your doctor first.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [4], "quote": "Do not stop taking any of these medicines."},
+        {"document": "doc.110", "pages": [1], "quote": "SECONDARY PREVENTION Aspirin (in ischemic stroke) Antihypertensives Antidiabetics Lipid lowering agents"}
+      ]
+    },
+    {
+      "id": "stroke.med.nothing_new",
+      "directive": "dont",
+      "statement": "Don't take any other medicines, supplements, vitamins or herbs, including painkillers, without asking your doctor first.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [4], "quote": "Do not take any other medicines, supplements, vitamins, or herbs without asking your provider about them first."},
+        {"document": "doc.116", "pages": [3], "quote": "You may use pain medicines, but check with your health care provider first."}
+      ]
+    },
+    {
+      "id": "stroke.med.warfarin",
+      "directive": "do",
+      "applies_when": {"prescribed_drug_classes_any": ["anticoagulant"]},
+      "drugs": ["warfarin"],
+      "drug_classes": ["anticoagulant"],
+      "statement": "If you take warfarin, you need regular blood tests to check the dose.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.114", "pages": [4], "quote": "Some blood thinners, such as warfarin (Coumadin), will require you to have extra blood tests done."}]
+    },
+    {
+      "id": "stroke.med.sexual_function",
+      "directive": "info",
+      "drug_classes": ["pde5_inhibitor"],
+      "statement": "Problems with sexual function can happen after a stroke. Medicines like sildenafil may help; ask your doctor whether they are right for you.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.116", "pages": [5], "quote": "Medicines called phosphodiesterase type 5 inhibitors (such as Viagra, Levitra, or Cialis) may be helpful."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "stroke.rf.new_stroke",
+      "name": "Signs of a new stroke (BE-FAST)",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "sudden_balance_loss", "op": "present"},
+        {"parameter": "sudden_vision_problem", "op": "present"},
+        {"parameter": "face_droop", "op": "present"},
+        {"parameter": "one_sided_weakness", "op": "present"},
+        {"parameter": "slurred_speech", "op": "present"},
+        {"parameter": "severe_headache", "op": "present"},
+        {"parameter": "collapse", "op": "present"}
+      ]},
+      "description": "Suddenly or newly: loss of balance or dizziness; blurred, double or decreased vision; face drooping; numbness or weakness of the face, arm or leg; slurred speech or not able to speak or understand; a severe headache; or losing consciousness.",
+      "lay_phrases": [{"language": "en", "phrases": ["face looks crooked", "arm is weak again", "can't speak properly", "suddenly can't see", "very dizzy"]}, {"language": "hi", "phrases": ["मुंह टेढ़ा हो गया", "हाथ कमज़ोर", "बोल नहीं पा रहे", "अचानक दिखना कम", "चक्कर आ रहे"]}],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These could be signs of a new stroke. Call an ambulance right now. Every minute matters. Note the time the symptoms started. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ये नए स्ट्रोक के संकेत हो सकते हैं। अभी एम्बुलेंस बुलाएं। हर मिनट क़ीमती है। लक्षण शुरू होने का समय नोट करें। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.114", "pages": [6], "quote": "Numbness or weakness of the face, arm, or leg Blurry or decreased vision Not able to speak or understand Dizziness, loss of balance, or falling Severe headache Slurred speech or difficulty speaking"},
+        {"document": "doc.110", "pages": [1], "quote": "BALANCE : Loss of balance or coordination • EYES : Sudden blurred or double vision/ sudden, persistent vision trouble • FACE : Deviation at the angle of the mouth • ARM : Arm Drift • SPEECH : Slurred speech or the inability to speak or understand • TIME : Act fast"}
+      ],
+      "review_notes": ["Only NEW or sudden symptoms count; existing weakness or speech problems from the first stroke do not. The agent must ask whether the symptom is new."]
+    },
+    {
+      "id": "stroke.rf.suicidal",
+      "name": "Thoughts of hopelessness or self-harm",
+      "tier": "emergency",
+      "criteria": {"parameter": "self_harm_thoughts", "op": "present"},
+      "description": "Thoughts of harming oneself, or feeling hopeless.",
+      "action": {
+        "kind": "transfer_to_clinician",
+        "within_hours": 0,
+        "contact": "crisis_line",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "transfer_call": true,
+        "script": {
+          "text": "Thank you for telling me. You are not alone, and help is available right now. I am connecting you to someone who can help. Please stay on the line.",
+          "translations": [{"language": "hi", "text": "मुझे बताने के लिए धन्यवाद। आप अकेले नहीं हैं, और मदद अभी उपलब्ध है। मैं आपको किसी ऐसे व्यक्ति से जोड़ रही हूँ जो मदद कर सकता है। कृपया लाइन पर बने रहें।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.114", "pages": [2], "quote": "Tell your provider if you have persistent sadness, loss of interest, anxiety, difficulty sleeping, or thoughts of hopelessness."}],
+      "review_notes": ["The source says to tell the provider; an immediate crisis-line transfer for self-harm thoughts is a safety choice. Confirm."]
+    },
+    {
+      "id": "stroke.rf.complications",
+      "name": "Falls, swallowing trouble, sores, infection or seizure",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "recent_fall", "op": "present"},
+        {"parameter": "swallowing_problem", "op": "present"},
+        {"parameter": "pressure_sore", "op": "present"},
+        {"parameter": "pain_increasing", "op": "present"},
+        {"parameter": "mobility_problem", "op": "present"},
+        {"parameter": "seizure", "op": "present"},
+        {"parameter": "urination_pain_burning", "op": "present"},
+        {"parameter": "urinary_frequency", "op": "present"},
+        {"parameter": "body_temperature", "op": "gte", "value": 38, "unit": "Cel"}
+      ]},
+      "description": "A recent fall; choking or coughing when eating; skin sores or redness; pain that is getting worse; new trouble moving joints or getting out of bed or a chair; a new seizure; or signs of a bladder infection (fever, burning or frequent urination).",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Please contact your doctor about this today."
+      },
+      "worsens_to": ["stroke.rf.new_stroke"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.114", "pages": [5], "quote": "Problems taking medicines for muscle spasms Problems moving your joints (joint contracture) Problems moving around or getting out of your bed or chair Skin sores or redness Pain that is becoming worse Recent falls Choking or coughing when eating Signs of a bladder infection (fever, burning when you urinate, or frequent urination) A new seizure"}],
+      "review_notes": [
+        "A new seizure is in the source's 'contact your provider' list. Consider a higher tier for a seizure that lasts or repeats.",
+        "The bladder-infection fever threshold (38 °C) is not in the source."
+      ]
+    },
+    {
+      "id": "stroke.rf.low_mood",
+      "name": "Persistent low mood or anxiety",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "low_mood", "op": "present", "sustained_hours": 336},
+        {"parameter": "poor_sleep", "op": "present", "sustained_hours": 336}
+      ]},
+      "description": "Persistent sadness, loss of interest, anxiety or poor sleep.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 72,
+        "contact": "care_team",
+        "script": "Low mood and worry are common after a stroke, and they can be treated. Please talk to your doctor about how you've been feeling."
+      },
+      "worsens_to": ["stroke.rf.suicidal"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.114", "pages": [2], "quote": "Depression and anxiety after a stroke are fairly common as you learn to live with the changes."}],
+      "review_notes": ["'Persistent' has no duration in the source; 2 weeks is assumed."]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "stroke.evt.week_2",
+      "type": "follow_up_visit",
+      "name": "Stroke follow-up: week 2",
+      "due": {"start": {"offset_days": 10}, "end": {"offset_days": 17}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Reviews recovery, medicines, blood pressure and sugar, and therapy.",
+      "remind_before_hours": [48, 24],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.110", "pages": [1], "quote": "FOLLOW UP at 2nd week, 1st month, 3rd month and 6th month"}]
+    },
+    {
+      "id": "stroke.evt.month_1",
+      "type": "follow_up_visit",
+      "name": "Stroke follow-up: month 1",
+      "due": {"start": {"offset_days": 28}, "end": {"offset_days": 35}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Reviews recovery, medicines, blood pressure and sugar, and therapy.",
+      "remind_before_hours": [48, 24],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.110", "pages": [1], "quote": "FOLLOW UP at 2nd week, 1st month, 3rd month and 6th month"}]
+    },
+    {
+      "id": "stroke.evt.month_3",
+      "type": "follow_up_visit",
+      "name": "Stroke follow-up: month 3",
+      "due": {"start": {"offset_days": 84}, "end": {"offset_days": 98}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Reviews recovery and stroke prevention.",
+      "remind_before_hours": [72, 24],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.110", "pages": [1], "quote": "FOLLOW UP at 2nd week, 1st month, 3rd month and 6th month"}]
+    },
+    {
+      "id": "stroke.evt.month_6",
+      "type": "follow_up_visit",
+      "name": "Stroke follow-up: month 6",
+      "due": {"start": {"offset_days": 170}, "end": {"offset_days": 190}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Reviews recovery and stroke prevention.",
+      "remind_before_hours": [72, 24],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.110", "pages": [1], "quote": "FOLLOW UP at 2nd week, 1st month, 3rd month and 6th month"}],
+      "review_notes": ["The windows around each follow-up point are assumed."]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "stroke.ci.new_symptoms", "parameter": "one_sided_weakness", "ask": "Have you noticed any NEW weakness, numbness, face drooping or trouble speaking since we last spoke?"},
+    {"id": "stroke.ci.balance", "parameter": "sudden_balance_loss"},
+    {"id": "stroke.ci.falls", "parameter": "recent_fall"},
+    {"id": "stroke.ci.swallowing", "parameter": "swallowing_problem"},
+    {"id": "stroke.ci.skin", "parameter": "pressure_sore", "applies_when": {"variants_any": ["stroke.mobility.wheelchair"]}},
+    {"id": "stroke.ci.bp", "parameter": "systolic_bp", "required": false},
+    {"id": "stroke.ci.mood", "parameter": "low_mood"},
+    {"id": "stroke.ci.urine", "parameter": "urination_pain_burning"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "stroke.sched.first_month",
+      "phases": ["stroke.ph.first_month"],
+      "every_hours": 72,
+      "questions": ["stroke.ci.new_symptoms", "stroke.ci.balance", "stroke.ci.falls", "stroke.ci.swallowing", "stroke.ci.skin", "stroke.ci.bp", "stroke.ci.mood", "stroke.ci.urine"],
+      "include_medication_check": true,
+      "remind_items": ["stroke.med.prevention", "stroke.home_safety"]
+    },
+    {
+      "id": "stroke.sched.later",
+      "phases": ["stroke.ph.months_1_6"],
+      "every_hours": 168,
+      "questions": ["stroke.ci.new_symptoms", "stroke.ci.falls", "stroke.ci.bp", "stroke.ci.mood"],
+      "include_medication_check": true,
+      "remind_items": ["stroke.med.prevention", "stroke.stay_active"]
+    }
+  ],
+
+  "agent_instructions": [
+    "The patient may have speech or understanding problems, and a carer often answers. Speak slowly in short sentences, ask yes-or-no questions, and allow time to answer.",
+    "Always ask whether a symptom is new. Symptoms left over from the first stroke are expected; new or sudden ones are an emergency.",
+    "Never suggest stopping or changing a blood thinner or blood pressure medicine."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.114, doc.116, doc.117 and doc.110", "author": "Claude Code"}]
+  }
+}

@@ -1,0 +1,1083 @@
+{
+  "schema_version": "1.1",
+  "id": "caesarean-section",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "caesarean-section",
+    "name": "Recovery after caesarean section",
+    "aliases": [
+      "C-section",
+      "caesarean",
+      "cesarean",
+      "LSCS",
+      "operation delivery",
+      "सिजेरियन",
+      "ऑपरेशन से डिलीवरी"
+    ],
+    "category": "obstetric",
+    "codes": [
+      {
+        "system": "icd10",
+        "code": "O82",
+        "display": "Delivery by caesarean section"
+      }
+    ],
+    "summary": "A caesarean section is an operation to deliver a baby through a cut in the tummy and womb. Most women recover over about 6 weeks. The wound heals on the outside in 1 to 2 weeks, but the inside takes longer.",
+    "population": {
+      "sex": [
+        "female"
+      ]
+    }
+  },
+  "default_language": "en",
+  "languages": [
+    "en",
+    "hi"
+  ],
+  "anchor": "procedure",
+  "duration_days": 42,
+  "variant_groups": [
+    {
+      "id": "cs.urgency",
+      "name": "Urgency",
+      "question": "Was this a planned or an emergency caesarean?",
+      "options": [
+        {
+          "id": "cs.urgency.planned",
+          "name": "Planned (elective)"
+        },
+        {
+          "id": "cs.urgency.emergency",
+          "name": "Emergency"
+        }
+      ]
+    },
+    {
+      "id": "cs.closure",
+      "name": "Skin closure",
+      "question": "How was the skin closed?",
+      "options": [
+        {
+          "id": "cs.closure.absorbable",
+          "name": "Dissolving stitches"
+        },
+        {
+          "id": "cs.closure.removable_sutures",
+          "name": "Stitches that need removing"
+        },
+        {
+          "id": "cs.closure.staples",
+          "name": "Staples"
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "cs.ms.sutures_removed",
+      "name": "Stitches or staples removed",
+      "description": "Removable stitches or staples taken out at the clinic.",
+      "typical": {
+        "start": {
+          "offset_days": 5
+        },
+        "end": {
+          "offset_days": 10
+        }
+      },
+      "confirmation": "clinician"
+    },
+    {
+      "id": "cs.ms.lochia_stopped",
+      "name": "Bleeding has stopped",
+      "description": "Vaginal bleeding after birth (lochia) has stopped.",
+      "typical": {
+        "start": {
+          "offset_days": 21
+        },
+        "end": {
+          "offset_days": 42
+        }
+      },
+      "confirmation": "patient_report"
+    },
+    {
+      "id": "cs.ms.cleared_6wk",
+      "name": "Cleared at the 6-week check",
+      "description": "Doctor has confirmed recovery at the postnatal check.",
+      "typical": {
+        "start": {
+          "offset_days": 42
+        },
+        "end": {
+          "offset_days": 49
+        }
+      },
+      "confirmation": "clinician"
+    }
+  ],
+  "phases": [
+    {
+      "id": "cs.ph.early",
+      "name": "First days at home",
+      "window": {
+        "end": {
+          "offset_days": 4
+        }
+      },
+      "risk": "high",
+      "summary": "The wound is sore and moving is slow. Bleeding is heaviest now and gets lighter over the days.",
+      "goals": [
+        "Walk a little every few hours",
+        "Keep pain under control so you can move",
+        "Rest when the baby sleeps"
+      ]
+    },
+    {
+      "id": "cs.ph.healing",
+      "name": "Wound healing",
+      "window": {
+        "start": {
+          "offset_days": 4
+        },
+        "end": {
+          "offset_days": 14
+        }
+      },
+      "risk": "moderate",
+      "summary": "The wound closes on the outside. Pain should get less each day.",
+      "goals": [
+        "Check the wound every day",
+        "Keep walking a little more each day"
+      ]
+    },
+    {
+      "id": "cs.ph.recovery",
+      "name": "Getting back to normal",
+      "window": {
+        "start": {
+          "offset_days": 14
+        }
+      },
+      "risk": "low",
+      "summary": "Most daily activities come back, but heavy work, exercise and driving wait until about 6 weeks.",
+      "goals": [
+        "Build up activity slowly",
+        "Go to your 6-week check"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "cs.wound.dry",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Keep the wound clean and dry. After a shower, pat it dry gently with a clean towel. Wear loose cotton clothes and high-waisted underwear that doesn't rub on the scar.",
+      "importance": "important",
+      "mention_proactively": true
+    },
+    {
+      "id": "cs.bath.shower",
+      "topic": "bathing_hygiene",
+      "directive": "do",
+      "active": {
+        "start": {
+          "offset_days": 2
+        }
+      },
+      "statement": "You can shower once your dressing has been removed, usually after 1 to 2 days. Let the water run over the wound. Don't scrub it or use scented soap on it.",
+      "importance": "important"
+    },
+    {
+      "id": "cs.bath.no_soak",
+      "topic": "bathing_hygiene",
+      "directive": "dont",
+      "active": {
+        "end": {
+          "milestone": "cs.ms.lochia_stopped"
+        }
+      },
+      "statement": "Don't sit in a bath tub, swim or soak the wound until it has fully healed and your bleeding has stopped.",
+      "rationale": "Soaking softens the healing wound and increases the risk of infection."
+    },
+    {
+      "id": "cs.lift.early",
+      "topic": "lifting",
+      "directive": "dont",
+      "active": {
+        "end": {
+          "milestone": "cs.ms.cleared_6wk"
+        }
+      },
+      "statement": "Don't lift anything heavier than your baby for 6 weeks. That includes buckets of water, full laundry baskets, gas cylinders and older children.",
+      "progression": "cs.lifting",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {
+          "document": "doc.042",
+          "pages": [
+            3
+          ],
+          "quote": "carrying anything heavier than your baby"
+        }
+      ]
+    },
+    {
+      "id": "cs.lift.after",
+      "topic": "lifting",
+      "directive": "caution",
+      "active": {
+        "start": {
+          "milestone": "cs.ms.cleared_6wk"
+        }
+      },
+      "statement": "After your 6-week check, you can slowly go back to lifting normal loads. Bend your knees and keep the load close to your body.",
+      "progression": "cs.lifting"
+    },
+    {
+      "id": "cs.walk.early",
+      "topic": "activity",
+      "directive": "do",
+      "phases": [
+        "cs.ph.early",
+        "cs.ph.healing"
+      ],
+      "statement": "Walk around the house for 5 to 10 minutes several times a day.",
+      "amount": {
+        "min": 5,
+        "max": 10,
+        "unit": "min",
+        "per": "session",
+        "spoken": "five to ten minutes at a time"
+      },
+      "rationale": "Walking keeps blood flowing in the legs and lowers the risk of clots.",
+      "progression": "cs.walking",
+      "importance": "important",
+      "mention_proactively": true
+    },
+    {
+      "id": "cs.walk.later",
+      "topic": "activity",
+      "directive": "do",
+      "phases": [
+        "cs.ph.recovery"
+      ],
+      "statement": "Build up to walks of 20 to 30 minutes outside.",
+      "amount": {
+        "min": 20,
+        "max": 30,
+        "unit": "min",
+        "per": "session"
+      },
+      "progression": "cs.walking"
+    },
+    {
+      "id": "cs.household",
+      "topic": "household_work",
+      "directive": "caution",
+      "active": {
+        "end": {
+          "offset_days": 42
+        }
+      },
+      "statement": "Light tasks like folding clothes or simple cooking are fine. Avoid sweeping, mopping, hand-washing clothes and anything that strains your tummy for 6 weeks.",
+      "examples": [
+        "Fine: folding clothes, light cooking, feeding the baby",
+        "Avoid: sweeping, mopping, washing clothes by hand, carrying water"
+      ]
+    },
+    {
+      "id": "cs.drive",
+      "topic": "driving",
+      "directive": "dont",
+      "active": {
+        "end": {
+          "offset_days": 42
+        }
+      },
+      "statement": "Don't drive a car or ride a two-wheeler until you can wear a seatbelt comfortably and brake hard without pain, usually about 6 weeks.",
+      "origin": "extracted",
+      "provenance": [
+        {
+          "document": "doc.044",
+          "pages": [
+            9
+          ],
+          "quote": "You may start driving when you feel comfortable, although you should check with your insurance company"
+        }
+      ],
+      "review_notes": [
+        "Source says drive when comfortable; this item says about 6 weeks. Decide which to use."
+      ]
+    },
+    {
+      "id": "cs.exercise",
+      "topic": "exercise_sports",
+      "directive": "dont",
+      "active": {
+        "end": {
+          "milestone": "cs.ms.cleared_6wk"
+        }
+      },
+      "statement": "No running, gym, yoga poses that strain the tummy, sit-ups or sports until your doctor clears you at the 6-week check. Gentle walking is fine."
+    },
+    {
+      "id": "cs.sex",
+      "topic": "sexual_activity",
+      "directive": "info",
+      "statement": "Wait until your bleeding has stopped and you feel comfortable, usually about 6 weeks. You can get pregnant again before your period returns, so ask about contraception at your check-up."
+    },
+    {
+      "id": "cs.diet",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Eat regular meals with fibre and protein to help healing and avoid constipation.",
+      "examples": [
+        "Dal, eggs, paneer or curd",
+        "Green vegetables",
+        "Fruit",
+        "Whole grains like roti or daliya"
+      ]
+    },
+    {
+      "id": "cs.hydration",
+      "topic": "hydration",
+      "directive": "do",
+      "statement": "Drink enough water that your urine stays pale yellow, about 8 to 10 glasses a day, and more if you are breastfeeding.",
+      "amount": {
+        "min": 2,
+        "max": 2.5,
+        "unit": "L",
+        "per": "day",
+        "spoken": "about eight to ten glasses a day"
+      }
+    },
+    {
+      "id": "cs.cough_support",
+      "topic": "pain_management",
+      "directive": "do",
+      "statement": "Hold a pillow firmly against your wound when you cough, sneeze, laugh or get out of bed."
+    },
+    {
+      "id": "cs.bowel",
+      "topic": "bowel_bladder",
+      "directive": "do",
+      "statement": "Don't strain on the toilet. If you are constipated for more than 3 days, tell us."
+    },
+    {
+      "id": "cs.bf.position",
+      "topic": "breastfeeding_newborn",
+      "directive": "info",
+      "applies_when": {
+        "breastfeeding": true
+      },
+      "statement": "Feeding lying on your side, or with the baby tucked under your arm, keeps pressure off your wound."
+    },
+    {
+      "id": "cs.mood",
+      "topic": "mental_wellbeing",
+      "directive": "info",
+      "statement": "Feeling tearful or low in the first two weeks is common. If it lasts longer than two weeks, or you feel you can't cope, tell us. Help is available.",
+      "mention_proactively": true
+    }
+  ],
+  "medication_rules": [
+    {
+      "id": "cs.med.pain",
+      "directive": "do",
+      "drug_classes": [
+        "paracetamol",
+        "nsaid"
+      ],
+      "statement": "Take your pain medicine regularly as prescribed for the first few days, so you can walk and care for your baby.",
+      "importance": "routine"
+    },
+    {
+      "id": "cs.med.anticoag",
+      "directive": "do",
+      "drug_classes": [
+        "anticoagulant"
+      ],
+      "statement": "If you were given blood-thinning injections, take every dose until the course is finished.",
+      "rationale": "They prevent dangerous blood clots, which are more likely after a caesarean.",
+      "importance": "critical"
+    },
+    {
+      "id": "cs.med.bf_check",
+      "directive": "caution",
+      "applies_when": {
+        "breastfeeding": true
+      },
+      "statement": "Ask your doctor or pharmacist before taking any new medicine while breastfeeding."
+    }
+  ],
+  "symptom_rules": [
+    {
+      "id": "cs.rf.heavy_bleeding",
+      "name": "Postpartum haemorrhage",
+      "tier": "emergency",
+      "criteria": {
+        "any_of": [
+          {
+            "parameter": "vaginal_bleeding_pads_per_hour",
+            "op": "gte",
+            "value": 1,
+            "unit": "{pads}/h",
+            "sustained_hours": 2
+          },
+          {
+            "parameter": "passing_large_clots",
+            "op": "present"
+          }
+        ]
+      },
+      "description": "Soaking through a full pad every hour for two hours, or passing clots bigger than a lemon.",
+      "lay_phrases": [
+        {
+          "language": "en",
+          "phrases": [
+            "bleeding a lot",
+            "pad is full every hour",
+            "big clots"
+          ]
+        },
+        {
+          "language": "hi",
+          "phrases": [
+            "बहुत ज़्यादा खून",
+            "बड़े थक्के"
+          ]
+        }
+      ],
+      "clarifying_questions": [
+        {
+          "ask": "How many full pads have you used in the last two hours?",
+          "parameter": "vaginal_bleeding_pads_per_hour"
+        }
+      ],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": "Heavy bleeding after delivery is an emergency. Please call an ambulance now, or have someone take you to the nearest hospital emergency immediately. Lie down while you wait. Your care team is being informed."
+      }
+    },
+    {
+      "id": "cs.rf.clot",
+      "name": "Suspected DVT or pulmonary embolism",
+      "tier": "emergency",
+      "criteria": {
+        "any_of": [
+          {
+            "parameter": "calf_pain_or_swelling",
+            "op": "present"
+          },
+          {
+            "parameter": "chest_pain",
+            "op": "present"
+          },
+          {
+            "parameter": "breathing_difficulty",
+            "op": "present"
+          }
+        ]
+      },
+      "description": "A painful, swollen leg, chest pain, or sudden breathlessness.",
+      "lay_phrases": [
+        {
+          "language": "en",
+          "phrases": [
+            "leg is swollen and hurts",
+            "chest hurts",
+            "can't catch my breath"
+          ]
+        },
+        {
+          "language": "hi",
+          "phrases": [
+            "पैर में सूजन और दर्द",
+            "सीने में दर्द",
+            "सांस फूलना"
+          ]
+        }
+      ],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": "These can be signs of a blood clot, which is an emergency. Please call an ambulance or go to the nearest hospital emergency right now. Your care team is being informed."
+      }
+    },
+    {
+      "id": "cs.rf.preeclampsia",
+      "name": "Postpartum pre-eclampsia",
+      "tier": "emergency",
+      "criteria": {
+        "parameter": "severe_headache_or_vision_changes",
+        "op": "present"
+      },
+      "description": "A severe headache that won't go away, blurred vision or flashing lights.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": "A severe headache or changes in your vision after delivery need checking right away. Please go to the nearest hospital emergency now. Your care team is being informed."
+      }
+    },
+    {
+      "id": "cs.rf.self_harm",
+      "name": "Thoughts of self-harm or harming the baby",
+      "tier": "emergency",
+      "criteria": {
+        "parameter": "self_harm_thoughts",
+        "op": "present"
+      },
+      "description": "Thoughts of harming yourself or your baby.",
+      "action": {
+        "kind": "transfer_to_clinician",
+        "within_hours": 0,
+        "contact": "crisis_line",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "transfer_call": true,
+        "script": "Thank you for telling me. You are not alone, and this can get better with help. I'm connecting you to someone who can help right now. Please stay on the line."
+      }
+    },
+    {
+      "id": "cs.rf.wound_infection_systemic",
+      "name": "Wound infection with fever",
+      "tier": "urgent_visit",
+      "criteria": {
+        "all_of": [
+          {
+            "any_of": [
+              {
+                "parameter": "wound_redness_spreading",
+                "op": "present"
+              },
+              {
+                "parameter": "wound_discharge",
+                "op": "in",
+                "values": [
+                  "pus",
+                  "foul_smelling"
+                ]
+              }
+            ]
+          },
+          {
+            "parameter": "body_temperature",
+            "op": "gte",
+            "value": 38.0,
+            "unit": "Cel"
+          }
+        ]
+      },
+      "description": "Signs of wound infection (spreading redness, pus or a bad smell) together with a fever of 38 °C (100.4 °F) or more.",
+      "action": {
+        "kind": "visit_clinic",
+        "within_hours": 6,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Your wound may be infected and you have a fever. Please get your wound seen at the hospital today, within the next few hours."
+      }
+    },
+    {
+      "id": "cs.rf.wound_open",
+      "name": "Wound dehiscence",
+      "tier": "urgent_visit",
+      "criteria": {
+        "parameter": "wound_opening",
+        "op": "present"
+      },
+      "description": "Part of the wound has opened up.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 2,
+        "contact": "nearest_emergency_department",
+        "notify_care_team": true,
+        "script": "Your wound needs to be checked soon. Cover it with a clean cloth and go to the hospital within the next two hours."
+      }
+    },
+    {
+      "id": "cs.rf.wound_infection_local",
+      "name": "Possible wound infection",
+      "tier": "contact_doctor",
+      "criteria": {
+        "any_of": [
+          {
+            "parameter": "wound_redness_spreading",
+            "op": "present"
+          },
+          {
+            "parameter": "wound_discharge",
+            "op": "in",
+            "values": [
+              "pus",
+              "foul_smelling"
+            ]
+          }
+        ]
+      },
+      "description": "Spreading redness, pus or a bad smell from the wound, without fever.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 24,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "This could be an early wound infection. Please call your care team today so they can check it."
+      },
+      "worsens_to": [
+        "cs.rf.wound_infection_systemic"
+      ]
+    },
+    {
+      "id": "cs.rf.fever",
+      "name": "Postpartum fever",
+      "tier": "contact_doctor",
+      "criteria": {
+        "parameter": "body_temperature",
+        "op": "gte",
+        "value": 38.0,
+        "unit": "Cel"
+      },
+      "description": "A temperature of 38 °C (100.4 °F) or more.",
+      "clarifying_questions": [
+        {
+          "ask": "Did you check with a thermometer? What did it show?",
+          "parameter": "body_temperature"
+        }
+      ],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 6,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "A fever after a caesarean needs checking. Please call your care team within the next few hours."
+      },
+      "worsens_to": [
+        "cs.rf.wound_infection_systemic"
+      ]
+    },
+    {
+      "id": "cs.rf.mastitis",
+      "name": "Possible mastitis",
+      "tier": "contact_doctor",
+      "applies_when": {
+        "breastfeeding": true
+      },
+      "criteria": {
+        "all_of": [
+          {
+            "parameter": "breast_red_painful_area",
+            "op": "present"
+          },
+          {
+            "parameter": "body_temperature",
+            "op": "gte",
+            "value": 38.0,
+            "unit": "Cel"
+          }
+        ]
+      },
+      "description": "A red, painful area on the breast together with fever.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "script": "This may be a breast infection. Keep feeding from that side and call your care team today."
+      }
+    },
+    {
+      "id": "cs.rf.pain_worsening",
+      "name": "Worsening wound pain",
+      "tier": "contact_doctor",
+      "active": {
+        "start": {
+          "offset_days": 3
+        }
+      },
+      "criteria": {
+        "any_of": [
+          {
+            "parameter": "incision_pain_score",
+            "op": "gte",
+            "value": 7
+          },
+          {
+            "parameter": "incision_pain_score",
+            "op": "rising",
+            "over_hours": 48
+          }
+        ]
+      },
+      "description": "Wound pain that is severe, or getting worse instead of better after the first few days.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 24,
+        "contact": "care_team",
+        "script": "Wound pain should be getting better by now. Please call your care team today so they can check you."
+      }
+    },
+    {
+      "id": "cs.exp.lochia",
+      "name": "Normal lochia",
+      "tier": "expected",
+      "criteria": {
+        "parameter": "vaginal_bleeding_pads_per_hour",
+        "op": "lt",
+        "value": 1,
+        "unit": "{pads}/h"
+      },
+      "description": "Bleeding like a period that slowly gets lighter and changes from red to brown to yellowish over up to 6 weeks.",
+      "action": {
+        "kind": "reassure",
+        "script": "Bleeding like a period that slowly gets lighter is normal after delivery. It can last up to six weeks."
+      },
+      "self_care": [
+        "Use sanitary pads, not tampons or menstrual cups",
+        "Change pads every 4 hours"
+      ],
+      "worsens_to": [
+        "cs.rf.heavy_bleeding"
+      ]
+    },
+    {
+      "id": "cs.exp.wound_pain",
+      "name": "Expected incision pain",
+      "tier": "expected",
+      "phases": [
+        "cs.ph.early",
+        "cs.ph.healing"
+      ],
+      "criteria": {
+        "parameter": "incision_pain_score",
+        "op": "lte",
+        "value": 5
+      },
+      "description": "Soreness around the wound that slowly gets better each day.",
+      "action": {
+        "kind": "reassure",
+        "script": "Some soreness around the wound is normal and should ease a little every day."
+      },
+      "self_care": [
+        "Take your pain medicine as prescribed",
+        "Support the wound with a pillow when you cough or get up"
+      ],
+      "worsens_to": [
+        "cs.rf.pain_worsening"
+      ]
+    },
+    {
+      "id": "cs.exp.numbness",
+      "name": "Scar numbness",
+      "tier": "expected",
+      "criteria": {
+        "parameter": "scar_numbness",
+        "op": "present"
+      },
+      "description": "Numb or tingly skin around the scar.",
+      "action": {
+        "kind": "reassure",
+        "script": "Numbness around the scar is common. It usually improves over several months."
+      }
+    }
+  ],
+  "home_procedures": [
+    {
+      "id": "cs.proc.wound_check",
+      "name": "Daily wound check",
+      "purpose": "Spots infection early.",
+      "performed_by": "self",
+      "phases": [
+        "cs.ph.early",
+        "cs.ph.healing"
+      ],
+      "frequency": {
+        "every_hours": 24
+      },
+      "steps": [
+        "Wash your hands.",
+        "Look at the whole wound in good light. Use a mirror or ask a family member.",
+        "Check for redness that is spreading, swelling, anything leaking, a bad smell, or any part opening."
+      ],
+      "supplies": [
+        "Mirror"
+      ],
+      "stop_and_call_if": [
+        "cs.rf.wound_infection_local",
+        "cs.rf.wound_infection_systemic",
+        "cs.rf.wound_open"
+      ]
+    }
+  ],
+  "care_schedule": [
+    {
+      "id": "cs.evt.wound_review",
+      "type": "wound_review",
+      "name": "Wound check",
+      "due": {
+        "start": {
+          "offset_days": 5
+        },
+        "end": {
+          "offset_days": 7
+        }
+      },
+      "location": "clinic",
+      "performed_by": "clinic_nurse",
+      "purpose": "A nurse checks that the wound is healing well."
+    },
+    {
+      "id": "cs.evt.suture_removal",
+      "type": "suture_removal",
+      "name": "Stitch or staple removal",
+      "applies_when": {
+        "variants_any": [
+          "cs.closure.removable_sutures",
+          "cs.closure.staples"
+        ]
+      },
+      "due": {
+        "start": {
+          "offset_days": 7
+        },
+        "end": {
+          "offset_days": 10
+        }
+      },
+      "location": "clinic",
+      "performed_by": "clinic_nurse",
+      "purpose": "Your stitches or staples need to be taken out.",
+      "completes_milestone": "cs.ms.sutures_removed"
+    },
+    {
+      "id": "cs.evt.six_week",
+      "type": "follow_up_visit",
+      "name": "6-week postnatal check",
+      "due": {
+        "start": {
+          "offset_days": 42
+        },
+        "end": {
+          "offset_days": 49
+        }
+      },
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "Checks your recovery, wound, mood and blood pressure, and discusses contraception.",
+      "preparation": [
+        "Bring your discharge summary",
+        "Write down any questions about exercise, driving or contraception"
+      ],
+      "remind_before_hours": [
+        72,
+        24
+      ],
+      "completes_milestone": "cs.ms.cleared_6wk"
+    }
+  ],
+  "check_in_questions": [
+    {
+      "id": "cs.ci.bleeding",
+      "parameter": "vaginal_bleeding_pads_per_hour"
+    },
+    {
+      "id": "cs.ci.clots",
+      "parameter": "passing_large_clots"
+    },
+    {
+      "id": "cs.ci.temp",
+      "parameter": "body_temperature"
+    },
+    {
+      "id": "cs.ci.pain",
+      "parameter": "incision_pain_score"
+    },
+    {
+      "id": "cs.ci.redness",
+      "parameter": "wound_redness_spreading"
+    },
+    {
+      "id": "cs.ci.discharge",
+      "parameter": "wound_discharge"
+    },
+    {
+      "id": "cs.ci.calf",
+      "parameter": "calf_pain_or_swelling"
+    },
+    {
+      "id": "cs.ci.headache",
+      "parameter": "severe_headache_or_vision_changes"
+    },
+    {
+      "id": "cs.ci.breast",
+      "parameter": "breast_red_painful_area",
+      "applies_when": {
+        "breastfeeding": true
+      }
+    },
+    {
+      "id": "cs.ci.mood",
+      "parameter": "self_harm_thoughts"
+    }
+  ],
+  "check_in_schedules": [
+    {
+      "id": "cs.sched.early",
+      "phases": [
+        "cs.ph.early"
+      ],
+      "every_hours": 24,
+      "questions": [
+        "cs.ci.bleeding",
+        "cs.ci.clots",
+        "cs.ci.temp",
+        "cs.ci.pain",
+        "cs.ci.calf",
+        "cs.ci.headache"
+      ],
+      "remind_items": [
+        "cs.walk.early",
+        "cs.lift.early",
+        "cs.med.anticoag"
+      ]
+    },
+    {
+      "id": "cs.sched.healing",
+      "phases": [
+        "cs.ph.healing"
+      ],
+      "every_hours": 48,
+      "questions": [
+        "cs.ci.bleeding",
+        "cs.ci.temp",
+        "cs.ci.pain",
+        "cs.ci.redness",
+        "cs.ci.discharge",
+        "cs.ci.calf",
+        "cs.ci.breast",
+        "cs.ci.mood"
+      ],
+      "remind_items": [
+        "cs.wound.dry",
+        "cs.lift.early"
+      ]
+    },
+    {
+      "id": "cs.sched.recovery",
+      "phases": [
+        "cs.ph.recovery"
+      ],
+      "every_hours": 168,
+      "questions": [
+        "cs.ci.bleeding",
+        "cs.ci.pain",
+        "cs.ci.mood"
+      ],
+      "remind_items": [
+        "cs.lift.early",
+        "cs.drive"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "id": "cs.faq.water_myth",
+      "kind": "myth",
+      "questions": [
+        {
+          "language": "en",
+          "phrases": [
+            "Should I avoid drinking water after the operation?",
+            "Will water make my tummy bigger?"
+          ]
+        },
+        {
+          "language": "hi",
+          "phrases": [
+            "क्या ऑपरेशन के बाद पानी कम पीना चाहिए?"
+          ]
+        }
+      ],
+      "answer": "No, please don't cut down on water. Drinking enough helps you heal, prevents constipation and helps with breastfeeding.",
+      "refs": [
+        "cs.hydration"
+      ]
+    },
+    {
+      "id": "cs.faq.stairs",
+      "questions": [
+        {
+          "language": "en",
+          "phrases": [
+            "Can I climb stairs?"
+          ]
+        }
+      ],
+      "answer": "Yes, you can use stairs from the start. Go slowly, hold the rail, and don't carry anything heavy while you climb.",
+      "refs": [
+        "cs.walk.early",
+        "cs.lift.early"
+      ]
+    },
+    {
+      "id": "cs.faq.bath",
+      "questions": [
+        {
+          "language": "en",
+          "phrases": [
+            "Can I take a bath?",
+            "Can water touch the stitches?"
+          ]
+        },
+        {
+          "language": "hi",
+          "phrases": [
+            "क्या मैं नहा सकती हूँ?"
+          ]
+        }
+      ],
+      "answer": "You can shower once the dressing is off, letting water run over the wound and patting it dry. Don't sit in a tub or swim until the wound has healed and the bleeding has stopped.",
+      "refs": [
+        "cs.bath.shower",
+        "cs.bath.no_soak",
+        "cs.wound.dry"
+      ]
+    }
+  ],
+  "agent_instructions": [
+    "Treat any report of heavy bleeding, chest pain, breathlessness, a swollen painful leg or thoughts of self-harm as an emergency, even if the patient plays it down.",
+    "Do not give advice about the baby's health. For any question about the baby, direct the patient to their paediatrician.",
+    "Many patients hold traditional beliefs about postnatal care. Correct only what conflicts with this plan, and do it respectfully."
+  ],
+  "governance": {
+    "authors": [
+      {
+        "name": "UNREVIEWED EXAMPLE",
+        "role": "Schema example only. Not clinical advice."
+      }
+    ],
+    "changelog": [
+      {
+        "version": 1,
+        "date": "2026-11-29",
+        "summary": "Example plan to exercise the schema",
+        "author": "Claude Code"
+      }
+    ]
+  },
+  "source_documents": [
+    "doc.042",
+    "doc.044"
+  ]
+}

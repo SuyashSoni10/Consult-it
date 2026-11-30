@@ -1,0 +1,20 @@
+{% if escalations %}
+<table>
+  <tr><th>When</th><th>Patient</th><th>Alert</th><th>Status</th><th></th></tr>
+  {% for e in escalations %}
+  <tr>
+    <td class="small">{{ e.created_at | local }}</td>
+    <td><a href="/patients/{{ e.patient_code }}">{{ e.patient_name }}</a><div class="small muted">{{ e.patient_code }}</div></td>
+    <td><span class="tier tier-{{ e.tier }}">{{ e.tier | replace('_', ' ') }}</span> {{ e.name }}
+      <div class="small muted">{{ e.rule_id }} · {{ e.detected_by | replace('_', ' ') }}{% if e.call_id %} · <a href="/calls/{{ e.call_id }}">transcript</a>{% endif %}</div></td>
+    <td><span class="pill">{{ e.status }}</span></td>
+    <td>{% if e.status != 'resolved' %}
+      <form class="inline" method="post" action="/escalations/{{ e.id }}">
+        <input type="hidden" name="back" value="{{ back }}">
+        {% if e.status == 'open' %}<button name="action" value="acknowledge">Acknowledge</button>{% endif %}
+        <button name="action" value="resolve">Resolve</button>
+      </form>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<div class="empty">No open alerts.</div>{% endif %}

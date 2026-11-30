@@ -1,0 +1,665 @@
+{
+  "schema_version": "1.1",
+  "id": "knee-replacement",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "knee-replacement",
+    "name": "Recovery after knee replacement",
+    "aliases": ["knee replacement", "total knee replacement", "partial knee replacement", "TKR", "knee arthroplasty", "घुटने का प्रत्यारोपण", "नी रिप्लेसमेंट"],
+    "category": "surgical",
+    "codes": [{"system": "icd10", "code": "Z96.65", "display": "Presence of artificial knee joint"}],
+    "summary": {
+      "text": "Some or all of the knee joint has been replaced with an artificial joint. Pain, swelling and tiredness are common for several weeks. Regular exercise is essential to get the knee straightening and bending well, and rehabilitation builds up over five to six months.",
+      "spoken": "Part or all of your knee has been replaced. Pain, swelling and tiredness are common for several weeks. Doing your exercises every day is the most important thing for getting your knee to bend and straighten well."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "procedure",
+  "duration_days": 180,
+  "source_documents": ["doc.004", "doc.006", "doc.009"],
+
+  "variant_groups": [
+    {
+      "id": "knee.type",
+      "name": "Type of knee replacement",
+      "question": "Did you have a total knee replacement, a partial one, or a redo of an earlier knee replacement?",
+      "options": [
+        {"id": "knee.type.total", "name": "Total knee replacement"},
+        {"id": "knee.type.partial", "name": "Partial knee replacement"},
+        {"id": "knee.type.revision", "name": "Revision (redo) knee replacement"}
+      ]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "knee.ph.early",
+      "name": "First 2 weeks",
+      "window": {"end": {"offset_days": 14}},
+      "risk": "high",
+      "summary": "Home on crutches. Early-stage exercises several times a day, short walks often, leg raised to control swelling, and regular pain relief.",
+      "goals": ["Early-stage exercises", "Knee straightening fully", "Short walks often"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.009", "pages": [25], "quote": "We would expect you stay on the early stage exercises for around 2 weeks, at which stage you will most likely be ready to progress to the mid stage exercises"}]
+    },
+    {
+      "id": "knee.ph.mid",
+      "name": "Weeks 2 to 6",
+      "window": {"start": {"offset_days": 14}, "end": {"offset_days": 42}},
+      "risk": "moderate",
+      "summary": "Outpatient physiotherapy and mid-stage exercises once a day. Many people walk indoors without crutches and do light housework.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.009", "pages": [39], "quote": "Mid stage knee replacement exercises – 2-6 weeks"}]
+    },
+    {
+      "id": "knee.ph.late",
+      "name": "After 6 weeks",
+      "window": {"start": {"offset_days": 42}},
+      "risk": "low",
+      "summary": "Follow-up clinic at about 6 weeks. Driving, work and longer walks return. Late-stage exercises with the physiotherapist; rehab continues to five or six months.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.009", "pages": [38], "quote": "Rehabilitation following your knee surgery should be built up cautiously and gradually over a five to six month period."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "knee.expect.early",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "phases": ["knee.ph.early", "knee.ph.mid"],
+      "statement": "Most people have significant pain after a knee replacement, which improves over time; some discomfort can last for months. Swelling of the knee or the whole leg is normal, can get worse as you do more, and can last several weeks. Bruising may spread down the leg to the ankle and stay for a couple of weeks. Tiredness is common for 6 to 12 weeks, and a smaller appetite at first is normal.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [32], "quote": "Most patients experience significant pain after knee replacement surgery and this does improve over time."},
+        {"document": "doc.009", "pages": [34], "quote": "Swelling, either around the knee, or throughout the whole leg, is normal. It can worsen once you return home, as you start to do more."},
+        {"document": "doc.009", "pages": [32], "quote": "It is common to experience significant tiredness and fatigue for around six to twelve weeks afterwards."}
+      ]
+    },
+    {
+      "id": "knee.helper",
+      "topic": "recovery_tips",
+      "directive": "do",
+      "phases": ["knee.ph.early"],
+      "statement": "Have someone to help at home for the first 1 or 2 weeks with washing, the toilet, cooking, shopping and getting to appointments. If you have no one, ask your surgeon about a trained caregiver.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.004", "pages": [2], "quote": "If you do not have a caregiver to help you at home for the first 1 or 2 weeks, ask your surgeon about having a trained caregiver come to your home."}]
+    },
+    {
+      "id": "knee.exercises",
+      "topic": "exercise_sports",
+      "directive": "do",
+      "statement": "Do your physiotherapy exercises every day: the early-stage ones for about the first 2 weeks, then the mid-stage ones once a day. Some discomfort is fine as long as you're not in more pain the next day. Aim for mild pain at most; after 3 weeks, if an exercise is painful, stop it and ask your physiotherapist.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [38], "quote": "In the early days after surgery, some of the exercises may cause some discomfort, this is acceptable as long as you are not in more pain the next day."},
+        {"document": "doc.009", "pages": [38], "quote": "once you are more than three weeks post-op, if any exercise is painful, you must stop it and further advice must be sought from your local physiotherapist"},
+        {"document": "doc.009", "pages": [39], "quote": "You should practise these once a day."}
+      ]
+    },
+    {
+      "id": "knee.straighten",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "Keep the knee straight when resting: put a pillow under your heel or ankle, never under the knee. A knee hang helps: a rolled towel under the heel, letting the knee straighten fully for 5 minutes, two or three times a day.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.004", "pages": [3], "quote": "When lying in bed, keep a pillow under your heel or ankle, not your knee. It is important to keep your knee straight."},
+        {"document": "doc.006", "pages": [2], "quote": "do not sleep with a pillow under your knee (you do not need to sleep in a special position after the operation)"},
+        {"document": "doc.009", "pages": [41], "quote": "Place a rolled up towel under your heel and let your leg relax."}
+      ]
+    },
+    {
+      "id": "knee.precautions",
+      "topic": "movement_precautions",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "For the first 6 weeks: don't sit with your legs crossed, avoid twisting your knee, bending down and reaching up, and don't twist or pivot when using a walker. Don't climb ladders or step stools.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.006", "pages": [2], "quote": "not sit with your legs crossed for the first 6 weeks"},
+        {"document": "doc.006", "pages": [2], "quote": "avoid twisting your knee, bending down and reaching up as much as possible"},
+        {"document": "doc.004", "pages": [3], "quote": "Do not twist or pivot your body when you are using a walker. Do not climb up on a ladder or stepstool."}
+      ]
+    },
+    {
+      "id": "knee.revision_precautions",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "applies_when": {"variants_any": ["knee.type.revision"]},
+      "statement": "After a revision knee replacement, follow any movement precautions your surgeon or physiotherapist gave you; they are written in your operation notes.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.009", "pages": [25], "quote": "If you are undergoing a revision knee replacement then you may be asked to follow some precautions."}]
+    },
+    {
+      "id": "knee.kneeling",
+      "topic": "movement_precautions",
+      "directive": "caution",
+      "statement": "Don't kneel on the new knee until your doctor says you can, usually after a few months. Kneeling won't harm the new joint, but many people find it uncomfortable; use a cushion or knee pad.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.006", "pages": [2], "quote": "do not kneel on your new knee until your doctor says you can"},
+        {"document": "doc.009", "pages": [45], "quote": "Kneeling is not advisable for several months following your operation, after which, you may kneel down as you feel able."}
+      ],
+      "review_notes": ["doc.009 p51 says there is no kneeling restriction, while p45 and doc.006 advise waiting. The cautious version is used."]
+    },
+    {
+      "id": "knee.weight_bearing",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "Put as much weight on the leg as your surgeon or physiotherapist told you; for most people that is full weight straight away. Use crutches at first, move down to one crutch and then a stick as you gain confidence, and try walking without an aid from about 6 weeks if you're ready. If you limp without the aid, keep using it.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [25], "quote": "unless your surgeon has requested otherwise, you are allowed to put all of your body weight though your operated leg"},
+        {"document": "doc.004", "pages": [3], "quote": "It is important not to start bearing weight until your surgeon or physical therapist tells you it is safe to."},
+        {"document": "doc.006", "pages": [2], "quote": "go down to one crutch then a walking stick when you feel confident try walking without an aid after about 6 weeks if you feel ready"}
+      ],
+      "review_notes": ["doc.004 says not to bear weight until told; doc.009 allows full weight by default. Confirm the hospital default."]
+    },
+    {
+      "id": "knee.walking",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Take short walks often; it helps prevent blood clots. Don't sit for more than 45 minutes at a time, and don't stand for long periods, which makes the ankles swell. Later, aim to walk at least half an hour three times a week at a moderate pace.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [34], "quote": "You can reduce the risk of developing a clot by taking short walks frequently, as your pain allows."},
+        {"document": "doc.004", "pages": [2], "quote": "Try not to sit for more than 45 minutes at a time."},
+        {"document": "doc.006", "pages": [2], "quote": "do not stand for long periods of time as this could cause swelling in your ankles"},
+        {"document": "doc.009", "pages": [45], "quote": "You should be aiming to walk for at least half an hour, three times a week, at a moderate to brisk pace."}
+      ]
+    },
+    {
+      "id": "knee.swelling",
+      "topic": "pain_management",
+      "directive": "do",
+      "statement": "To control swelling, keep your leg raised whenever you sit, and lie down with it raised during the day. Ice the knee for 30 minutes before and after exercise, wrapped so it doesn't touch the skin.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.006", "pages": [2], "quote": "keep your leg raised as much as possible to reduce swelling"},
+        {"document": "doc.004", "pages": [3], "quote": "Ice your knee 30 minutes before and 30 minutes after activity or exercises. Icing will decrease swelling."}
+      ],
+      "review_notes": ["'Wrapped so it doesn't touch the skin' is not in the knee sources (it is in the hip booklet)."]
+    },
+    {
+      "id": "knee.stairs",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "On stairs, hold the rail with one hand and both walking aids in the other. Going up: good leg first, then the operated leg, then the aids. Going down: aids first, then the operated leg, then the good leg.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.009", "pages": [25], "quote": "The good leg goes up first. • The operated leg goes up second. • The walking aid goes up last."}]
+    },
+    {
+      "id": "knee.home_safety",
+      "topic": "movement_precautions",
+      "directive": "do",
+      "statement": "Prevent falls: remove loose rugs and wires, use good lighting, and use a non-slip mat and rails in the shower and by the toilet. Don't carry things while walking; use a bag on your walker. Wear well-fitting shoes with non-slip soles, not high heels or slippers. Don't kneel down to pick things up.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.004", "pages": [2], "quote": "Remove loose wires or cords from areas you walk through to get from one room to another. Remove loose throw rugs."},
+        {"document": "doc.004", "pages": [2], "quote": "Wear shoes that fit well and have nonskid soles. Do not wear high heels or slippers while you are recovering from surgery."},
+        {"document": "doc.004", "pages": [3], "quote": "Do not kneel down to pick up anything."}
+      ]
+    },
+    {
+      "id": "knee.chairs",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "statement": "Use a firm chair with armrests that isn't too low. To stand, move to the edge of the seat, hold both walking aids in one hand and push up from the chair with the other. Set up a bed and toilet on the floor you spend most time on.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [24], "quote": "It is helpful to use a chair that has armrests and is not too low"},
+        {"document": "doc.009", "pages": [24], "quote": "Place both of your walking aids in one hand, with your other hand, push up on the edge of the chair or bed and stand up"},
+        {"document": "doc.004", "pages": [2], "quote": "Set up your home so that you do not have to climb steps."}
+      ]
+    },
+    {
+      "id": "knee.lifting",
+      "topic": "lifting",
+      "directive": "dont",
+      "active": {"end": {"offset_days": 90}},
+      "statement": "Don't carry anything heavier than about 2 to 4.5 kg. For the first 3 months, avoid household jobs that involve lifting or moving heavy things, like vacuuming or carrying shopping.",
+      "amount": {"max": 4.5, "unit": "kg", "spoken": "two to four and a half kilos"},
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.004", "pages": [3], "quote": "Do not carry anything over 5 to 10 pounds (2.25"},
+        {"document": "doc.006", "pages": [2], "quote": "do not do household tasks that involve lifting or moving anything heavy for the first 3 months, like vacuuming or carrying shopping"}
+      ]
+    },
+    {
+      "id": "knee.housework",
+      "topic": "household_work",
+      "directive": "caution",
+      "statement": "Light housework is usually possible from about 4 to 6 weeks, once you can manage your early exercises and your pain is controlled. Light gardening from about 6 weeks; avoid stamping down on a spade with the operated leg for 8 to 12 weeks.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [51], "quote": "Avoid stamping through your operated leg when digging for 8-12 weeks"}
+      ],
+      "review_notes": ["The weeks come from doc.009's milestone table, where the columns are interleaved in the PDF text; check them against the printed booklet."]
+    },
+    {
+      "id": "knee.washing",
+      "topic": "bathing_hygiene",
+      "directive": "caution",
+      "statement": "At first, it's safest to wash sitting at the basin. You can shower with the waterproof dressing on, usually from 5 to 6 days if your surgeon agrees; use a shower chair, non-slip mat or grab rail, and have someone in the house. Let water run over the wound without scrubbing, pat dry, and don't use soap or lotion around the dressing. Don't soak in a bath, hot tub or pool.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [34], "quote": "Initially, the safest method of washing after your knee replacement is to sit in front of the washbasin."},
+        {"document": "doc.004", "pages": [3], "quote": "You may shower 5 to 6 days after surgery, as long as your surgeon says you can."},
+        {"document": "doc.009", "pages": [36], "quote": "Do not remove the dressing to shower – it is water resistant"},
+        {"document": "doc.004", "pages": [3], "quote": "Do not soak in a bathtub, hot tub, or swimming pool."}
+      ]
+    },
+    {
+      "id": "knee.dressing",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Keep the dressing clean and dry and don't change the large dressing until the date you were given, usually 10 to 14 days after surgery, unless it peels off or water gets under it. If you must change it, wash your hands first, don't touch the wound, and don't put creams on it or pull on stitches.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [36], "quote": "Do not change or remove the large surgical dressing until the date specified by the nursing staff in your discharge summary. This is usually ten to fourteen days after surgery."},
+        {"document": "doc.009", "pages": [36], "quote": "If the dressing starts to peel off or water gets underneath, you will need to change it."},
+        {"document": "doc.009", "pages": [36], "quote": "Do not wash the wound or put anything on it such as creams or ointments"}
+      ]
+    },
+    {
+      "id": "knee.stockings",
+      "topic": "devices_equipment",
+      "directive": "do",
+      "active": {"end": {"offset_days": 42}},
+      "statement": "If you were given compression stockings, wear them all the time, taking them off only to wash them, usually for at least 6 weeks. If swelling makes them too tight, take them off, raise your leg, and put them back on when the swelling goes down.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.006", "pages": [2], "quote": "make sure you wear your compression stockings at all times and only take them off to wash them – most people have to wear them for at least 6 weeks"},
+        {"document": "doc.009", "pages": [34], "quote": "If this happens to you, remove the stockings and elevate your leg. Once the swelling subsides, you can put the stockings back on."}
+      ]
+    },
+    {
+      "id": "knee.diet",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Eat a balanced diet with plenty of protein and fibre for bone and muscle healing. High-fibre foods like whole grains, fruit and vegetables help prevent constipation from painkillers.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [32], "quote": "For good bone and muscle healing after your surgery, it important to eat a balanced and healthy diet including a good amount of protein and fibre."},
+        {"document": "doc.009", "pages": [32], "quote": "To avoid constipation, eat a high fibre diet such as whole grain foods"}
+      ]
+    },
+    {
+      "id": "knee.hydration",
+      "topic": "hydration",
+      "directive": "do",
+      "statement": "Drink 1.5 to 2 litres of water a day unless you've been told otherwise.",
+      "amount": {"min": 1.5, "max": 2, "unit": "L", "per": "day", "spoken": "one and a half to two litres a day"},
+      "origin": "extracted",
+      "provenance": [{"document": "doc.009", "pages": [32], "quote": "Keep well hydrated by drinking 1.5-2 litres of water per day unless told otherwise"}]
+    },
+    {
+      "id": "knee.pain_relief",
+      "topic": "pain_management",
+      "directive": "do",
+      "statement": "Take your painkillers regularly as prescribed, and don't let pain build up; it's harder to control. Most take about 30 minutes to work, so take them about 30 minutes before exercise. If you miss a dose, don't double up. Naps are fine if sleep is difficult.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [33], "quote": "Pain is much harder to control if you let it build up so do take your pain relief regularly. Most painkillers take about 30 minutes to start working properly."},
+        {"document": "doc.004", "pages": [4], "quote": "taking pain medicine about 30 minutes before you increase your activity or do your physical therapy can help control pain"},
+        {"document": "doc.004", "pages": [4], "quote": "Do not double"}
+      ]
+    },
+    {
+      "id": "knee.driving",
+      "topic": "driving",
+      "directive": "dont",
+      "statement": "Wait at least 6 weeks before driving after a total knee replacement, or 3 weeks after a partial one, and check with your doctor. If it was your left knee and you drive an automatic and are off strong painkillers, it may be possible sooner. You must be able to do an emergency stop safely; practise the pedals in a parked car first. You can be a passenger straight away.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.006", "pages": [2], "quote": "wait at least 6 weeks to drive again if you've had a total knee replacement or 3 weeks if you've had a partial knee replacement"},
+        {"document": "doc.009", "pages": [51], "quote": "If it is your left knee and you have an automatic car and off any strong pain medication, it should be possible to start driving after 2 weeks."},
+        {"document": "doc.009", "pages": [51], "quote": "In a parked car, practice operating the pedals as if you were performing an emergency stop"}
+      ]
+    },
+    {
+      "id": "knee.work",
+      "topic": "work_school",
+      "directive": "info",
+      "statement": "Return to work when you feel ready, usually after about 6 to 12 weeks, depending on the type of work you do.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.006", "pages": [2], "quote": "return to work when you feel ready – this is usually after about 6 to 12 weeks but will depend on the type of work you do"}]
+    },
+    {
+      "id": "knee.travel",
+      "topic": "travel",
+      "directive": "caution",
+      "statement": "Flying soon after a knee replacement raises the risk of blood clots. Postpone flights under 6 hours for 1 month and flights over 6 hours for 3 months, and avoid long journeys. When travelling, bend and straighten your legs, feet and toes every 30 minutes.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [56], "quote": "Postpone or cancel flights over 6 hours for 3 months after your surgery • Postpone or cancel flights under 6 hours for 1 month after surgery"},
+        {"document": "doc.009", "pages": [56], "quote": "While seated, bend and straighten legs, feet, and toes every 30 minutes during the flight"}
+      ]
+    },
+    {
+      "id": "knee.sex",
+      "topic": "sexual_activity",
+      "directive": "caution",
+      "statement": "You may need to avoid sex for a while; your surgeon will tell you when it's fine to start again.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.004", "pages": [4], "quote": "You may need to avoid sexual activity for a while. Your surgeon will tell you when it is OK to start again."}]
+    },
+    {
+      "id": "knee.sports",
+      "topic": "exercise_sports",
+      "directive": "caution",
+      "phases": ["knee.ph.late"],
+      "statement": "Low-impact activities like walking, cycling, swimming, golf and bowls are best for the new knee. Avoid impact exercise like jogging, contact sports and downhill skiing, and check with your surgeon before any high-impact sport. An exercise bike with easy resistance is usually fine from 2 to 4 weeks.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [50], "quote": "Examples of low or non- impact exercises include cycling, swimming, Pilates, golf and bowls."},
+        {"document": "doc.009", "pages": [50], "quote": "Thus, we do not recommend impact activity"},
+        {"document": "doc.004", "pages": [1], "quote": "You will need to avoid some sports, such as downhill skiing or contact sports like football and soccer."}
+      ]
+    },
+    {
+      "id": "knee.infection_dental",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "An artificial joint needs protecting from infection. Tell your dentist and any other doctor who treats you that you have a knee replacement; you may need antibiotics before some dental procedures.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [56], "quote": "Please tell your dentist you have undergone a knee replacement as you may require antibiotics before undergoing certain dental procedures."},
+        {"document": "doc.004", "pages": [4], "quote": "People who have a prosthesis, such as an artificial joint, need to carefully protect themselves against infection."}
+      ]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "knee.med.blood_thinners",
+      "directive": "do",
+      "drug_classes": ["anticoagulant"],
+      "statement": "You'll take blood-thinning tablets or injections for a set time, often 2 to 4 weeks, to prevent clots. Take them exactly as instructed and don't stop early. Ask your surgeon before taking ibuprofen or other anti-inflammatories with them.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.004", "pages": [4], "quote": "You may also need to take blood thinners for 2 to 4 weeks to lower your risk for blood clots."},
+        {"document": "doc.004", "pages": [4], "quote": "If you are taking blood thinners, ask your surgeon whether you can also take ibuprofen (Advil, Motrin) or other anti-inflammatory drugs."}
+      ]
+    },
+    {
+      "id": "knee.med.paracetamol",
+      "directive": "caution",
+      "drug_classes": ["paracetamol"],
+      "drugs": ["paracetamol"],
+      "statement": "Don't take more than 4 grams of paracetamol a day, usually two 500 mg tablets every 4 to 6 hours. Don't take it together with other medicines that also contain paracetamol, such as combination cold or pain tablets.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.009", "pages": [33], "quote": "Do not exceed 4 grams of Paracetamol in one day • Do not take Paracetamol in combination with other drugs that contain Paracetamol"}]
+    },
+    {
+      "id": "knee.med.ibuprofen",
+      "directive": "caution",
+      "drug_classes": ["nsaid"],
+      "drugs": ["ibuprofen"],
+      "statement": "If you take ibuprofen, always take it with food. Not everyone can take it, so check with your doctor or pharmacist first. If you need it for more than a week, ask about stomach protection. Stop it if you get stomach pain, and get help if the pain doesn't settle. When cutting down painkillers, stop ibuprofen before paracetamol.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [33], "quote": "Always take Ibuprofen with a meal or a snack to help protect your stomach"},
+        {"document": "doc.009", "pages": [33], "quote": "If you experience abdominal pains with this drug then stop it immediately and seek help if it does not resolve. When you reduce your pain medication, it is best to reduce and stop the Ibuprofen before you reduce Paracetamol."}
+      ]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "knee.rf.chest_breathing",
+      "name": "Chest pain or breathlessness",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "chest_pain", "op": "present"},
+        {"parameter": "breathing_difficulty", "op": "present"}
+      ]},
+      "description": "New chest pain, chest congestion or shortness of breath, which can mean a blood clot in the lungs.",
+      "lay_phrases": [{"language": "en", "phrases": ["can't breathe properly", "chest feels tight"]}, {"language": "hi", "phrases": ["सांस नहीं आ रही", "सीने में दर्द"]}],
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "Chest pain or breathlessness after a knee replacement can be a blood clot in the lungs. Call an ambulance now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "नी रिप्लेसमेंट के बाद सीने में दर्द या सांस फूलना फेफड़ों में ख़ून के थक्के का संकेत हो सकता है। अभी एम्बुलेंस बुलाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.004", "pages": [5], "quote": "Chest pain Chest congestion Breathing problems or shortness of breath"}],
+      "review_notes": ["The source lists this under 'contact your surgeon'. It is given the emergency tier here, as in the hip plans. Confirm."]
+    },
+    {
+      "id": "knee.rf.dvt",
+      "name": "Possible blood clot in the leg",
+      "tier": "emergency",
+      "criteria": {"parameter": "calf_pain_or_swelling", "op": "present"},
+      "description": "Severe swelling or pain in either leg, or swelling or pain in the calf.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "Calf pain or a badly swollen leg after a knee replacement can be a blood clot. Go to the nearest emergency department now. If you cannot get there, call an ambulance. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "नी रिप्लेसमेंट के बाद पिंडली में दर्द या पैर में ज़्यादा सूजन ख़ून का थक्का हो सकता है। अभी सबसे नज़दीकी इमरजेंसी विभाग जाएं। अगर नहीं जा सकते, तो एम्बुलेंस बुलाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "worsens_to": [],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [34], "quote": "If you experience severe swelling or pain in either of your legs, this could be a blood clot forming in your veins (a deep vein thrombosis). This is a medical emergency"},
+        {"document": "doc.004", "pages": [4], "quote": "Swelling or pain in your calf muscle"}
+      ],
+      "review_notes": ["Leg swelling is also expected after a knee replacement. The agent must ask whether it is severe, new, or in the calf, to avoid sending every swollen leg to the emergency department."]
+    },
+    {
+      "id": "knee.rf.urgent",
+      "name": "Needs same-day hospital review",
+      "tier": "urgent_visit",
+      "criteria": {"any_of": [
+        {"parameter": "sudden_pain_cannot_bear_weight", "op": "present"},
+        {"parameter": "foot_numb_cold_pale", "op": "present"},
+        {"parameter": "bleeding_wont_stop", "op": "present"}
+      ]},
+      "description": "Sudden severe pain with being unable to put weight on the leg; a foot or toes darker than normal or cold; or blood soaking through the dressing that doesn't stop with pressure.",
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 2,
+        "contact": "nearest_emergency_department",
+        "notify_care_team": true,
+        "script": "This needs to be checked at the hospital today. Please go to the emergency department now; ask someone to take you. We are letting your care team know."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [34], "quote": "In the event that you develop sudden and severe pain and are unable to put weight through your leg, then you will need to go to your nearest A&E department for an X-ray to check the new joint and surrounding bone."},
+        {"document": "doc.004", "pages": [4], "quote": "Darker than normal foot or toes or they are cool to touch"},
+        {"document": "doc.004", "pages": [4], "quote": "Blood that is soaking through your dressing and the bleeding does not stop when you put pressure on the area"}
+      ],
+      "review_notes": ["The foot colour and bleeding signs are 'contact your surgeon' in doc.004; urgent_visit and 2 hours are assumed."]
+    },
+    {
+      "id": "knee.rf.wound_pain",
+      "name": "Wound infection, fever or pain not controlled",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gt", "value": 38.3, "unit": "Cel"},
+        {"parameter": "wound_redness_spreading", "op": "present"},
+        {"parameter": "wound_discharge", "op": "in", "values": ["pus", "foul_smelling"]},
+        {"parameter": "wound_opening", "op": "present"},
+        {"parameter": "pain_unrelieved_by_painkillers", "op": "present"}
+      ]},
+      "description": "Temperature over 38.3 C; redness or swelling around the wound; yellowish, smelly or heavy oozing; a wound that isn't healing; or pain that doesn't ease after pain medicine.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Please call the ward or your care team today about this. They will tell you exactly what to do."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.004", "pages": [4], "quote": "Yellowish discharge from your incision A temperature higher than 101°F (38.3°C) Swelling around your incision"},
+        {"document": "doc.009", "pages": [34], "quote": "Signs of wound infection include, redness around the wound, foul smelling ooze, excessive oozing"},
+        {"document": "doc.009", "pages": [34], "quote": "If additional pain relief is ineffective, it can indicate other problems and you will need to be seen by your consultant's team or go to your local A&E."}
+      ]
+    },
+    {
+      "id": "knee.rf.bowel",
+      "name": "Troublesome constipation or tummy pain",
+      "review_notes": ["Prototype: threshold set by Claude Code (no clinician review): 'troublesome constipation' = no bowel movement for more than 72 hours."],
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "severe_abdominal_pain", "op": "present"},
+        {"parameter": "hours_since_last_bowel_movement", "op": "gt", "value": 72, "unit": "h"}
+      ]},
+      "description": "Troublesome constipation, or tummy pain after surgery, especially while taking ibuprofen.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 24,
+        "contact": "family_doctor",
+        "script": "Constipation or tummy pain after surgery should be checked. Please see your doctor about it; if the pain is severe, go to the emergency department."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.009", "pages": [34], "quote": "If you have troublesome constipation or abdominal pain after surgery, please go to your GP or local A&E."}]
+    },
+    {
+      "id": "knee.exp.normal",
+      "name": "Expected after knee replacement",
+      "tier": "expected",
+      "phases": ["knee.ph.early", "knee.ph.mid"],
+      "criteria": {"any_of": [
+        {"parameter": "wound_bruising", "op": "present"},
+        {"parameter": "wound_slightly_red_or_sore", "op": "present"},
+        {"parameter": "ankle_swelling", "op": "present"},
+        {"parameter": "fatigue", "op": "present"},
+        {"parameter": "poor_sleep", "op": "present"},
+        {"parameter": "low_appetite", "op": "present"}
+      ]},
+      "description": "Bruising that spreads down the leg, mild redness by the wound, swelling of the knee or leg, tiredness, poor sleep or a small appetite in the first weeks.",
+      "action": {"kind": "reassure", "script": "That is normal after a knee replacement and usually settles over several weeks. Keep your leg raised when sitting, and use ice before and after your exercises. Tell us straight away if your calf becomes painful or the leg suddenly gets much more swollen."},
+      "worsens_to": ["knee.rf.dvt", "knee.rf.wound_pain"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.009", "pages": [34], "quote": "This is quite normal and may remain for a couple of weeks."},
+        {"document": "doc.004", "pages": [4], "quote": "You may have bruising around your wound. This is normal, and it will go away on its own. The skin around your incision may be a little red. This is normal too."}
+      ]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "knee.evt.wound_check",
+      "type": "suture_removal",
+      "name": "Dressing and stitch removal",
+      "due": {"start": {"offset_days": 10}, "end": {"offset_days": 14}},
+      "location": "clinic",
+      "performed_by": "clinic_nurse",
+      "purpose": "The waterproof dressing comes off and any stitches or clips are removed. If the wound is dry and sealed, no further dressing is needed.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.004", "pages": [3], "quote": "will be removed about 10 to 14 days after surgery"},
+        {"document": "doc.009", "pages": [36], "quote": "If the skin edges have sealed and the wound is dry, you do not need further dressings on your wound"}
+      ]
+    },
+    {
+      "id": "knee.evt.physio",
+      "type": "rehabilitation",
+      "name": "Outpatient physiotherapy",
+      "due": {"start": {"offset_days": 7}, "end": {"offset_days": 24}},
+      "location": "clinic",
+      "performed_by": "physiotherapist",
+      "purpose": "The local physiotherapist tailors and progresses your exercise programme.",
+      "booked_by": "hospital",
+      "chase_if_unbooked_by": {"offset_days": 24},
+      "origin": "extracted",
+      "provenance": [{"document": "doc.009", "pages": [38], "quote": "Your local physiotherapy department should be in touch with you within 2-3 weeks of your discharge home."}],
+      "review_notes": ["Day offsets assume discharge 1 to 3 days after surgery."]
+    },
+    {
+      "id": "knee.evt.follow_up",
+      "type": "follow_up_visit",
+      "name": "Six-week clinic follow-up",
+      "due": {"start": {"offset_days": 38}, "end": {"offset_days": 49}},
+      "location": "hospital",
+      "performed_by": "doctor",
+      "purpose": "The surgeon's team checks your X-ray, your wound and your progress.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.009", "pages": [56], "quote": "You will be invited by letter to attend an out-patient clinic appointment six weeks after surgery"}]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "knee.ci.pain", "parameter": "incision_pain_score"},
+    {"id": "knee.ci.temp", "parameter": "body_temperature"},
+    {"id": "knee.ci.wound", "parameter": "wound_redness_spreading"},
+    {"id": "knee.ci.wound_leak", "parameter": "wound_discharge"},
+    {"id": "knee.ci.calf", "parameter": "calf_pain_or_swelling"},
+    {"id": "knee.ci.breathing", "parameter": "breathing_difficulty"},
+    {"id": "knee.ci.bowels", "parameter": "constipation", "required": false},
+    {"id": "knee.ci.fall", "parameter": "recent_fall"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "knee.sched.early",
+      "phases": ["knee.ph.early"],
+      "every_hours": 48,
+      "questions": ["knee.ci.pain", "knee.ci.temp", "knee.ci.wound", "knee.ci.wound_leak", "knee.ci.calf", "knee.ci.breathing", "knee.ci.bowels"],
+      "include_medication_check": true,
+      "remind_items": ["knee.exercises", "knee.straighten", "knee.pain_relief"]
+    },
+    {
+      "id": "knee.sched.mid",
+      "phases": ["knee.ph.mid"],
+      "every_hours": 96,
+      "questions": ["knee.ci.pain", "knee.ci.wound", "knee.ci.calf", "knee.ci.fall"],
+      "include_medication_check": true,
+      "remind_items": ["knee.exercises", "knee.swelling"]
+    },
+    {
+      "id": "knee.sched.late",
+      "phases": ["knee.ph.late"],
+      "every_hours": 336,
+      "questions": ["knee.ci.pain", "knee.ci.fall"],
+      "include_medication_check": false,
+      "remind_items": ["knee.exercises", "knee.walking"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Swelling and bruising of the whole leg are expected. Ask specifically about calf pain, sudden severe swelling, or breathlessness before reassuring.",
+    "Encourage the exercises on every call; a stiff knee is the most common avoidable problem."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.004, doc.006 and doc.009", "author": "Claude Code"}]
+  }
+}

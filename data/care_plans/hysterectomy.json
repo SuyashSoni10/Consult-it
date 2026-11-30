@@ -1,0 +1,519 @@
+{
+  "schema_version": "1.1",
+  "id": "hysterectomy",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "hysterectomy",
+    "name": "Recovery after hysterectomy",
+    "aliases": ["hysterectomy", "uterus removal", "womb removal", "बच्चेदानी का ऑपरेशन", "गर्भाशय निकालना"],
+    "category": "surgical",
+    "codes": [{"system": "icd10", "code": "Z90.71", "display": "Acquired absence of cervix and uterus"}],
+    "summary": {
+      "text": "The womb (uterus) was removed, and sometimes the tubes and ovaries too. The first two weeks are the hardest. Most women feel completely better in 3 to 6 weeks, and energy returns by 6 to 8 weeks.",
+      "spoken": "Your womb was removed. The first two weeks are the hardest. Most women feel better within six weeks, and their energy comes back by about eight weeks."
+    },
+    "population": {"sex": ["female"]}
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "procedure",
+  "duration_days": 84,
+  "source_documents": ["doc.086", "doc.087", "doc.088"],
+
+  "variant_groups": [
+    {
+      "id": "hyst.approach",
+      "name": "Approach",
+      "question": "Was the hysterectomy abdominal (open), laparoscopic, or vaginal?",
+      "options": [
+        {"id": "hyst.approach.abdominal", "name": "Abdominal (open cut)"},
+        {"id": "hyst.approach.laparoscopic", "name": "Laparoscopic (keyhole)"},
+        {"id": "hyst.approach.vaginal", "name": "Vaginal"}
+      ]
+    },
+    {
+      "id": "hyst.ovaries",
+      "name": "Ovaries",
+      "question": "Were the ovaries removed?",
+      "options": [
+        {"id": "hyst.ovaries.kept", "name": "Ovaries kept"},
+        {"id": "hyst.ovaries.removed", "name": "Ovaries removed"}
+      ]
+    },
+    {
+      "id": "hyst.vaginal_repair",
+      "name": "Vaginal repair",
+      "question": "Was a vaginal repair done at the same time?",
+      "required": false,
+      "options": [
+        {"id": "hyst.vaginal_repair.no", "name": "No"},
+        {"id": "hyst.vaginal_repair.yes", "name": "Yes"}
+      ]
+    }
+  ],
+
+  "milestones": [
+    {
+      "id": "hyst.ms.post_op_check",
+      "name": "Post-operative check-up done",
+      "description": "The surgeon has examined you after the operation and cleared you for sex and activities.",
+      "confirmation": "clinician",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [3], "quote": "Do not have sexual intercourse until you have had a checkup after surgery."}]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "hyst.ph.first_two_weeks",
+      "name": "First two weeks",
+      "window": {"end": {"offset_days": 14}},
+      "risk": "moderate",
+      "summary": "The hardest time. You tire easily, may not feel like eating, and need regular pain relief.",
+      "goals": ["Short walks", "Regular pain relief", "Accept help at home"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [2], "quote": "It may take at least 4 to 6 weeks for you to feel completely better after your surgery. The first two weeks are most often the hardest."}]
+    },
+    {
+      "id": "hyst.ph.weeks_2_6",
+      "name": "Weeks 2 to 6",
+      "window": {"start": {"offset_days": 14}, "end": {"offset_days": 42}},
+      "risk": "low",
+      "summary": "Most women can stop pain medicine and do desk work and light walking after two weeks.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [2], "quote": "Most people are able to perform more normal activities at this point, after two weeks such as desk work, office work, and light walking."}]
+    },
+    {
+      "id": "hyst.ph.weeks_6_12",
+      "name": "Weeks 6 to 12",
+      "window": {"start": {"offset_days": 42}},
+      "risk": "low",
+      "summary": "Energy returns over 6 to 8 weeks. Sex and putting anything in the vagina wait until the surgeon clears you.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [2], "quote": "In most cases, it takes 6 to 8 weeks for energy levels to return to normal."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "hyst.expect.recovery",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "The first two weeks are the hardest: you tire easily, may not feel like eating and need regular pain relief. After that most women can stop pain medicine and do desk work and light walking. Energy takes 6 to 8 weeks to return.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.086", "pages": [2], "quote": "Most people are able to perform more normal activities at this point, after two weeks such as desk work, office work, and light walking."},
+        {"document": "doc.088", "pages": [1], "quote": "It will take at least 3 to 6 weeks to feel better. You will have the most discomfort during the first 2 weeks."}
+      ]
+    },
+    {
+      "id": "hyst.expect.spotting",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "applies_when": {"variants_any": ["hyst.approach.vaginal"]},
+      "statement": "Light vaginal spotting for 2 to 4 weeks is normal. It may be pink, red or brownish, and should not smell bad. Stitches inside the vagina dissolve on their own over 8 to 12 weeks.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.088", "pages": [2], "quote": "You will likely have light vaginal spotting for 2 to 4 weeks. It may be pink, red, or brownish. It should not have a bad odor."},
+        {"document": "doc.087", "pages": [3], "quote": "The sutures will dissolve on their own in 8 to 12 weeks."}
+      ]
+    },
+    {
+      "id": "hyst.expect.sexual_function",
+      "topic": "sexual_activity",
+      "directive": "info",
+      "statement": "If sex was good before the operation, it should stay good afterwards. If heavy bleeding troubled you before, sex often improves. If it gets worse, talk to your doctor.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [2], "quote": "If you had good sexual function before the surgery, you should continue to have good sexual function"}]
+    },
+    {
+      "id": "hyst.home_help",
+      "topic": "household_work",
+      "directive": "do",
+      "active": {"end": {"offset_days": 30}},
+      "statement": "For the first month, have family or a friend help with shopping, cooking and housework. Light housework and short walks are fine; increase slowly.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.086", "pages": [3], "quote": "Having a friend or family member provide groceries, food, and housework for you during the first month is highly recommended."},
+        {"document": "doc.086", "pages": [2], "quote": "Short walks are ok. Light housework is ok. Slowly increase how much you do."}
+      ]
+    },
+    {
+      "id": "hyst.walk",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Start walking soon after the operation and increase how far you go gradually. If something hurts, stop doing it.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.088", "pages": [2], "quote": "Take short walks and increase how far you go gradually."},
+        {"document": "doc.087", "pages": [2], "quote": "If it hurts when you do something, stop doing that activity."}
+      ]
+    },
+    {
+      "id": "hyst.no_strenuous",
+      "topic": "exercise_sports",
+      "directive": "dont",
+      "active": {"end": {"milestone": "hyst.ms.post_op_check"}},
+      "statement": "No jogging, sit-ups, weightlifting, sports or strenuous chores until your surgeon has checked you.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.086", "pages": [3], "quote": "Avoid all heavy activity until you have checked with your surgeon. This includes strenuous household chores, jogging, weightlifting, and other exercise and activities that make you breathe hard or strain. Do not do sit-ups."},
+        {"document": "doc.087", "pages": [2], "quote": "Do not jog, do sit- ups, or play sports until you have checked with your surgeon."}
+      ]
+    },
+    {
+      "id": "hyst.lift.abdominal",
+      "topic": "lifting",
+      "directive": "dont",
+      "applies_when": {"variants_any": ["hyst.approach.abdominal"]},
+      "active": {"end": {"offset_days": 56}},
+      "statement": "Until about 6 to 8 weeks, don't lift anything heavier than a 4-litre can of milk, and don't lift children. Ask your surgeon when you can use stairs.",
+      "amount": {"max": 4, "unit": "kg", "spoken": "about four kilos"},
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [2], "quote": "Do not lift anything heavier than a gallon (4 liters) of milk. If you have children, do not lift them."}]
+    },
+    {
+      "id": "hyst.lift.laparoscopic",
+      "topic": "lifting",
+      "directive": "dont",
+      "applies_when": {"variants_any": ["hyst.approach.laparoscopic"]},
+      "active": {"end": {"offset_days": 21}},
+      "statement": "For the first 3 weeks, lift only 4.5 kg or less (about a 4-litre can of milk), and avoid heavy lifting or straining. Moving around the house, showering and using the stairs are fine in the first week.",
+      "amount": {"max": 4.5, "unit": "kg", "spoken": "about four and a half kilos"},
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.087", "pages": [2], "quote": "You may lift 10 pounds or 4.5 kilograms (about the weight of a gallon or 4 liters of milk) or less. Do not do any heavy lifting or straining for the first 3 weeks."},
+        {"document": "doc.087", "pages": [2], "quote": "Move around the house, shower, and use the stairs at home during the first week."}
+      ]
+    },
+    {
+      "id": "hyst.lift.vaginal",
+      "topic": "lifting",
+      "directive": "dont",
+      "applies_when": {"variants_any": ["hyst.approach.vaginal"]},
+      "active": {"end": {"offset_days": 28}},
+      "statement": "For a few weeks, don't lift anything heavier than a 4-litre can of milk.",
+      "amount": {"max": 4, "unit": "kg", "spoken": "about four kilos"},
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.088", "pages": [2], "quote": "Do not lift anything heavier than a gallon (3.8 liters [L]) jug of milk for a few weeks after surgery."}],
+      "review_notes": ["The source says 'a few weeks'; 4 weeks is assumed."]
+    },
+    {
+      "id": "hyst.drive.abdominal",
+      "topic": "driving",
+      "directive": "dont",
+      "applies_when": {"variants_any": ["hyst.approach.abdominal"]},
+      "active": {"end": {"offset_days": 21}},
+      "statement": "Don't drive for 2 to 3 weeks, especially while taking opioid painkillers. Riding in a car is fine, but avoid long journeys by car, train or plane in the first month.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.086", "pages": [3], "quote": "Do not drive a car for 2 to 3 weeks, especially if you are taking narcotic pain medicine."},
+        {"document": "doc.086", "pages": [3], "quote": "Although long trips in cars, trains, or airplanes are not recommended during the first month after your surgery."}
+      ]
+    },
+    {
+      "id": "hyst.drive.laparoscopic",
+      "topic": "driving",
+      "directive": "caution",
+      "applies_when": {"variants_any": ["hyst.approach.laparoscopic"]},
+      "statement": "You may be able to drive after 2 or 3 days if you are not taking opioid painkillers. Ask your surgeon first.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.087", "pages": [2], "quote": "You may be able to drive after 2 or 3 days if you are not taking narcotic pain drugs."}]
+    },
+    {
+      "id": "hyst.drive.vaginal",
+      "topic": "driving",
+      "directive": "dont",
+      "applies_when": {"variants_any": ["hyst.approach.vaginal"]},
+      "active": {"end": {"offset_days": 14}},
+      "statement": "Don't drive for the first 2 weeks.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.088", "pages": [2], "quote": "Do not drive for the first 2 weeks."}]
+    },
+    {
+      "id": "hyst.vagina.abdominal",
+      "topic": "sexual_activity",
+      "directive": "dont",
+      "applies_when": {"variants_any": ["hyst.approach.abdominal"]},
+      "statement": "Don't put anything into the vagina, including tampons or douching, for 6 weeks. Don't have sex until your check-up; healing usually takes at least 6 to 12 weeks.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.086", "pages": [3], "quote": "This takes at least 6 to 12 weeks for most people. Do not put anything into your vagina for 6 weeks after your surgery. This includes douching and tampons."},
+        {"document": "doc.086", "pages": [3], "quote": "Do not have sexual intercourse until you have had a checkup after surgery."}
+      ]
+    },
+    {
+      "id": "hyst.vagina.laparoscopic",
+      "topic": "sexual_activity",
+      "directive": "dont",
+      "applies_when": {"variants_any": ["hyst.approach.laparoscopic"]},
+      "statement": "Don't put anything into the vagina, including tampons or douching, for 8 to 12 weeks. Don't have sex for at least 12 weeks, and only once your surgeon says it is fine.",
+      "rationale": "Having sex sooner can cause complications.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.087", "pages": [3], "quote": "Do not put anything into your vagina for the first 8 to 12 weeks."},
+        {"document": "doc.087", "pages": [3], "quote": "Do not have sexual intercourse for at least 12 weeks, and only after your surgeon says it is OK."}
+      ]
+    },
+    {
+      "id": "hyst.vagina.vaginal",
+      "topic": "sexual_activity",
+      "directive": "dont",
+      "applies_when": {"variants_any": ["hyst.approach.vaginal"]},
+      "statement": "Don't put anything into the vagina, including tampons or douching, for 8 to 12 weeks. Don't have sex for at least 8 weeks (12 weeks if you also had a vaginal repair), and only once your surgeon says it is fine.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.088", "pages": [2], "quote": "Do not start having sexual intercourse for at least 8 weeks, and only after your surgeon says it is OK. If you had vaginal repairs along with your hysterectomy, you may need to wait 12 weeks for intercourse."}]
+    },
+    {
+      "id": "hyst.bathing",
+      "topic": "bathing_hygiene",
+      "directive": "caution",
+      "statement": "Showering is fine. Don't have a bath, swim or soak in a hot tub until your surgeon says so. If tape strips were used on belly wounds, cover them with plastic wrap when showering in the first week.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.086", "pages": [3], "quote": "Do not take a bath or swim. Showering is OK."},
+        {"document": "doc.088", "pages": [2], "quote": "Cover your wounds with plastic wrap before showering for the first week if tape strips (Steri-Strips) were used to close your skin."}
+      ]
+    },
+    {
+      "id": "hyst.wound",
+      "topic": "wound_care",
+      "directive": "do",
+      "applies_when": {"variants_any": ["hyst.approach.abdominal", "hyst.approach.laparoscopic"]},
+      "statement": "Keep the wound clean by washing it with mild soap and water. If it is covered, change the dressing once a day, or sooner if it gets dirty or wet. Tape strips fall off in about a week; if they are still there after 10 days you can remove them.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.086", "pages": [3], "quote": "Change the dressing over your incision once a day, or sooner if it gets dirty or wet."},
+        {"document": "doc.086", "pages": [3], "quote": "Keep the wound area clean by washing it with mild soap and water."},
+        {"document": "doc.086", "pages": [4], "quote": "Steri-strips are often left on incision sites by your surgeon. They should fall off in about a week. If they are still there after 10 days, you can remove them"}
+      ]
+    },
+    {
+      "id": "hyst.pain_tips",
+      "topic": "pain_management",
+      "directive": "do",
+      "statement": "If your belly hurts, try getting up and moving around. Press a pillow over the wound when you cough or sneeze. In the first couple of days an ice pack on the wound area can help.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.086", "pages": [3], "quote": "Try getting up and moving around if you are having some pain in your belly."},
+        {"document": "doc.086", "pages": [3], "quote": "In the first couple of days, an ice pack may help relieve some of your pain at the site of surgery."}
+      ]
+    },
+    {
+      "id": "hyst.diet",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Eat smaller meals than usual with healthy snacks in between, plenty of fruit and vegetables, and some protein every day. Drink about 8 cups (2 litres) of water a day to avoid constipation.",
+      "amount": {"min": 2, "unit": "L", "per": "day", "spoken": "about eight cups a day"},
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [4], "quote": "Try eating smaller meals than normal and have healthy snacks in between. Eat plenty of fruits and vegetables and drink 8 cups (2 liters) of water a day to keep from getting constipated."}]
+    },
+    {
+      "id": "hyst.menopause",
+      "topic": "other",
+      "directive": "info",
+      "applies_when": {"variants_any": ["hyst.ovaries.removed"]},
+      "statement": "Because your ovaries were removed, you may get hot flushes and other menopause symptoms. Ask your doctor about treatment.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [4], "quote": "If your ovaries were removed, talk with your provider about treatment for hot flashes and other menopause symptoms."}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "hyst.med.pain",
+      "directive": "do",
+      "drug_classes": ["paracetamol", "nsaid", "opioid"],
+      "statement": "If you take painkillers 3 or 4 times a day, take them at the same times each day for the first 3 to 4 days.",
+      "importance": "routine",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [3], "quote": "taking pain pills 3 or 4 times a day, try taking them at the same times each day for 3 to 4 days."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "hyst.rf.chest_breathing",
+      "name": "Breathing difficulty or chest pain",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "chest_pain", "op": "present"}
+      ]},
+      "description": "It is hard to breathe, or you have chest pain.",
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "Chest pain or difficulty breathing after an operation can be serious. Call an ambulance or go to the nearest hospital emergency right now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ऑपरेशन के बाद सीने में दर्द या सांस लेने में तकलीफ़ गंभीर हो सकती है। अभी एम्बुलेंस बुलाएं या तुरंत नज़दीकी अस्पताल की इमरजेंसी में जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [4], "quote": "It is hard to breathe or you have chest pain."}],
+      "review_notes": ["The source lists this under 'contact your surgeon'. It is given the emergency tier here. Confirm."]
+    },
+    {
+      "id": "hyst.rf.leg",
+      "name": "Swelling, redness or pain in one leg",
+      "tier": "contact_doctor",
+      "criteria": {"parameter": "calf_pain_or_swelling", "op": "present"},
+      "description": "Swelling, redness or pain in one of your legs.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 2,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "A swollen, red or painful leg after surgery can be a sign of a blood clot. Please call your surgeon or doctor now."
+      },
+      "worsens_to": ["hyst.rf.chest_breathing"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [4], "quote": "You have swelling, redness, or pain in one of your legs."}]
+    },
+    {
+      "id": "hyst.rf.vaginal",
+      "name": "Vaginal bleeding or abnormal discharge",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "vaginal_bleeding_heavier_than_spotting", "op": "present"},
+        {"parameter": "vaginal_discharge_foul", "op": "present"},
+        {"parameter": "vaginal_discharge_watery_heavy", "op": "present"}
+      ]},
+      "description": "Vaginal bleeding heavier than light spotting, bad-smelling vaginal discharge, or a heavy watery discharge.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 4,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "This needs to be checked by your surgeon. Please call them today."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [4], "quote": "You have a discharge from your vagina that has a bad odor. You have bleeding from your vagina that is heavier than light spotting. You have a heavy watery discharge from your vagina."}],
+      "review_notes": ["No time frame in the source; 4 hours is assumed."]
+    },
+    {
+      "id": "hyst.rf.unwell",
+      "name": "Fever, wound problems, or trouble eating, bowels or bladder",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gt", "value": 38, "unit": "Cel"},
+        {"parameter": "wound_bleeding", "op": "present"},
+        {"parameter": "wound_redness_spreading", "op": "present"},
+        {"parameter": "wound_discharge", "op": "in", "values": ["pus", "foul_smelling"]},
+        {"parameter": "pain_unrelieved_by_painkillers", "op": "present"},
+        {"parameter": "new_cough", "op": "present", "sustained_hours": 72},
+        {"parameter": "poor_oral_intake", "op": "present"},
+        {"parameter": "nausea", "op": "present"},
+        {"parameter": "vomiting_episodes_24h", "op": "gte", "value": 1},
+        {"parameter": "no_gas_or_stool", "op": "present"},
+        {"parameter": "urination_pain_burning", "op": "present"},
+        {"parameter": "difficulty_passing_urine", "op": "present"}
+      ]},
+      "description": "A fever above 38 °C (100.5 °F); a wound that bleeds, is red and warm, or leaks thick yellow or green fluid; pain your medicine doesn't help; a cough that won't go; not able to eat or drink; nausea or vomiting; not passing wind or stool; or pain, burning or difficulty passing urine.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Please contact your surgeon today so they can check you."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.086", "pages": [4], "quote": "You have a fever above 100.5°F (38°C)."},
+        {"document": "doc.086", "pages": [4], "quote": "Your surgical wound is bleeding, red and warm to touch, or has thick, yellow, or green drainage."},
+        {"document": "doc.086", "pages": [4], "quote": "You cannot drink or eat. You have nausea or vomiting. You are unable to pass gas or have a bowel movement. You have pain or burning when you urinate, or you are unable to urinate."}
+      ]
+    },
+    {
+      "id": "hyst.exp.spotting",
+      "name": "Light vaginal spotting",
+      "tier": "expected",
+      "criteria": {"parameter": "vaginal_bleeding", "op": "present"},
+      "description": "Light pink, red or brownish spotting without a bad smell.",
+      "active": {"end": {"offset_days": 28}},
+      "action": {"kind": "reassure", "script": "Light spotting for two to four weeks is normal after a hysterectomy. Tell us if it becomes heavier than spotting or smells bad."},
+      "worsens_to": ["hyst.rf.vaginal"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.088", "pages": [2], "quote": "You will likely have light vaginal spotting for 2 to 4 weeks. It may be pink, red, or brownish. It should not have a bad odor."}],
+      "review_notes": ["The source for spotting is the vaginal hysterectomy sheet; it applies to all approaches here. Confirm."]
+    },
+    {
+      "id": "hyst.exp.tired",
+      "name": "Tiredness and low appetite",
+      "tier": "expected",
+      "criteria": {"any_of": [
+        {"parameter": "fatigue", "op": "present"},
+        {"parameter": "low_appetite", "op": "present"}
+      ]},
+      "description": "Getting tired easily and not feeling like eating.",
+      "action": {"kind": "reassure", "script": "Tiredness and a low appetite are normal after a hysterectomy. Energy usually comes back over six to eight weeks."},
+      "origin": "extracted",
+      "provenance": [{"document": "doc.086", "pages": [2], "quote": "In most cases, it takes 6 to 8 weeks for energy levels to return to normal."}]
+    }
+  ],
+
+  "care_schedule": [
+    {
+      "id": "hyst.evt.check_up",
+      "type": "follow_up_visit",
+      "name": "Check-up after surgery",
+      "due": {"start": {"offset_days": 28}, "end": {"offset_days": 56}},
+      "location": "clinic",
+      "performed_by": "doctor",
+      "purpose": "The surgeon checks your healing and tells you when sex and strenuous activity are safe.",
+      "completes_milestone": "hyst.ms.post_op_check",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.087", "pages": [3], "quote": "Avoid inserting anything in the vaginal until your surgeon clears you after an exam."}],
+      "review_notes": ["The sources mention the check-up but not when it happens; 4 to 8 weeks is assumed."]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "hyst.ci.temp", "parameter": "body_temperature"},
+    {"id": "hyst.ci.vaginal_bleeding", "parameter": "vaginal_bleeding_heavier_than_spotting"},
+    {"id": "hyst.ci.discharge", "parameter": "vaginal_discharge_foul"},
+    {"id": "hyst.ci.wound", "parameter": "wound_redness_spreading"},
+    {"id": "hyst.ci.urine", "parameter": "urination_pain_burning"},
+    {"id": "hyst.ci.bowels", "parameter": "no_gas_or_stool"},
+    {"id": "hyst.ci.leg", "parameter": "calf_pain_or_swelling"},
+    {"id": "hyst.ci.pain", "parameter": "pain_unrelieved_by_painkillers"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "hyst.sched.first_two_weeks",
+      "phases": ["hyst.ph.first_two_weeks"],
+      "every_hours": 48,
+      "questions": ["hyst.ci.temp", "hyst.ci.vaginal_bleeding", "hyst.ci.discharge", "hyst.ci.wound", "hyst.ci.urine", "hyst.ci.bowels", "hyst.ci.leg", "hyst.ci.pain"],
+      "include_medication_check": true,
+      "remind_items": ["hyst.walk", "hyst.home_help"]
+    },
+    {
+      "id": "hyst.sched.later",
+      "phases": ["hyst.ph.weeks_2_6", "hyst.ph.weeks_6_12"],
+      "every_hours": 168,
+      "questions": ["hyst.ci.vaginal_bleeding", "hyst.ci.discharge", "hyst.ci.temp"],
+      "remind_items": ["hyst.no_strenuous"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Limits on lifting, driving, sex and putting anything in the vagina depend on the approach (abdominal, laparoscopic or vaginal). Use only the items for this patient's approach.",
+    "Discuss sexual activity plainly and respectfully when asked; never guess a date, refer to the check-up."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.086, doc.087 and doc.088", "author": "Claude Code"}]
+  }
+}

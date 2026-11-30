@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Call {{ c.started_at | local }}{% endblock %}
+{% block head %}
+<style>
+  .turn { display:flex; margin:8px 0; } .turn .bubble { max-width:72%; padding:9px 13px; border-radius:14px; background:var(--card); border:1px solid var(--line); }
+  .turn.agent { justify-content:flex-start; } .turn.agent .bubble { background:#eef4ff; border-color:#d6e3fb; }
+  .turn.patient, .turn.caregiver { justify-content:flex-end; }
+  .turn.system .bubble { background:#fff7e6; }
+  .meta { font-size:12px; color:var(--muted); margin-top:3px; }
+</style>
+{% endblock %}
+{% block body %}
+<h1>Call on {{ c.started_at | local("%d %b %Y, %H:%M") }}</h1>
+<p class="muted">
+  {% if c.patient_code %}<a href="/patients/{{ c.patient_code }}">{{ c.patient_name }}</a> ({{ c.patient_code }}){% else %}Caller not identified{% endif %}
+  · {{ c.direction }} · {{ c.status | replace('_', ' ') }} · identified by {{ c.identified_by | replace('_', ' ') }}
+  {% if c.caller_number %} · from {{ c.caller_number }}{% endif %}
+</p>
+{% if c.summary %}<div class="card"><b>Summary</b><div style="white-space:pre-line">{{ c.summary }}</div></div>{% endif %}
+{% if c.escalations %}<h2>Alerts raised</h2>{% set escalations = c.escalations %}{% set back = "/calls/" ~ c.id %}{% include "_escalations.html" %}{% endif %}
+{% if c.readings %}
+<h2>Recorded on this call</h2>
+<p>{% for r in c.readings %}<span class="pill">{{ r.name }}: <b>{{ r.value }}</b></span> {% endfor %}</p>
+{% endif %}
+<h2>Transcript</h2>
+{% for t in c.transcript %}
+<div class="turn {{ t.speaker }}"><div>
+  <div class="bubble">{{ t.text }}</div>
+  <div class="meta">{{ t.speaker }} · {{ t.at | local("%H:%M:%S") }}{% if t.stt_confidence is not none %} · STT {{ '%.2f' % t.stt_confidence }}{% endif %}
+    {% for ref in t.plan_refs %} · <code>{{ ref.item }}</code>{% endfor %}</div>
+</div></div>
+{% else %}<div class="empty">No transcript.</div>{% endfor %}
+
+{% if context %}
+<details class="debug">
+  <summary>Agent context (debugging)</summary>
+  <p class="small muted">Prompts are not stored, so this is rebuilt from the patient's current plan for the call's start time
+    ({{ c.started_at | local("%d %b %Y, %H:%M") }}). It matches what the agent saw unless the plan changed since.</p>
+  <h3>System prompt ({{ context.system_prompt | length }} characters, about {{ (context.system_prompt | length) // 4 }} tokens)</h3>
+  <pre>{{ context.system_prompt }}</pre>
+  <h3>Patient profile and plans (JSON)</h3>
+  <pre>{{ context_json }}</pre>
+</details>
+{% endif %}
+{% endblock %}

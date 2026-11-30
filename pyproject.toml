@@ -1,0 +1,32 @@
+[project]
+name = "postop"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.14",
+    "fastapi[standard]>=0.165.0",
+    "gnani-vachana>=0.11.0",
+    "langchain>=1.5.2",
+    "langchain-anthropic>=1.7.13",
+    "langchain-groq>=1.2.1",
+    "psycopg[binary]>=3.2",
+    "pydantic-settings>=2.6",
+    "pypdf[crypto]>=7.2.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.fastapi]
+entrypoint = "app.main:app"

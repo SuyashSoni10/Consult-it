@@ -1,0 +1,13 @@
+.venv
+.env
+.env.*
+!.env.example
+.git
+.claude
+.agents
+tests
+app/care_plans_files
+care_plans_files
+**/__pycache__
+.ruff_cache
+.pytest_cache

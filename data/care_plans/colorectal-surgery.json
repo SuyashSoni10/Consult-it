@@ -1,0 +1,426 @@
+{
+  "schema_version": "1.1",
+  "id": "colorectal-surgery",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "colorectal-surgery",
+    "name": "Recovery after bowel (colorectal) surgery",
+    "aliases": ["bowel surgery", "colon surgery", "bowel resection", "colectomy", "आंत का ऑपरेशन"],
+    "category": "surgical",
+    "codes": [{"system": "icd10", "code": "Z90.49", "display": "Acquired absence of other specified parts of digestive tract"}],
+    "summary": {
+      "text": "Part or all of the large bowel was removed. Some people also have a stoma (colostomy or ileostomy). It takes several weeks to get back to normal activities.",
+      "spoken": "Part of your large bowel was removed. Some people also have a stoma bag. It takes several weeks to get back to your normal activities."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "discharge",
+  "duration_days": 42,
+  "source_documents": ["doc.072", "doc.073"],
+
+  "variant_groups": [
+    {
+      "id": "colo.stoma",
+      "name": "Stoma",
+      "question": "Does the patient have a stoma?",
+      "options": [
+        {"id": "colo.stoma.none", "name": "No stoma"},
+        {"id": "colo.stoma.colostomy", "name": "Colostomy"},
+        {"id": "colo.stoma.ileostomy", "name": "Ileostomy"}
+      ]
+    },
+    {
+      "id": "colo.rectum",
+      "name": "Rectum",
+      "question": "Were the rectum and anus removed?",
+      "options": [
+        {"id": "colo.rectum.kept", "name": "Rectum and anus remain"},
+        {"id": "colo.rectum.removed", "name": "Rectum and anus removed"}
+      ]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "colo.ph.early",
+      "name": "First two weeks at home",
+      "window": {"end": {"offset_days": 14}},
+      "risk": "high",
+      "summary": "Pain when coughing or moving, low appetite and changes in your bowels are common. Eat small meals and walk a little more each day.",
+      "goals": ["Short walks, building up slowly", "Small meals with protein", "Watch for warning signs"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [3], "quote": "You may have little appetite for a couple of weeks after surgery."}]
+    },
+    {
+      "id": "colo.ph.recovery",
+      "name": "Weeks 2 to 6",
+      "window": {"start": {"offset_days": 14}},
+      "risk": "moderate",
+      "summary": "It takes several weeks to return to normal activities. Go back to work when you feel ready.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [2], "quote": "It may take several weeks for you to get back to your normal activities."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "colo.expect.pain",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Pain when you cough, sneeze or move suddenly is common and can last several weeks, but it gets better over time. Your appetite may be low for a couple of weeks.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.072", "pages": [1], "quote": "cough, sneeze, or make sudden movements. This may last up to several weeks."},
+        {"document": "doc.072", "pages": [3], "quote": "You may have little appetite for a couple of weeks after surgery."}
+      ]
+    },
+    {
+      "id": "colo.expect.rectum_kept",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "applies_when": {"variants_any": ["colo.rectum.kept"]},
+      "statement": "If your rectum remains, you may still feel the need to open your bowels, and leak a little stool or mucus from the back passage during the first few weeks.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.073", "pages": [1], "quote": "If your rectum or anus remains, you may still have the feeling that you need to move your bowels. You may also leak stool or mucus from here during the first few weeks."}]
+    },
+    {
+      "id": "colo.expect.rectum_removed",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "applies_when": {"variants_any": ["colo.rectum.removed"]},
+      "statement": "If your rectum and anus were removed, you may feel the stitches there and it may be tender when you sit. Sitting on a pillow can help.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.073", "pages": [1], "quote": "If your anus and rectum have been removed, you may feel the stitches in this area. It may feel tender when you sit."},
+        {"document": "doc.072", "pages": [3], "quote": "Sitting on a pillow may make you more comfortable if part of the surgery was performed through your rectum."}
+      ]
+    },
+    {
+      "id": "colo.walk",
+      "topic": "activity",
+      "directive": "do",
+      "statement": "Start with short walks and increase your activity slowly. Don't push yourself too hard, and ask your surgeon which activities to avoid.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [2], "quote": "Start by taking short walks. Increase your activity slowly. Don't push yourself too hard."}]
+    },
+    {
+      "id": "colo.cough_support",
+      "topic": "pain_management",
+      "directive": "do",
+      "statement": "Press a pillow over the wound when you need to cough or sneeze.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [2], "quote": "Press a pillow over your incision when you need to cough or sneeze. This helps ease the pain."}]
+    },
+    {
+      "id": "colo.drive_opioids",
+      "topic": "driving",
+      "directive": "dont",
+      "applies_when": {"prescribed_drug_classes_any": ["opioid"]},
+      "statement": "Do not drive or use heavy machinery while taking opioid painkillers. They can make you drowsy and slow your reactions.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [2], "quote": "Do not drive or use other heavy machines if you are taking narcotic pain medicines."}]
+    },
+    {
+      "id": "colo.wound",
+      "topic": "wound_care",
+      "directive": "do",
+      "statement": "Clean the wound every day with soap and water as you were shown, looking carefully for any changes. Pat it dry; don't rub. Tape strips can get wet but don't soak or scrub them; they fall off in a week or two. Avoid tight clothes that rub the wound.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.072", "pages": [2], "quote": "Follow instructions for cleaning your wound daily with soap and water. Look carefully for any changes to the wound as you do this. Pat your wound dry. Do not rub it dry."},
+        {"document": "doc.072", "pages": [2], "quote": "It is OK if the tapes get wet. Do not soak or scrub them."},
+        {"document": "doc.072", "pages": [2], "quote": "Do not wear tight clothing that rubs against your wound while it is healing."}
+      ]
+    },
+    {
+      "id": "colo.wound_products",
+      "topic": "wound_care",
+      "directive": "dont",
+      "statement": "Ask your surgeon before putting any lotion, cream or herbal remedy on the wound.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [2], "quote": "Ask your surgeon before putting any lotion, cream, or herbal remedy on"}]
+    },
+    {
+      "id": "colo.bathing",
+      "topic": "bathing_hygiene",
+      "directive": "caution",
+      "statement": "Ask your surgeon when you can shower or have a bath.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [2], "quote": "Ask your surgeon when you can shower or soak in a bathtub."}],
+      "review_notes": ["The source gives no timing. Add the hospital's usual advice."]
+    },
+    {
+      "id": "colo.stoma_care",
+      "topic": "stoma_care",
+      "directive": "do",
+      "applies_when": {"variants_any": ["colo.stoma.colostomy", "colo.stoma.ileostomy"]},
+      "statement": "Look after your stoma exactly as your surgeon and stoma nurse showed you.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.072", "pages": [3], "quote": "If you have a colostomy, follow care instructions from your surgeon."},
+        {"document": "doc.073", "pages": [3], "quote": "If you have an ileostomy, follow care instructions from your surgeon."}
+      ],
+      "review_notes": ["The sources give no stoma care detail. Add the hospital's stoma care instructions (bag changes, skin care, output)."]
+    },
+    {
+      "id": "colo.diet",
+      "topic": "diet",
+      "directive": "do",
+      "statement": "Eat small amounts several times a day rather than three big meals. Eat some protein every day, add foods back slowly, and avoid any food that gives you gas, loose stools or constipation.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.072", "pages": [3], "quote": "If you are taking in food by mouth, eat small amounts several times a day. Avoid eating 3 big meals."},
+        {"document": "doc.072", "pages": [3], "quote": "Add new foods back into your diet slowly. Try to eat protein every day."},
+        {"document": "doc.072", "pages": [3], "quote": "Some foods may cause gas, loose stools, or constipation as you recover. Avoid foods that cause problems."}
+      ]
+    },
+    {
+      "id": "colo.fluids",
+      "topic": "hydration",
+      "directive": "do",
+      "statement": "Drink the amount of fluid your surgeon recommends each day, to avoid getting dehydrated.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [3], "quote": "Ask your surgeon how much fluid you should drink each day to prevent getting dehydrated."}],
+      "review_notes": ["No amount in the source. Patients with an ileostomy especially need a clear daily target."]
+    },
+    {
+      "id": "colo.constipation",
+      "topic": "bowel_bladder",
+      "directive": "do",
+      "statement": "If your stools are hard, walk around more. Ask your surgeon before taking stool softeners, fibre products or any laxative.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.072", "pages": [3], "quote": "Try to get up and walk around more. Being more active can help."},
+        {"document": "doc.072", "pages": [3], "quote": "Don't take any laxatives without asking your surgeon first."}
+      ]
+    },
+    {
+      "id": "colo.work",
+      "topic": "work_school",
+      "directive": "info",
+      "statement": "Go back to work when you feel ready: when you can be active around the house for 8 hours and still feel fine the next morning. Starting part-time on light duties can help.",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.072", "pages": [3], "quote": "You may be ready when you can be active around the house for 8 hours and still feel OK when you wake up the next morning."},
+        {"document": "doc.072", "pages": [3], "quote": "may want to start back part-time and on light duty at first."}
+      ]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "colo.med.pain",
+      "directive": "do",
+      "drug_classes": ["paracetamol", "nsaid", "opioid"],
+      "statement": "If you take painkillers 3 or 4 times a day, take them at the same times each day for the first 3 to 4 days. Ask your surgeon whether paracetamol or ibuprofen can replace the stronger opioid painkillers.",
+      "importance": "routine",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.072", "pages": [2], "quote": "If you are taking pain medicines 3 or 4 times a day, take them at the same times each day for 3 to 4 days."},
+        {"document": "doc.073", "pages": [2], "quote": "Ask your surgeon if you can take acetaminophen (Tylenol) or ibuprofen (Advil or Motrin) to help with pain and to avoid taking narcotic pain medicine."}
+      ]
+    },
+    {
+      "id": "colo.med.regular_medicines",
+      "directive": "caution",
+      "statement": "Ask your surgeon when to restart the medicines you took regularly before the operation.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [2], "quote": "Ask your surgeon when you should start taking your regular medicines again after surgery."}]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "colo.rf.chest_breathing",
+      "name": "Shortness of breath or chest pain",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "chest_pain", "op": "present"}
+      ]},
+      "description": "Shortness of breath or chest pain.",
+      "action": {
+        "kind": "call_ambulance",
+        "within_hours": 0,
+        "contact": "emergency_services",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "Chest pain or breathlessness after bowel surgery can be serious. Call an ambulance or go to the nearest hospital emergency right now. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "आंत के ऑपरेशन के बाद सीने में दर्द या सांस फूलना गंभीर हो सकता है। अभी एम्बुलेंस बुलाएं या तुरंत नज़दीकी अस्पताल की इमरजेंसी में जाएं। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [4], "quote": "Shortness of breath or chest pain"}],
+      "review_notes": ["The source lists this under 'contact your surgeon'. It is given the emergency tier here because it can mean a blood clot in the lungs. Confirm."]
+    },
+    {
+      "id": "colo.rf.bowel_blockage",
+      "name": "Signs of bowel blockage, leak or bleeding",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "swollen_abdomen", "op": "present"},
+        {"parameter": "persistent_vomiting", "op": "present"},
+        {"parameter": "unable_to_keep_fluids_down", "op": "present"},
+        {"parameter": "hours_since_last_bowel_movement", "op": "gte", "value": 96, "unit": "h"},
+        {"parameter": "bowel_movements_stopped", "op": "present"},
+        {"parameter": "stoma_no_output_hours", "op": "gte", "value": 24, "unit": "h"},
+        {"parameter": "blood_in_vomit_or_stool", "op": "present"},
+        {"all_of": [
+          {"parameter": "pain_increasing", "op": "present"},
+          {"parameter": "pain_unrelieved_by_painkillers", "op": "present"}
+        ]}
+      ]},
+      "description": "A swollen tummy; vomiting a lot or not keeping food down; no bowel movement 4 days after leaving hospital, or bowel movements that suddenly stop; a stoma that has put out nothing for a day or two; black or bloody stools; or tummy pain that is getting worse and not helped by painkillers.",
+      "lay_phrases": [{"language": "en", "phrases": ["stomach is bloated and hard", "nothing in the bag", "haven't passed stool for days", "black stool"]}, {"language": "hi", "phrases": ["पेट फूल गया", "बैग में कुछ नहीं आया", "कई दिन से मल नहीं आया"]}],
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 2,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "These signs need to be checked by your surgeon soon. Please call your surgeon or the hospital now."
+      },
+      "worsens_to": ["colo.rf.chest_breathing"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.072", "pages": [4], "quote": "Not had a bowel movement 4 days after leaving the hospital Have been having bowel movements and they suddenly stop Black or tarry stools, or there is blood in your stools Belly pain that is getting worse and pain medicine does not help"},
+        {"document": "doc.073", "pages": [3], "quote": "Feel sick to your stomach or throwing up a lot and cannot keep food down"},
+        {"document": "doc.073", "pages": [4], "quote": "Your colostomy has stopped putting out any water or stools for a day or two"}
+      ],
+      "review_notes": [
+        "The source gives no time frame; 2 hours is assumed because these can be signs of a blockage or leak.",
+        "Stoma silence: the source says 'a day or two'; 24 hours is used. Ileostomies may need a shorter limit."
+      ]
+    },
+    {
+      "id": "colo.rf.leg_clot",
+      "name": "Leg swelling or calf pain",
+      "tier": "contact_doctor",
+      "criteria": {"parameter": "calf_pain_or_swelling", "op": "present"},
+      "description": "Swollen legs or pain in the calves.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 2,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Leg swelling or calf pain after surgery can be a sign of a blood clot. Please call your surgeon or doctor now."
+      },
+      "worsens_to": ["colo.rf.chest_breathing"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [4], "quote": "Swelling in the legs or pain in your calves"}]
+    },
+    {
+      "id": "colo.rf.fever_wound",
+      "name": "Fever, wound changes or rectal symptoms",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "body_temperature", "op": "gte", "value": 38.3, "unit": "Cel"},
+        {"parameter": "wound_opening", "op": "present"},
+        {"parameter": "wound_discharge", "op": "in", "values": ["clear", "blood_tinged", "pus", "foul_smelling"]},
+        {"parameter": "wound_bleeding", "op": "present"},
+        {"parameter": "wound_redness_spreading", "op": "present"},
+        {"parameter": "rectal_drainage_increased", "op": "present"},
+        {"parameter": "rectal_heaviness", "op": "present"}
+      ]},
+      "description": "A fever of 38.3 °C (101 °F) or higher, or one that paracetamol doesn't bring down; wound edges pulling apart, fluid or blood from the wound, redness, warmth or swelling; more drainage from the rectum; or heaviness in the rectal area.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 12,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Please contact your surgeon today so they can check you."
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.072", "pages": [4], "quote": "Fever of 101°F (38.3°C) or higher, or you have a fever that does not go away with acetaminophen (Tylenol)"},
+        {"document": "doc.072", "pages": [4], "quote": "Changes in your incision, such as the edges are pulling apart, drainage or blood coming from it, redness, warmth, or worsening pain Increased drainage from your rectum"},
+        {"document": "doc.073", "pages": [4], "quote": "Feeling of heaviness in your rectal area"}
+      ]
+    },
+    {
+      "id": "colo.rf.sickness_diarrhoea",
+      "name": "Nausea or diarrhoea",
+      "tier": "contact_doctor",
+      "criteria": {"any_of": [
+        {"parameter": "nausea", "op": "present"},
+        {"parameter": "diarrhoea", "op": "present"}
+      ]},
+      "description": "Feeling sick, or diarrhoea.",
+      "action": {
+        "kind": "call_care_team",
+        "within_hours": 24,
+        "contact": "care_team",
+        "script": "Please let your surgeon know about the sickness or diarrhoea, so they can advise you. Keep drinking fluids meanwhile."
+      },
+      "origin": "extracted",
+      "provenance": [{"document": "doc.072", "pages": [3], "quote": "If you become sick to your stomach or have diarrhea, contact your surgeon."}],
+      "review_notes": ["With an ileostomy, diarrhoea can dehydrate quickly. Consider a shorter time frame for those patients."]
+    },
+    {
+      "id": "colo.exp.recovery",
+      "name": "Expected recovery symptoms",
+      "tier": "expected",
+      "criteria": {"any_of": [
+        {"parameter": "low_appetite", "op": "present"},
+        {"parameter": "rectal_urge_or_mucus", "op": "present"}
+      ]},
+      "description": "Low appetite, or (if the rectum remains) feeling the urge to open your bowels or leaking a little mucus.",
+      "action": {"kind": "reassure", "script": "A low appetite and, if your rectum remains, some urge or mucus from the back passage are common in the first few weeks after bowel surgery. Tell us if it gets worse."},
+      "worsens_to": ["colo.rf.fever_wound"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.072", "pages": [3], "quote": "You may have little appetite for a couple of weeks after surgery."},
+        {"document": "doc.073", "pages": [1], "quote": "You may also leak stool or mucus from here during the first few weeks."}
+      ]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "colo.ci.temp", "parameter": "body_temperature"},
+    {"id": "colo.ci.bowels", "parameter": "hours_since_last_bowel_movement", "applies_when": {"variants_any": ["colo.stoma.none"]}},
+    {"id": "colo.ci.stoma", "parameter": "stoma_no_output_hours", "applies_when": {"variants_any": ["colo.stoma.colostomy", "colo.stoma.ileostomy"]}},
+    {"id": "colo.ci.tummy", "parameter": "swollen_abdomen"},
+    {"id": "colo.ci.vomit", "parameter": "persistent_vomiting"},
+    {"id": "colo.ci.pain", "parameter": "pain_increasing"},
+    {"id": "colo.ci.wound", "parameter": "wound_redness_spreading"},
+    {"id": "colo.ci.wound_leak", "parameter": "wound_discharge"},
+    {"id": "colo.ci.leg", "parameter": "calf_pain_or_swelling"},
+    {"id": "colo.ci.breathing", "parameter": "breathing_difficulty"},
+    {"id": "colo.ci.diarrhoea", "parameter": "diarrhoea"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "colo.sched.early",
+      "phases": ["colo.ph.early"],
+      "every_hours": 24,
+      "questions": ["colo.ci.temp", "colo.ci.bowels", "colo.ci.stoma", "colo.ci.tummy", "colo.ci.vomit", "colo.ci.pain", "colo.ci.wound", "colo.ci.leg", "colo.ci.breathing", "colo.ci.diarrhoea"],
+      "include_medication_check": true,
+      "remind_items": ["colo.walk", "colo.fluids", "colo.diet"]
+    },
+    {
+      "id": "colo.sched.recovery",
+      "phases": ["colo.ph.recovery"],
+      "every_hours": 72,
+      "questions": ["colo.ci.temp", "colo.ci.bowels", "colo.ci.stoma", "colo.ci.wound_leak", "colo.ci.pain"],
+      "remind_items": ["colo.walk"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Ask patients with a stoma when the bag last had anything in it on every early call. A silent stoma needs the surgeon.",
+    "The sources contain no follow-up schedule or stoma care detail. If asked, say the hospital will advise, and log the question."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.072 and doc.073", "author": "Claude Code"}]
+  }
+}

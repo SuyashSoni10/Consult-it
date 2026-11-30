@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.1",
+  "id": "malaria",
+  "version": 1,
+  "status": "draft",
+  "condition": {
+    "catalog_id": "malaria",
+    "name": "Malaria: treatment at home",
+    "aliases": ["malaria", "मलेरिया", "जाड़ा बुखार", "vivax", "falciparum"],
+    "category": "infectious_disease",
+    "codes": [{"system": "icd10", "code": "B54", "display": "Unspecified malaria"}],
+    "summary": {
+      "text": "Malaria is caused by a parasite spread by mosquitoes. It is curable with the full course of medicine. Falciparum malaria can become severe within 12 to 24 hours, so warning signs need urgent care.",
+      "spoken": "Malaria is caused by a parasite spread by mosquitoes. It can be cured if you take the full course of medicine. It can become serious quickly, so warning signs need urgent care."
+    }
+  },
+  "default_language": "en",
+  "languages": ["en", "hi"],
+  "anchor": "treatment_start",
+  "duration_days": 30,
+  "source_documents": ["doc.171", "doc.169"],
+
+  "variant_groups": [
+    {
+      "id": "mal.species",
+      "name": "Malaria species",
+      "question": "Which malaria was confirmed by the blood test?",
+      "options": [
+        {"id": "mal.species.vivax", "name": "P. vivax (or P. ovale)"},
+        {"id": "mal.species.falciparum", "name": "P. falciparum (or P. malariae)"},
+        {"id": "mal.species.mixed", "name": "Mixed infection"}
+      ]
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "mal.ph.first_days",
+      "name": "First 3 days of treatment",
+      "window": {"end": {"offset_days": 3}},
+      "risk": "high",
+      "summary": "The main treatment course. Fever should improve within a day or two. Severe malaria can develop within 12 to 24 hours, so watch closely.",
+      "goals": ["Take every dose, after food", "Watch for warning signs"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.171", "pages": [13], "quote": "They may sometimes develop suddenly over a span of time as short as 12 -24 hours and may lead to death"}]
+    },
+    {
+      "id": "mal.ph.primaquine",
+      "name": "Days 4 to 14",
+      "window": {"start": {"offset_days": 3}, "end": {"offset_days": 14}},
+      "risk": "moderate",
+      "summary": "For vivax or mixed malaria, primaquine continues for 14 days to stop the malaria coming back.",
+      "applies_when": {"variants_any": ["mal.species.vivax", "mal.species.mixed"]},
+      "origin": "extracted",
+      "provenance": [{"document": "doc.169", "pages": [8], "quote": "The relapse rate in vivax malaria in India is around 30%. For its prevention, primaquine may be given at a dose of 0.25 mg/kg daily for 14 days under supervision."}]
+    },
+    {
+      "id": "mal.ph.after",
+      "name": "After treatment",
+      "window": {"start": {"offset_days": 14}},
+      "risk": "low",
+      "summary": "Treatment is complete. If the fever comes back, get tested again.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.171", "pages": [11], "quote": "To come back immediately, if there is no improvement after 24 hours, if the situation gets worse or the fever comes back."}]
+    }
+  ],
+
+  "guidance": [
+    {
+      "id": "mal.complete_course",
+      "topic": "medications",
+      "directive": "do",
+      "statement": "Take the full course of malaria medicine exactly as prescribed, even if you feel better. If the treatment is not completed, malaria can come back more serious and harder to treat.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.171", "pages": [11], "quote": "That if the treatment is not completed as prescribed, the disease may manifest again with more serious features and more difficult to treat."}]
+    },
+    {
+      "id": "mal.with_food",
+      "topic": "medications",
+      "directive": "do",
+      "statement": "Don't take your malaria medicine on an empty stomach; take it after food.",
+      "importance": "important",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.169", "pages": [11], "quote": "Avoid starting treatment on an empty stomach."},
+        {"document": "doc.171", "pages": [9], "quote": "PQ tablets should be taken after a meal; not on an empty stomach."}
+      ]
+    },
+    {
+      "id": "mal.pregnancy_falciparum",
+      "topic": "follow_up_care",
+      "directive": "do",
+      "applies_when": {"pregnant": true, "variants_any": ["mal.species.falciparum", "mal.species.mixed"]},
+      "statement": "Falciparum malaria in pregnancy is serious and needs different medicines. Go to the nearest health centre or hospital immediately, without delay.",
+      "importance": "critical",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.171", "pages": [9], "quote": "As pregnant women having falciparum malaria require different medicines, they should be directed to go to the nearest PHC or hospital"},
+        {"document": "doc.171", "pages": [14], "quote": "In pregnancy, malaria, especially P.falciparum is a serious disease"}
+      ]
+    },
+    {
+      "id": "mal.mosquito_net",
+      "topic": "infection_prevention",
+      "directive": "do",
+      "lifelong": true,
+      "statement": "Sleep under a mosquito net every night, preferably an insecticide-treated one. It is the best way to prevent malaria, for you and your family.",
+      "importance": "important",
+      "mention_proactively": true,
+      "origin": "extracted",
+      "provenance": [{"document": "doc.171", "pages": [11], "quote": "insecticide treated net) is the best way to prevent malaria."}]
+    },
+    {
+      "id": "mal.fever_expect",
+      "topic": "what_to_expect",
+      "directive": "info",
+      "statement": "Paracetamol brings the fever down within about half an hour, but it doesn't cure malaria, so the fever can rise again after 4 to 6 hours. The malaria medicine is what cures it.",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.171", "pages": [10], "quote": "Paracetamol usually brings down fever from any cause within half an hour. However, paracetamol does not cure the disease that is causing the fever. So, its effect does not last long. The fever remains low for about 4-6 hours, and then the fever can rise again."}]
+    }
+  ],
+
+  "medication_rules": [
+    {
+      "id": "mal.med.vivax_course",
+      "directive": "info",
+      "applies_when": {"variants_any": ["mal.species.vivax"]},
+      "drug_classes": ["antimalarial"],
+      "drugs": ["chloroquine", "primaquine"],
+      "statement": "For vivax malaria the treatment is chloroquine for 3 days, plus primaquine every day for 14 days. Primaquine stops the malaria coming back.",
+      "rationale": "Without primaquine, about 3 in 10 vivax infections come back.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.171", "pages": [3], "quote": "Positive for P. vivax Treat with: CQ 3 days + PQ 0.25 mg per kg body weight daily for 14 days"},
+        {"document": "doc.169", "pages": [8], "quote": "The relapse rate in vivax malaria in India is around 30%."}
+      ]
+    },
+    {
+      "id": "mal.med.falciparum_course",
+      "directive": "info",
+      "applies_when": {"variants_any": ["mal.species.falciparum"]},
+      "drug_classes": ["antimalarial"],
+      "drugs": ["artesunate", "sulfadoxine-pyrimethamine", "artemether-lumefantrine", "primaquine"],
+      "statement": "For falciparum malaria the treatment is an artemisinin combination (ACT) for 3 days, plus a single dose of primaquine on the second day.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.171", "pages": [3], "quote": "In other states: Treat with: ACT-SP for 3 days + PQ Single dose on second day"}]
+    },
+    {
+      "id": "mal.med.mixed_course",
+      "directive": "info",
+      "applies_when": {"variants_any": ["mal.species.mixed"]},
+      "drug_classes": ["antimalarial"],
+      "drugs": ["artesunate", "sulfadoxine-pyrimethamine", "artemether-lumefantrine", "primaquine"],
+      "statement": "For mixed malaria the treatment is a full course of artemisinin combination (ACT) plus primaquine every day for 14 days.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.171", "pages": [9], "quote": "All mixed infections should be treated with full course of ACT and Primaquine 0.25 mg per kg body weight daily for 14 days."}]
+    },
+    {
+      "id": "mal.med.primaquine_contraindications",
+      "directive": "dont",
+      "drugs": ["primaquine"],
+      "statement": "Primaquine must not be given to pregnant women, babies under one year old, or people with G6PD deficiency. Tell your doctor if any of these applies.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.171", "pages": [6], "quote": "Primaquine is contraindicated in infants, pregnant women and individuals with G6PD deficiency."},
+        {"document": "doc.171", "pages": [4], "quote": "Note: PQ is contra-indicated in pregnancy and in children under 1 year (Infant)."}
+      ]
+    },
+    {
+      "id": "mal.med.quinine_pregnancy",
+      "directive": "caution",
+      "applies_when": {"pregnant": true},
+      "drugs": ["quinine"],
+      "statement": "If you are taking quinine in pregnancy, never take it on an empty stomach, and eat regularly while on it; it can cause low blood sugar.",
+      "importance": "critical",
+      "origin": "extracted",
+      "provenance": [{"document": "doc.171", "pages": [9], "quote": "Quinine may induce hypoglycemia; pregnant women should not start taking quinine on an empty stomach and should eat regularly, while on quinine treatment."}]
+    },
+    {
+      "id": "mal.med.paracetamol",
+      "directive": "caution",
+      "drug_classes": ["paracetamol"],
+      "statement": "Paracetamol is safe at any age and in pregnancy, at the dose for your age, up to 3 or 4 times a day if needed. If the fever is mild and bearable, you don't need it.",
+      "importance": "routine",
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.171", "pages": [10], "quote": "Paracetamol can be safely given at any age and even during pregnancy"},
+        {"document": "doc.171", "pages": [10], "quote": "If the fever is not very high, and the patient is able to tolerate the fever, there is no need to give paracetamol."}
+      ]
+    }
+  ],
+
+  "symptom_rules": [
+    {
+      "id": "mal.rf.severe",
+      "name": "Danger signs of severe malaria",
+      "tier": "emergency",
+      "criteria": {"any_of": [
+        {"parameter": "drowsiness_or_confusion", "op": "present"},
+        {"parameter": "too_weak_to_walk", "op": "present"},
+        {"parameter": "seizure", "op": "present"},
+        {"parameter": "unable_to_keep_fluids_down", "op": "present"},
+        {"parameter": "headache_worsening", "op": "present"},
+        {"parameter": "severe_dehydration", "op": "present"},
+        {"parameter": "sudden_vision_problem", "op": "present"},
+        {"parameter": "bleeding_gums_or_nose", "op": "present"},
+        {"parameter": "blood_in_vomit_or_stool", "op": "present"},
+        {"parameter": "jaundice", "op": "present"},
+        {"parameter": "dark_urine", "op": "present"},
+        {"parameter": "breathing_difficulty", "op": "present"},
+        {"parameter": "body_temperature", "op": "gt", "value": 104, "unit": "[degF]"},
+        {"parameter": "systolic_bp", "op": "lt", "value": 80, "unit": "mm[Hg]"},
+        {"parameter": "body_temperature", "op": "lt", "value": 35, "unit": "Cel"}
+      ]},
+      "description": "Confusion, drowsiness or extreme weakness (too weak to walk); fits or muscle twitching; continuous vomiting and not keeping medicine down; a headache that keeps getting worse; severe dehydration (dry skin, sunken face); blurred vision or eyes hurting in light; bleeding; yellow eyes or skin; dark urine; difficulty breathing; very high fever above 104 °F; or a very low temperature.",
+      "lay_phrases": [{"language": "en", "phrases": ["not making sense", "can't stand up", "had a fit", "vomiting all the medicine", "eyes are yellow", "urine is black"]}, {"language": "hi", "phrases": ["बहुत सुस्ती", "खड़े नहीं हो पा रहे", "दौरा पड़ा", "दवा उल्टी में निकल गई", "आंखें पीली", "पेशाब काला"]}],
+      "action": {
+        "kind": "go_to_emergency",
+        "within_hours": 0,
+        "contact": "nearest_emergency_department",
+        "speak_verbatim": true,
+        "notify_care_team": true,
+        "script": {
+          "text": "These are signs of severe malaria, which is an emergency. Please go to the nearest hospital right now. Do not wait. Your care team is being informed.",
+          "translations": [{"language": "hi", "text": "ये गंभीर मलेरिया के संकेत हैं, जो एक इमरजेंसी है। कृपया अभी तुरंत नज़दीकी अस्पताल जाएं। इंतज़ार न करें। आपकी केयर टीम को सूचना भेजी जा रही है।"}]
+        }
+      },
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.171", "pages": [15], "quote": "b) Continuous vomiting and inability to retain oral drugs. c) Headache continues to increase d) Severe dehydration – dry, parched skin, sunken face e) Too weak to walk in the absence of any other obvious reason f) Change in sensorium e.g. confusion, drowsiness, blurring of vision,"},
+        {"document": "doc.171", "pages": [15], "quote": "photophobia, disorientation g) Convulsions or muscle twitchings h) Bleeding and clotting disorders i) Suspicion of severe anaemia j) Jaundice k) Hypothermia"},
+        {"document": "doc.171", "pages": [13], "quote": "Severe malaria is clinically characterized by confusion or drowsiness with extreme weakness (prostration)."},
+        {"document": "doc.169", "pages": [14], "quote": "Hyperthermia (Temperature >104 o F)"},
+        {"document": "doc.169", "pages": [13], "quote": "Circulatory collapse/shock (Systolic BP <80 mm Hg, <70 mm Hg in children)"}
+      ],
+      "review_notes": ["Prototype: threshold set by Claude Code (no clinician review): hypothermia = temperature below 35 C.", 
+        "These are clinician referral criteria reworded for patients. 'Suspicion of severe anaemia' is not included because patients can't assess it.",
+        "The source gives no number for hypothermia."
+      ]
+    },
+    {
+      "id": "mal.rf.primaquine_reaction",
+      "name": "Possible primaquine reaction",
+      "tier": "urgent_visit",
+      "applies_when": {"variants_any": ["mal.species.vivax", "mal.species.mixed"]},
+      "active": {"end": {"offset_days": 15}},
+      "criteria": {"any_of": [
+        {"parameter": "dark_urine", "op": "present"},
+        {"parameter": "jaundice", "op": "present"},
+        {"parameter": "blue_lips_or_fingertips", "op": "present"},
+        {"parameter": "severe_abdominal_pain", "op": "present"},
+        {"parameter": "persistent_vomiting", "op": "present"}
+      ]},
+      "description": "While taking primaquine: dark urine, yellow eyes, bluish lips, tummy pain, nausea or vomiting.",
+      "action": {
+        "kind": "visit_clinic",
+        "within_hours": 2,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "Stop the primaquine now, and see your doctor straight away. These can be signs of a reaction to it."
+      },
+      "worsens_to": ["mal.rf.severe"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.169", "pages": [9], "quote": "Patient should be advised to stop primaquine immediately if he develops symptoms like dark coloured urine, yellow conjunctiva, bluish discolouration of lips, abdominal pain, nausea, vomiting etc. and should report to the doctor immediately."}],
+      "review_notes": ["Dark urine and jaundice also appear in the severe-malaria rule; the emergency rule takes priority. Confirm how the agent should combine the two."]
+    },
+    {
+      "id": "mal.rf.not_improving",
+      "name": "No improvement, or fever coming back",
+      "tier": "urgent_visit",
+      "criteria": {"any_of": [
+        {"parameter": "feels_feverish", "op": "present", "sustained_hours": 24},
+        {"parameter": "body_temperature", "op": "gte", "value": 100, "unit": "[degF]", "sustained_hours": 24}
+      ]},
+      "description": "No improvement 24 hours after starting treatment, getting worse, or the fever coming back after it had gone.",
+      "action": {
+        "kind": "visit_clinic",
+        "within_hours": 6,
+        "contact": "care_team",
+        "notify_care_team": true,
+        "script": "If you're not better a day after starting treatment, or the fever has come back, you need to be checked again. Please go back to your doctor or health centre today."
+      },
+      "worsens_to": ["mal.rf.severe"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.171", "pages": [11], "quote": "To come back immediately, if there is no improvement after 24 hours, if the situation gets worse or the fever comes back."},
+        {"document": "doc.171", "pages": [15], "quote": "a) Persistence of fever after 24 hours of initial treatment."},
+        {"document": "doc.169", "pages": [11], "quote": "The patient should report back, if there is no improvement after 48 hours or if the situation deteriorates."}
+      ],
+      "review_notes": [
+        "Sources differ: doc.171 (2013) says 24 hours, doc.169 (2009) says 48 hours. This uses 24 hours.",
+        "The 100 °F fever threshold is assumed (taken from the dengue guideline); the malaria sources do not define fever."
+      ]
+    },
+    {
+      "id": "mal.sc.vomited_dose",
+      "name": "Vomited a dose",
+      "tier": "self_care",
+      "criteria": {"parameter": "vomited_medicine_dose", "op": "present"},
+      "description": "Vomiting within 30 minutes of a dose of malaria medicine.",
+      "action": {"kind": "self_care", "script": "If you vomit within half an hour of a dose, rest for 15 minutes and then take that dose again. If you vomit the repeat dose too, go to the hospital."},
+      "self_care": ["Rest for 15 minutes", "Take the same dose again (from a new strip, if your health worker says so)", "If you vomit it again, go to the hospital: that counts as severe malaria"],
+      "worsens_to": ["mal.rf.severe"],
+      "origin": "extracted",
+      "provenance": [
+        {"document": "doc.169", "pages": [11], "quote": "Dose should be repeated if vomiting occurs within 30 minutes."},
+        {"document": "doc.171", "pages": [11], "quote": "If the patient vomits the first dose again, it is considered a case of severe malaria"}
+      ]
+    },
+    {
+      "id": "mal.exp.fever_first_day",
+      "name": "Fever on the first day of treatment",
+      "tier": "expected",
+      "active": {"end": {"offset_days": 1}},
+      "criteria": {"parameter": "feels_feverish", "op": "present"},
+      "description": "Fever that comes and goes in the first day of treatment.",
+      "action": {"kind": "reassure", "script": "Fever can go up and down in the first day of treatment. Paracetamol helps for a few hours, and the malaria medicine is what cures it. Keep taking every dose."},
+      "self_care": ["Paracetamol at the dose for your age if the fever is high", "Drink fluids"],
+      "worsens_to": ["mal.rf.not_improving"],
+      "origin": "extracted",
+      "provenance": [{"document": "doc.171", "pages": [10], "quote": "The fever remains low for about 4-6 hours, and then the fever can rise again."}]
+    }
+  ],
+
+  "check_in_questions": [
+    {"id": "mal.ci.fever", "parameter": "feels_feverish"},
+    {"id": "mal.ci.temp", "parameter": "body_temperature", "required": false},
+    {"id": "mal.ci.vomit", "parameter": "unable_to_keep_fluids_down"},
+    {"id": "mal.ci.dose_vomited", "parameter": "vomited_medicine_dose"},
+    {"id": "mal.ci.drowsy", "parameter": "drowsiness_or_confusion"},
+    {"id": "mal.ci.weak", "parameter": "too_weak_to_walk"},
+    {"id": "mal.ci.urine", "parameter": "dark_urine"},
+    {"id": "mal.ci.jaundice", "parameter": "jaundice"}
+  ],
+  "check_in_schedules": [
+    {
+      "id": "mal.sched.first_days",
+      "phases": ["mal.ph.first_days"],
+      "every_hours": 24,
+      "questions": ["mal.ci.fever", "mal.ci.temp", "mal.ci.vomit", "mal.ci.dose_vomited", "mal.ci.drowsy", "mal.ci.weak", "mal.ci.urine", "mal.ci.jaundice"],
+      "include_medication_check": true,
+      "remind_items": ["mal.complete_course", "mal.with_food"]
+    },
+    {
+      "id": "mal.sched.primaquine",
+      "phases": ["mal.ph.primaquine"],
+      "every_hours": 72,
+      "questions": ["mal.ci.fever", "mal.ci.urine", "mal.ci.jaundice"],
+      "include_medication_check": true,
+      "remind_items": ["mal.complete_course", "mal.mosquito_net"]
+    },
+    {
+      "id": "mal.sched.after",
+      "phases": ["mal.ph.after"],
+      "every_hours": 168,
+      "questions": ["mal.ci.fever"],
+      "remind_items": ["mal.mosquito_net"]
+    }
+  ],
+
+  "agent_instructions": [
+    "Never give doses: malaria doses depend on age, weight, species and region, and come only from the prescription.",
+    "On every call during the 14-day primaquine course, ask whether today's dose was taken and whether the urine is dark.",
+    "Any pregnant woman with falciparum or mixed malaria should be told to go to a hospital immediately."
+  ],
+  "governance": {
+    "authors": [{"name": "Claude Code (AI extraction)", "role": "draft extraction; needs clinician review"}],
+    "changelog": [{"version": 1, "date": "2026-11-29", "summary": "Extracted from doc.171 and doc.169 (clinician guidelines)", "author": "Claude Code"}]
+  }
+}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<h1>Dashboard</h1>
+<p class="muted">Alerts raised on calls, patients on a recovery plan, and recent calls.</p>
+<h2>Open alerts</h2>
+{% set back = "/" %}{% include "_escalations.html" %}
+<h2>Patients</h2>
+{% if patients %}
+<table>
+  <tr><th>Patient</th><th>Recovery plan</th><th>Language</th><th>Open alerts</th><th>Last call</th></tr>
+  {% for p in patients %}
+  <tr>
+    <td><a href="/patients/{{ p.code }}">{{ p.name }}</a><div class="small muted">{{ p.code }}</div></td>
+    <td>{{ p.conditions | join(', ') or '—' }}</td>
+    <td>{{ p.language }}</td>
+    <td>{% if p.open_escalations %}<span class="tier tier-contact_doctor">{{ p.open_escalations }}</span>{% else %}<span class="muted">0</span>{% endif %}</td>
+    <td class="small">{{ p.last_call_at | local }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<div class="empty">No patients enrolled. Run <code>uv run python -m app.db.demo</code> to add demo patients.</div>{% endif %}
+<h2>Recent calls</h2>
+{% set show_patient = true %}{% include "_calls.html" %}
+{% endblock %}
