@@ -2,56 +2,72 @@
 
 import {
   Activity,
-  ArrowDownLeft,
   Bell,
   CalendarDays,
   ChevronRight,
   CircleHelp,
   Mic,
+  Phone,
   Plus,
+  RefreshCw,
   ShieldCheck,
   Users,
   X,
 } from 'lucide-react'
 import { StatusBadge } from '@/components/common/StatusBadge'
-import { getActivePhase } from '@/lib/data/seed'
-import type { EscalationItem, PatientCase } from '@/types/care'
+import type { CallSummary, EscalationView, PatientSummary } from '@/types/care'
 
 interface PatientsListViewProps {
-  patients: PatientCase[]
-  escalations: EscalationItem[]
+  patients: PatientSummary[]
+  calls: CallSummary[]
+  escalations: EscalationView[]
+  loading: boolean
   filter: string
   setFilter: (value: string) => void
   query: string
   voiceNotice: string
   onDismissVoice: () => void
-  onOpenCase: (patientId: string) => void
+  onRefresh: () => void
+  onOpenCase: (patientCode: string) => void
   onNewConsultation: () => void
+}
+
+function formatDateTime(value: string | null): string {
+  if (!value) return 'No calls yet'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  return date.toLocaleString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 }
 
 export function PatientsListView({
   patients,
+  calls,
   escalations,
+  loading,
   filter,
   setFilter,
   query,
   voiceNotice,
   onDismissVoice,
+  onRefresh,
   onOpenCase,
   onNewConsultation,
 }: PatientsListViewProps) {
   const filtered = patients.filter((p) => {
-    const matchesStatus = filter === 'All' || p.status === filter
-    const matchesSearch = `${p.name} ${p.condition} ${p.caseNo}`.toLowerCase().includes(query.toLowerCase())
-    return matchesStatus && matchesSearch
+    const hasOpenAlert = p.open_escalations > 0
+    const matchesStatus =
+      filter === 'All' || (filter === 'Open alerts' && hasOpenAlert) || (filter === 'On track' && !hasOpenAlert)
+    const haystack = `${p.name} ${p.code} ${p.conditions.join(' ')}`.toLowerCase()
+    return matchesStatus && haystack.includes(query.toLowerCase())
   })
 
-  const openEscCountFor = (patientId: string) =>
-    escalations.filter((esc) => esc.patientId === patientId && esc.status === 'open').length
-
-  const totalOpenEscalations = escalations.filter((esc) => esc.status === 'open').length
-  const attentionCount = patients.filter((p) => p.status === 'Needs attention' || p.status === 'Red flag').length
-  const checkInsLogged = patients.reduce((sum, p) => sum + p.summaries.length, 0)
+  const attentionCount = patients.filter((p) => p.open_escalations > 0).length
+  const totalOpenEscalations = escalations.filter((e) => e.status === 'open').length
 
   return (
     <div className="workspace-content">
@@ -59,27 +75,24 @@ export function PatientsListView({
         <div>
           <div className="eyebrow">DOCTOR WORKSPACE · OVERVIEW</div>
           <h1>
-            Good morning, Dr. Mehta <span className="wave">✳</span>
+            Care team workspace <span className="wave">✳</span>
           </h1>
-          <p>Monitor patient care journeys, active alerts, and open questions.</p>
+          <p>Live patient episodes, call transcripts, readings, and clinical escalations from Postop.</p>
         </div>
-        <button className="button button-primary mobile-new" onClick={onNewConsultation}>
-          <Plus size={16} /> New consultation
-        </button>
+        <div className="detail-header-actions">
+          <button className="button button-outline" onClick={onRefresh} disabled={loading}>
+            <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Refresh
+          </button>
+          <button className="button button-primary mobile-new" onClick={onNewConsultation}>
+            <Plus size={16} /> Enrol patient
+          </button>
+        </div>
       </div>
 
       {voiceNotice && (
         <div className="voice-command-result">
           <Mic size={16} />
           <span>{voiceNotice}</span>
-          <button
-            onClick={() => {
-              onDismissVoice()
-              onOpenCase('ravi')
-            }}
-          >
-            Open Ravi&apos;s case <ArrowDownLeft size={14} />
-          </button>
           <button className="icon-btn" onClick={onDismissVoice} aria-label="Dismiss voice command">
             <X size={15} />
           </button>
@@ -92,10 +105,10 @@ export function PatientsListView({
             <Users size={18} />
           </span>
           <div>
-            <small>Active cases</small>
-            <strong>{String(patients.filter((p) => p.status !== 'Closed').length).padStart(2, '0')}</strong>
+            <small>Enrolled patients</small>
+            <strong>{String(patients.length).padStart(2, '0')}</strong>
           </div>
-          <span className="metric-note">Approved plans</span>
+          <span className="metric-note">Active in database</span>
         </div>
 
         <div className="metric-card">
@@ -106,7 +119,7 @@ export function PatientsListView({
             <small>Need attention</small>
             <strong>{String(attentionCount).padStart(2, '0')}</strong>
           </div>
-          <span className="metric-note muted">Amber or red flag</span>
+          <span className="metric-note muted">Patients with open alerts</span>
         </div>
 
         <div className="metric-card">
@@ -114,10 +127,10 @@ export function PatientsListView({
             <CalendarDays size={18} />
           </span>
           <div>
-            <small>Check-in summaries</small>
-            <strong>{String(checkInsLogged).padStart(2, '0')}</strong>
+            <small>Recent calls</small>
+            <strong>{String(calls.length).padStart(2, '0')}</strong>
           </div>
-          <span className="metric-note">Recorded</span>
+          <span className="metric-note">Stored transcripts</span>
         </div>
 
         <div className="metric-card">
@@ -128,14 +141,14 @@ export function PatientsListView({
             <small>Open escalations</small>
             <strong>{String(totalOpenEscalations).padStart(2, '0')}</strong>
           </div>
-          <span className="metric-note muted">Awaiting your reply</span>
+          <span className="metric-note muted">Awaiting review</span>
         </div>
       </div>
 
       <div className="patients-heading">
         <div>
-          <h2>Patient journeys</h2>
-          <p>Care plans, active phases, and live clinical status</p>
+          <h2>Patients</h2>
+          <p>Active recovery plans and latest helpline activity</p>
         </div>
         <button className="button button-outline" onClick={onNewConsultation}>
           <Plus size={15} /> Add patient
@@ -143,14 +156,14 @@ export function PatientsListView({
       </div>
 
       <div className="filter-row">
-        {['All', 'Red flag', 'Needs attention', 'On track', 'Closed'].map((tab) => (
+        {['All', 'Open alerts', 'On track'].map((tab) => (
           <button
             key={tab}
             className={`filter-chip ${filter === tab ? 'active' : ''}`}
             onClick={() => setFilter(tab)}
           >
             {tab}
-            {tab === 'Red flag' && patients.some((p) => p.status === 'Red flag') && <i className="filter-dot" />}
+            {tab === 'Open alerts' && attentionCount > 0 && <i className="filter-dot" />}
           </button>
         ))}
         <span className="result-count">{filtered.length} patients</span>
@@ -158,13 +171,9 @@ export function PatientsListView({
 
       <div className="patient-list">
         {filtered.map((p, index) => {
-          const activePhase = getActivePhase(p)
-          const unreadAlerts = p.alerts.filter((a) => !a.acknowledged).length
-          const openEsc = openEscCountFor(p.id)
-          const pct = Math.min(100, Math.round((p.day / Math.max(1, p.tenure)) * 100))
-
+          const status = p.open_escalations > 0 ? 'Needs attention' : 'On track'
           return (
-            <article className="patient-row" key={p.id}>
+            <article className="patient-row" key={p.code}>
               <div className={`patient-avatar avatar-${index % 3}`}>
                 {p.name
                   .split(' ')
@@ -176,51 +185,84 @@ export function PatientsListView({
               <div className="patient-primary">
                 <div className="patient-name-line">
                   <h3>{p.name}</h3>
-                  <StatusBadge status={p.status} />
+                  <StatusBadge status={status} />
                 </div>
                 <p>
-                  {p.age} yrs <span>·</span> {p.condition} <span>·</span> Case #{p.caseNo}
+                  {p.code} <span>·</span> {p.conditions.join(', ') || 'No active plan'} <span>·</span>{' '}
+                  {p.language.toUpperCase()}
                 </p>
               </div>
 
               <div className="journey-progress">
                 <div className="progress-label">
-                  <span>Care plan</span>
-                  <b>
-                    Day {p.day} <span>of {p.tenure}</span>
-                  </b>
+                  <span>Last call</span>
+                  <b>{formatDateTime(p.last_call_at)}</b>
                 </div>
-                <div className="progress-track">
-                  <i style={{ width: `${pct}%` }} />
-                </div>
-                <span className="phase-label">{activePhase.name}</span>
+                <span className="phase-label">{p.conditions[0] ?? 'Awaiting care plan'}</span>
               </div>
 
               <div className="patient-counts">
                 <div>
                   <Bell size={14} />
-                  <b>{unreadAlerts}</b>
+                  <b>{p.open_escalations}</b>
                   <span>alerts</span>
                 </div>
                 <div>
                   <CircleHelp size={14} />
-                  <b>{openEsc}</b>
-                  <span>open</span>
+                  <b>{p.conditions.length}</b>
+                  <span>plans</span>
                 </div>
               </div>
 
-              <button className="button button-outline open-case" onClick={() => onOpenCase(p.id)}>
+              <button className="button button-outline open-case" onClick={() => onOpenCase(p.code)}>
                 Open case <ChevronRight size={14} />
               </button>
             </article>
           )
         })}
 
-        {filtered.length === 0 && <div className="empty-state">No patients match your current filter.</div>}
+        {!loading && filtered.length === 0 && (
+          <div className="empty-state">No patients match your current filter.</div>
+        )}
       </div>
 
+      {calls.length > 0 && (
+        <section className="surface-card" style={{ marginTop: 20 }}>
+          <div className="section-title">
+            <div className="section-title-left">
+              <span className="section-icon">
+                <Phone size={17} />
+              </span>
+              <h3>Recent helpline calls</h3>
+            </div>
+            <span className="badge count-badge">{calls.length} logged</span>
+          </div>
+          <div className="summary-stack">
+            {calls.slice(0, 6).map((call) => (
+              <article className="summary-card" key={call.id}>
+                <div className="summary-date">
+                  <span>
+                    {call.patient_name ?? 'Unidentified caller'}
+                    {call.patient_code ? ` · ${call.patient_code}` : ''} · {call.direction} · {call.turns} turns
+                  </span>
+                  <StatusBadge status={call.status} />
+                </div>
+                <p className="brief-copy" style={{ margin: '6px 0' }}>
+                  {call.summary || `Started ${formatDateTime(call.started_at)}`}
+                </p>
+                {call.patient_code && (
+                  <button className="text-action" onClick={() => onOpenCase(call.patient_code!)}>
+                    Open patient record <ChevronRight size={13} />
+                  </button>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div className="bottom-note">
-        <ShieldCheck size={15} /> Nothing is visible to patients until the doctor explicitly approves the case.
+        <ShieldCheck size={15} /> Urgency is evaluated deterministically by the backend clinical rule engine; transcripts are append-only.
       </div>
     </div>
   )

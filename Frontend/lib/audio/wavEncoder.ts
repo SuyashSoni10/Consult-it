@@ -1,6 +1,7 @@
 export interface RecordedWavAudio {
-  base64Wav: string
+  wavBlob: Blob
   durationMs: number
+  peak: number
 }
 
 const TARGET_SAMPLE_RATE = 16000
@@ -8,21 +9,10 @@ const TARGET_SAMPLE_RATE = 16000
 function downsampleBuffer(buffer: Float32Array, inputRate: number, outputRate: number): Float32Array {
   if (inputRate === outputRate) return buffer
   const ratio = inputRate / outputRate
-  const newLength = Math.round(buffer.length / ratio)
+  const newLength = Math.floor(buffer.length / ratio)
   const result = new Float32Array(newLength)
-  let offsetResult = 0
-  let offsetBuffer = 0
-  while (offsetResult < result.length) {
-    const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio)
-    let accum = 0
-    let count = 0
-    for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
-      accum += buffer[i]
-      count++
-    }
-    result[offsetResult] = count > 0 ? accum / count : 0
-    offsetResult++
-    offsetBuffer = nextOffsetBuffer
+  for (let i = 0; i < newLength; i++) {
+    result[i] = buffer[Math.floor(i * ratio)]
   }
   return result
 }
@@ -33,7 +23,7 @@ function writeAscii(view: DataView, offset: number, value: string): void {
   }
 }
 
-export function encodePcm16WavBase64(samples: Float32Array, sampleRate = TARGET_SAMPLE_RATE): string {
+export function encodePcm16WavBuffer(samples: Float32Array, sampleRate = TARGET_SAMPLE_RATE): ArrayBuffer {
   const buffer = new ArrayBuffer(44 + samples.length * 2)
   const view = new DataView(buffer)
 
@@ -51,20 +41,17 @@ export function encodePcm16WavBase64(samples: Float32Array, sampleRate = TARGET_
   writeAscii(view, 36, 'data')
   view.setUint32(40, samples.length * 2, true)
 
-  let offset = 44
+  const pcm = new Int16Array(buffer, 44)
   for (let i = 0; i < samples.length; i++) {
     const clamped = Math.max(-1, Math.min(1, samples[i]))
-    view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true)
-    offset += 2
+    pcm[i] = clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff
   }
 
-  const bytes = new Uint8Array(buffer)
-  let binary = ''
-  const chunkSize = 0x8000
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize))
-  }
-  return btoa(binary)
+  return buffer
+}
+
+export function encodePcm16WavBlob(samples: Float32Array, sampleRate = TARGET_SAMPLE_RATE): Blob {
+  return new Blob([encodePcm16WavBuffer(samples, sampleRate)], { type: 'audio/wav' })
 }
 
 export interface MicRecorderSession {
@@ -72,21 +59,35 @@ export interface MicRecorderSession {
 }
 
 export async function startWavMicRecording(): Promise<MicRecorderSession> {
-  if (typeof window === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
-    throw new Error('Microphone recording is unavailable in this browser.')
+  if (typeof window === 'undefined' || !window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+    throw new Error('Microphone recording requires HTTPS or http://localhost in this browser.')
   }
 
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-  const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+  })
+  const AudioCtx =
+    window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
   const audioCtx = new AudioCtx()
+  if (audioCtx.state === 'suspended') {
+    await audioCtx.resume()
+  }
+
   const source = audioCtx.createMediaStreamSource(stream)
   const processor = audioCtx.createScriptProcessor(4096, 1, 1)
   const chunks: Float32Array[] = []
+  let peak = 0
   const startedAt = Date.now()
 
   processor.onaudioprocess = (event) => {
     const input = event.inputBuffer.getChannelData(0)
     chunks.push(new Float32Array(input))
+    let sum = 0
+    for (let i = 0; i < input.length; i++) {
+      sum += input[i] * input[i]
+    }
+    const rms = Math.sqrt(sum / Math.max(1, input.length))
+    if (rms > peak) peak = rms
   }
 
   source.connect(processor)
@@ -112,8 +113,9 @@ export async function startWavMicRecording(): Promise<MicRecorderSession> {
 
       const downsampled = downsampleBuffer(merged, inputRate, TARGET_SAMPLE_RATE)
       return {
-        base64Wav: encodePcm16WavBase64(downsampled, TARGET_SAMPLE_RATE),
+        wavBlob: encodePcm16WavBlob(downsampled, TARGET_SAMPLE_RATE),
         durationMs: Date.now() - startedAt,
+        peak,
       }
     },
   }

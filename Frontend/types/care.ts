@@ -1,136 +1,204 @@
 export type AppMode = 'doctor' | 'patient' | 'call'
 export type DoctorView = 'patients' | 'consult' | 'detail' | 'alerts'
 export type Language = 'en' | 'hi'
-export type CaseStatus = 'On track' | 'Needs attention' | 'Red flag' | 'Closed'
-export type Severity = 'Mild' | 'Moderate' | 'Severe'
+export type SpeechMode = 'gnani' | 'browser' | 'off'
 
-export interface Medicine {
-  id: string
+export interface Capabilities {
+  hospital_name: string
+  emergency_number: string
+  timezone: string
+  llm_provider: string
+  llm_ready: boolean
+  speech_ready: boolean
+}
+
+export interface PatientSummary {
+  code: string
   name: string
-  purpose: string
-  dose: string
-  dosesPerDay: number
-  timings: string[]
-  startDay: number
-  endDay: number
-  takenSlots: string[]
+  language: string
+  conditions: string[]
+  open_escalations: number
+  last_call_at: string | null
 }
 
-export interface Phase {
-  id: string
+export interface EpisodeView {
+  plan_id: string
+  condition: string
+  template_id: string
+  diagnosis: string
+  procedure: string | null
+  day_number: number
+  anchor: string
+  phases: string[]
+  prescriptions: string[]
+}
+
+export interface ReadingView {
+  at: string
+  parameter: string
   name: string
-  lengthDays: number
-  checks: string[]
+  value: string
+  call_id: string | null
 }
 
-export interface LabTest {
+export interface DoseView {
+  at: string
+  prescription_id: string
+  status: string
+}
+
+export interface CallSummary {
   id: string
+  started_at: string
+  ended_at: string | null
+  direction: string
+  status: string
+  identified_by: string
+  summary: string | null
+  turns: number
+  patient_code: string | null
+  patient_name: string | null
+}
+
+export interface EscalationView {
+  id: string
+  created_at: string
+  tier: string
+  rule_id: string
   name: string
-  instructions: string
-  dueDay: number
-  completed: boolean
+  status: string
+  detected_by: string
+  call_id: string | null
+  patient_code: string
+  patient_name: string
 }
 
-export interface DangerSign {
-  id: string
-  symptom: string
-  keywords: string[]
-  emergencyInstruction: string
-}
-
-export interface AlertItem {
-  id: string
-  text: string
-  level: 'red' | 'amber'
-  time: string
-  acknowledged: boolean
-}
-
-export interface EscalationItem {
-  id: string
-  patientId: string
+export interface QuestionView {
+  at: string
   question: string
-  status: 'open' | 'answered' | 'delivered'
-  doctorReply?: string
-  createdAt: string
-  answeredAt?: string
+  call_id: string
+}
+
+export interface PatientDetail extends PatientSummary {
+  age: number
+  sex: string
+  phones: string[]
+  allergies: string[]
+  comorbidities: string[]
+  episodes: EpisodeView[]
+  readings: ReadingView[]
+  doses: DoseView[]
+  calls: CallSummary[]
+  escalations: EscalationView[]
+  unanswered: QuestionView[]
+}
+
+export interface TurnView {
+  seq: number
+  speaker: string
+  text: string
+  at: string
+  language: string | null
+  stt_confidence: number | null
+  plan_refs: Array<Record<string, string>>
+}
+
+export interface CallDetail extends CallSummary {
+  caller_number: string | null
+  language: string | null
+  transcript: TurnView[]
+  escalations: EscalationView[]
+  readings: ReadingView[]
+}
+
+export interface CarePlanOption {
+  id: string
+  version: number
+  name: string
+  status: string
+}
+
+export interface VariantGroupView {
+  id: string
+  name: string
+  question: string
+  required: boolean
+  multiple: boolean
+  options: Array<{ id: string; name: string }>
+}
+
+export interface PlanEventRequirement {
+  event: string
+  label: string
+  main: string
+}
+
+export interface Requirements {
+  id: string
+  version: number
+  name: string
+  duration_days: number
+  languages: string[]
+  anchor: string
+  events: PlanEventRequirement[]
+  variant_groups: VariantGroupView[]
+  contact_roles: string[]
+}
+
+export interface EnrolmentOptions {
+  plans: CarePlanOption[]
+  drug_classes: Array<{ id: string; name: string }>
+  comorbidities: Array<{ id: string; name: string }>
+  routes: string[]
+  timezone: string
+}
+
+export interface NewPatientPayload {
+  profile: Record<string, unknown>
+  plan: Record<string, unknown>
+  recovery_day?: number | null
+}
+
+export interface EnrolResult {
+  ok: boolean
+  patient_code: string | null
+  plan_id: string | null
+  problems: string[]
+}
+
+export interface AgentReply {
+  call_id: string
+  reply: string
+  language: string
+  identified: boolean
+  patient_code: string | null
+  end_call: boolean
+  transfer_to: string | null
+  escalations: Array<Record<string, unknown>>
+}
+
+export interface AudioReply extends AgentReply {
+  transcript: string
+  audio_b64: string | null
+}
+
+export interface EndedCall {
+  call_id: string
+  summary: string | null
+}
+
+export interface CallContextSnapshot {
+  identified: boolean
+  language?: string
+  system_prompt: string | null
+  profile: Record<string, unknown> | null
+  episodes: Array<{ template: string; plan: Record<string, unknown> }>
+  spoken_rules?: string[]
 }
 
 export interface TranscriptEntry {
-  role: 'patient' | 'agent'
+  role: 'patient' | 'agent' | 'system'
   text: string
   timestamp: string
-}
-
-export interface ConversationSummary {
-  id: string
-  date: string
-  channel: 'app' | 'call'
-  symptoms: string
-  missed: string
-  questions: string
-  alerts: string
-  transcript: TranscriptEntry[]
-}
-
-export interface AgentSessionState {
-  dangerChecked: boolean
-  phaseChecksRemaining: string[]
-  pendingClarification: boolean
-}
-
-export interface PatientCase {
-  id: string
-  name: string
-  age: number
-  phone: string
-  language: Language
-  condition: string
-  severity: Severity
-  precautions: string
-  caseNo: string
-  pin: string
-  approved: boolean
-  day: number
-  tenure: number
-  phases: Phase[]
-  checkInFrequency: 'Daily' | 'Twice Weekly' | 'Weekly'
-  status: CaseStatus
-  caregiverName?: string
-  caregiverPhone?: string
-  guardianName?: string
-  guardianPhone?: string
-  remarks: string
-  tips: string[]
-  medicines: Medicine[]
-  labTests: LabTest[]
-  dangerSigns: DangerSign[]
-  alerts: AlertItem[]
-  summaries: ConversationSummary[]
-  appointment: string
-}
-
-export interface ConsultationDraft {
-  patientMode: 'new' | 'existing'
-  existingPatientId: string
-  name: string
-  age: string
-  phone: string
-  language: Language
-  caregiverName: string
-  caregiverPhone: string
-  guardianName: string
-  guardianPhone: string
-  diagnosis: string
-  severity: Severity
-  precautions: string
-  dangerSigns: DangerSign[]
-  medicines: Medicine[]
-  labTests: LabTest[]
-  remarks: string
-  appointment: string
-  carePlanPreset: 'acute' | 'cardiac' | 'pregnancy' | 'custom'
-  tenureDays: number
-  checkInFrequency: 'Daily' | 'Twice Weekly' | 'Weekly'
-  phases: Phase[]
+  meta?: string
 }

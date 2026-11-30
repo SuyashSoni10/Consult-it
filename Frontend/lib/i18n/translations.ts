@@ -10,8 +10,7 @@ export const PATIENT_COPY: Record<
     welcomeEyebrow: string
     welcomeTitle: string
     welcomeBody: string
-    caseNumberLabel: string
-    pinLabel: string
+    patientCodeLabel: string
     caregiverToggle: string
     caregiverNameLabel: string
     signInBtn: string
@@ -20,20 +19,14 @@ export const PATIENT_COPY: Record<
     companionEyebrow: string
     careJourney: string
     dayLabel: string
-    ofLabel: string
-    doctorReplyTitle: string
-    listenReply: string
-    madeForYou: string
-    dailyTipsTitle: string
+    doctorAlertsTitle: string
     yourPlan: string
     todaysMedicines: string
-    doneLabel: string
-    markTaken: string
-    taken: string
-    nextVisit: string
+    recentReadings: string
+    recentCalls: string
     readyPrompt: string
     holdToTalk: string
-    wisprSubtitle: string
+    voiceSubtitle: string
     voiceCheckin: string
     howCanIHelp: string
     tryQuestion: string
@@ -41,7 +34,7 @@ export const PATIENT_COPY: Record<
     signOut: string
     quickWhy: string
     quickDanger: string
-    quickScope: string
+    quickFine: string
     callTitle: string
     enterCaseCall: string
     callSub: string
@@ -53,100 +46,86 @@ export const PATIENT_COPY: Record<
   }
 > = {
   en: {
-    brandTitle: 'Care companion',
-    brandSubtitle: 'YOUR DOCTOR, HERE FOR YOU',
+    brandTitle: 'Postop Companion',
+    brandSubtitle: 'CONNECTED RECOVERY HELPLINE',
     appTab: 'Patient app',
     callTab: 'Voice call',
     welcomeEyebrow: 'WELCOME BACK',
-    welcomeTitle: 'Your care, continued.',
-    welcomeBody: 'Sign in with your case number and PIN to stay connected with your doctor.',
-    caseNumberLabel: 'Case number',
-    pinLabel: '4-digit PIN',
+    welcomeTitle: 'Your recovery, supported.',
+    welcomeBody: 'Sign in with your Patient ID from your discharge summary to view your care plan and talk to the helpline.',
+    patientCodeLabel: 'Patient ID',
     caregiverToggle: "I'm a caregiver helping someone",
     caregiverNameLabel: 'Your name',
-    signInBtn: 'Sign in',
-    privacyNote: 'Only approved care plans are visible and kept private.',
-    helpPrompt: 'Need help? Ask your clinic for your case number and PIN.',
+    signInBtn: 'Open my plan',
+    privacyNote: 'Connected directly to the hospital care-plan service and clinical rule engine.',
+    helpPrompt: 'Need your Patient ID? Check your discharge summary or select a demo patient.',
     companionEyebrow: 'YOUR CARE COMPANION',
-    careJourney: 'YOUR CARE JOURNEY',
+    careJourney: 'ACTIVE CARE PLAN',
     dayLabel: 'Day',
-    ofLabel: 'of',
-    doctorReplyTitle: 'REPLY FROM DR. MEHTA',
-    listenReply: 'Listen to reply',
-    madeForYou: 'PERSONALIZED FOR YOU',
-    dailyTipsTitle: 'Your daily care tips',
-    yourPlan: 'YOUR PLAN',
-    todaysMedicines: "Today's medicines",
-    doneLabel: 'done',
-    markTaken: 'Mark taken',
-    taken: 'Taken',
-    nextVisit: 'NEXT APPOINTMENT',
-    readyPrompt: 'Tap or hold the mic to speak',
-    holdToTalk: 'Hold or tap to talk',
-    wisprSubtitle: 'Wispr Flow voice check-in',
+    doctorAlertsTitle: 'ACTIVE CARE ALERTS',
+    yourPlan: 'PRESCRIPTIONS',
+    todaysMedicines: 'Prescribed medicines',
+    recentReadings: 'Recent symptom & reading logs',
+    recentCalls: 'Recent helpline calls',
+    readyPrompt: 'Tap the mic to speak or type below',
+    holdToTalk: 'Tap to start voice check-in',
+    voiceSubtitle: 'Backed by LangChain + clinical safety rules',
     voiceCheckin: 'VOICE CHECK-IN',
-    howCanIHelp: 'How can I help today?',
-    tryQuestion: 'Tap a quick question below or speak using the microphone.',
+    howCanIHelp: 'How are you feeling today?',
+    tryQuestion: 'Tap a quick prompt below or speak using the microphone.',
     endAndSave: 'End check-in & save summary',
-    signOut: 'Switch account',
-    quickWhy: 'Why am I taking this tablet?',
-    quickDanger: 'I have chest pain',
-    quickScope: 'Can I stop my tablet tomorrow?',
-    callTitle: 'VOICE CALL MODE',
-    enterCaseCall: 'Enter your case number',
-    callSub: 'After connecting, everything is spoken aloud—no reading needed.',
-    callButton: 'Call my care companion',
-    tapToSpeak: 'Tap / hold to speak',
+    signOut: 'Switch patient',
+    quickWhy: 'Why am I taking my medicines?',
+    quickDanger: 'I am having severe pain and high fever',
+    quickFine: 'I am feeling fine today and took my medicine',
+    callTitle: 'VOICE CALL HELPLINE',
+    enterCaseCall: 'Connect to helpline',
+    callSub: 'Enter a Patient ID, phone number, or leave blank to identify yourself by voice.',
+    callButton: 'Start helpline call',
+    tapToSpeak: 'Tap to speak',
     listeningCaption: 'I am listening. Please speak clearly.',
     endCall: 'End call',
     emergencyFoot: 'For emergencies, call 108 immediately.',
   },
   hi: {
-    brandTitle: 'देखभाल साथी',
-    brandSubtitle: 'आपका डॉक्टर, हर कदम पर साथ',
+    brandTitle: 'पोस्टऑप साथी',
+    brandSubtitle: 'अस्पताल रिकवरी हेल्पलाइन',
     appTab: 'मरीज ऐप',
     callTab: 'वॉइस कॉल',
     welcomeEyebrow: 'स्वागत है',
-    welcomeTitle: 'नमस्ते, आपकी देखभाल जारी है।',
-    welcomeBody: 'अपने डॉक्टर से जुड़े रहने के लिए केस नंबर और 4 अंकों का PIN दर्ज करें।',
-    caseNumberLabel: 'केस नंबर',
-    pinLabel: '4 अंकों का PIN',
+    welcomeTitle: 'आपकी रिकवरी, हर कदम पर साथ।',
+    welcomeBody: 'अपना केयर प्लान देखने और हेल्पलाइन से बात करने के लिए डिस्चार्ज पेपर वाला पेशेंट आईडी दर्ज करें।',
+    patientCodeLabel: 'पेशेंट आईडी',
     caregiverToggle: 'मैं परिवार का सदस्य / देखभालकर्ता हूँ',
     caregiverNameLabel: 'आपका नाम',
-    signInBtn: 'साइन इन करें',
-    privacyNote: 'आपकी स्वास्थ्य जानकारी सुरक्षित है और केवल डॉक्टर की मंजूरी के बाद दिखती है।',
-    helpPrompt: 'मदद चाहिए? अपने क्लिनिक से केस नंबर और PIN पूछें।',
+    signInBtn: 'मेरा प्लान खोलें',
+    privacyNote: 'सीधे अस्पताल के केयर प्लान और सुरक्षा नियम इंजन से जुड़ा है।',
+    helpPrompt: 'पेशेंट आईडी नहीं पता? डिस्चार्ज पेपर देखें या डेमो मरीज चुनें।',
     companionEyebrow: 'आपका देखभाल साथी',
-    careJourney: 'आपका देखभाल सफर',
+    careJourney: 'सक्रिय केयर प्लान',
     dayLabel: 'दिन',
-    ofLabel: 'में से',
-    doctorReplyTitle: 'डॉ. मेहता का जवाब',
-    listenReply: 'जवाब सुनें',
-    madeForYou: 'आपके लिए खास सुझाव',
-    dailyTipsTitle: 'आज के देखभाल सुझाव',
-    yourPlan: 'आपकी दवाइयां',
-    todaysMedicines: 'आज की दवाइयां',
-    doneLabel: 'ली गई',
-    markTaken: 'दवा ली',
-    taken: 'ली गई',
-    nextVisit: 'अगली मुलाकात',
-    readyPrompt: 'बोलने के लिए माइक दबाएं',
-    holdToTalk: 'बोलने के लिए दबाएं',
-    wisprSubtitle: 'Wispr Flow वॉइस जांच',
+    doctorAlertsTitle: 'सक्रिय अलर्ट',
+    yourPlan: 'दवाइयां',
+    todaysMedicines: 'निर्धारित दवाइयां',
+    recentReadings: 'हाल के लक्षण और रीडिंग',
+    recentCalls: 'पिछली हेल्पलाइन कॉल्स',
+    readyPrompt: 'बोलने के लिए माइक दबाएं या नीचे लिखें',
+    holdToTalk: 'वॉइस जांच शुरू करें',
+    voiceSubtitle: 'LangChain और क्लिनिकल सुरक्षा नियमों से जुड़ा',
     voiceCheckin: 'वॉइस जांच',
-    howCanIHelp: 'आज मैं आपकी क्या मदद कर सकता हूँ?',
-    tryQuestion: 'नीचे दिया सवाल चुनें या माइक दबाकर बोलें।',
+    howCanIHelp: 'आज आपकी तबीयत कैसी है?',
+    tryQuestion: 'नीचे दिया विकल्प चुनें या माइक दबाकर बोलें।',
     endAndSave: 'बातचीत समाप्त करें और सारांश सेव करें',
-    signOut: 'लॉग आउट',
-    quickWhy: 'मैं यह गोली क्यों ले रहा हूँ?',
-    quickDanger: 'मुझे सीने में दर्द है',
-    quickScope: 'क्या मैं कल से गोली बंद कर दूं?',
-    callTitle: 'वॉइस कॉल मोड',
-    enterCaseCall: 'अपना केस नंबर दर्ज करें',
-    callSub: 'कॉल जुड़ने के बाद सब कुछ बोलकर बताया जाएगा।',
-    callButton: 'देखभाल साथी को कॉल करें',
+    signOut: 'मरीज बदलें',
+    quickWhy: 'मैं ये दवाइयां क्यों ले रहा हूँ?',
+    quickDanger: 'मुझे तेज बुखार और बहुत दर्द हो रहा है',
+    quickFine: 'आज तबीयत ठीक है और मैंने दवाई ले ली है',
+    callTitle: 'वॉइस कॉल हेल्पलाइन',
+    enterCaseCall: 'हेल्पलाइन से जुड़ें',
+    callSub: 'पेशेंट आईडी या फोन नंबर डालें, या कॉल पर बोलकर पहचान बताने के लिए खाली छोड़ें।',
+    callButton: 'हेल्पलाइन कॉल शुरू करें',
     tapToSpeak: 'बोलने के लिए दबाएं',
-    listeningCaption: 'मैं सुन रहा हूँ। कृपया बोलें।',
+    listeningCaption: 'मैं सुन रहा हूँ। कृपया साफ बोलें।',
     endCall: 'कॉल काटें',
     emergencyFoot: 'आपातकाल में तुरंत 108 पर कॉल करें।',
   },

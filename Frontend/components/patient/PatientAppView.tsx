@@ -4,8 +4,6 @@ import { useEffect, useState } from 'react'
 import {
   Activity,
   AlertCircle,
-  CalendarDays,
-  Check,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
@@ -16,203 +14,236 @@ import {
   Phone,
   Send,
   ShieldCheck,
-  Sparkles,
   UserRound,
   Volume2,
   X,
 } from 'lucide-react'
 import { useVoiceCapture } from '@/hooks/useVoiceCapture'
 import {
-  buildGreetingPrompt,
-  createInitialAgentState,
-  runStructuredPatientTurn,
-} from '@/lib/agent/patientAgent'
-import { speakText, stopSpeaking } from '@/lib/audio/speechSynthesis'
-import { getActivePhase } from '@/lib/data/seed'
+  endVoiceCall,
+  getPatient,
+  sendVoiceAudio,
+  sendVoiceTurn,
+  startVoiceCall,
+} from '@/lib/api/postop'
+import { speakReply, stopSpeaking } from '@/lib/audio/speechSynthesis'
 import { PATIENT_COPY } from '@/lib/i18n/translations'
 import type {
-  AgentSessionState,
-  ConversationSummary,
-  EscalationItem,
+  AgentReply,
+  Capabilities,
   Language,
-  PatientCase,
+  PatientDetail,
+  PatientSummary,
+  SpeechMode,
   TranscriptEntry,
 } from '@/types/care'
 
 interface PatientAppViewProps {
-  patients: PatientCase[]
-  escalations: EscalationItem[]
-  loginCase: string
-  setLoginCase: (value: string) => void
-  loginPin: string
-  setLoginPin: (value: string) => void
+  patients: PatientSummary[]
+  capabilities: Capabilities | null
+  speechMode: SpeechMode
+  loginCode: string
+  setLoginCode: (value: string) => void
   onSwitchToCallMode: () => void
-  onToggleMedicineSlot: (patientId: string, medIndex: number, slot: string) => void
-  onTriggerDangerAlert: (patientId: string, symptomText: string) => void
-  onCreateEscalation: (patientId: string, question: string) => void
-  onMarkEscalationsDelivered: (ids: string[]) => void
-  onSaveSummary: (patientId: string, summary: ConversationSummary) => void
+  onCallEnded: () => void
 }
 
 export function PatientAppView({
   patients,
-  escalations,
-  loginCase,
-  setLoginCase,
-  loginPin,
-  setLoginPin,
+  capabilities,
+  speechMode,
+  loginCode,
+  setLoginCode,
   onSwitchToCallMode,
-  onToggleMedicineSlot,
-  onTriggerDangerAlert,
-  onCreateEscalation,
-  onMarkEscalationsDelivered,
-  onSaveSummary,
+  onCallEnded,
 }: PatientAppViewProps) {
-  const [loggedInPatientId, setLoggedInPatientId] = useState<string | null>(null)
+  const [patient, setPatient] = useState<PatientDetail | null>(null)
+  const [loginLoading, setLoginLoading] = useState(false)
   const [loginError, setLoginError] = useState<string | null>(null)
   const [caregiverMode, setCaregiverMode] = useState(false)
   const [caregiverName, setCaregiverName] = useState('')
   const [language, setLanguage] = useState<Language>('en')
-  const [chatOpen, setChatOpen] = useState(false)
-  const [typedQuery, setTypedQuery] = useState('')
-  const [transcript, setTranscript] = useState<TranscriptEntry[]>([])
-  const [agentState, setAgentState] = useState<AgentSessionState | null>(null)
-  const [dismissedReplyIds, setDismissedReplyIds] = useState<Record<string, boolean>>({})
   const [helpOpen, setHelpOpen] = useState(false)
+
+  const [chatOpen, setChatOpen] = useState(false)
+  const [activeCallId, setActiveCallId] = useState<string | null>(null)
+  const [transcript, setTranscript] = useState<TranscriptEntry[]>([])
+  const [typedQuery, setTypedQuery] = useState('')
+  const [turnBusy, setTurnBusy] = useState(false)
+  const [chatError, setChatError] = useState<string | null>(null)
   const [speakingActive, setSpeakingActive] = useState(false)
 
-  const voice = useVoiceCapture(language)
+  const voice = useVoiceCapture(language, speechMode)
   const t = PATIENT_COPY[language]
-  const patient = patients.find((p) => p.id === loggedInPatientId) ?? null
 
   useEffect(() => {
     return () => stopSpeaking()
   }, [])
 
-  const answeredEscalations = patient
-    ? escalations.filter(
-        (esc) =>
-          esc.patientId === patient.id &&
-          (esc.status === 'answered' || esc.status === 'delivered') &&
-          esc.doctorReply &&
-          !dismissedReplyIds[esc.id],
-      )
-    : []
-
-  const latestDoctorReply = answeredEscalations[0]
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoginError(null)
-    const match = patients.find(
-      (p) => p.approved && p.caseNo === loginCase.trim() && p.pin === loginPin.trim(),
-    )
-    if (!match) {
-      setLoginError('Case not found or not yet approved. Check your case number and 4-digit PIN.')
-      return
-    }
-    setLoggedInPatientId(match.id)
-    setLanguage(match.language)
-    const initialState = createInitialAgentState(match)
-    setAgentState(initialState)
-    const greeting = buildGreetingPrompt(match, match.language, latestDoctorReply?.doctorReply)
-    setTranscript([
-      {
-        role: 'agent',
-        text: greeting,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      },
-    ])
+  const loadPatientRecord = async (code: string) => {
+    const detail = await getPatient(code.trim().toUpperCase())
+    setPatient(detail)
+    setLanguage(detail.language.startsWith('hi') ? 'hi' : 'en')
+    return detail
   }
 
-  const processPatientUtterance = (utterance: string) => {
-    if (!patient || !utterance.trim()) return
-    const currentState = agentState ?? createInitialAgentState(patient)
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!loginCode.trim()) return
+    setLoginError(null)
+    setLoginLoading(true)
+    try {
+      await loadPatientRecord(loginCode)
+    } catch (err) {
+      setLoginError(err instanceof Error ? err.message : 'Patient ID not found.')
+    } finally {
+      setLoginLoading(false)
+    }
+  }
+
+  const ensureCallStarted = async (): Promise<string | null> => {
+    if (activeCallId) return activeCallId
+    if (!patient) return null
+    setChatError(null)
+    setTurnBusy(true)
+    try {
+      const res = await startVoiceCall({
+        direction: 'inbound',
+        patient_code: patient.code,
+        provider: speechMode === 'gnani' ? 'gnani' : 'web',
+        language,
+      })
+      setActiveCallId(res.call_id)
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      setTranscript([{ role: 'agent', text: res.reply, timestamp: nowTime }])
+      void speakReply(res.reply, res.language, {
+        speechMode,
+        onStart: () => setSpeakingActive(true),
+        onEnd: () => setSpeakingActive(false),
+      })
+      return res.call_id
+    } catch (err) {
+      setChatError(err instanceof Error ? err.message : 'Unable to start check-in session')
+      return null
+    } finally {
+      setTurnBusy(false)
+    }
+  }
+
+  const appendAgentTurn = async (res: AgentReply, audioB64?: string | null) => {
     const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-
-    const outcome = runStructuredPatientTurn({
-      patient,
-      language,
-      utterance,
-      state: currentState,
-      escalations,
-    })
-
-    setAgentState(outcome.nextState)
-    setTranscript((prev) => [
-      ...prev,
-      { role: 'patient', text: utterance.trim(), timestamp: nowTime },
-      { role: 'agent', text: outcome.reply, timestamp: nowTime },
-    ])
-    setChatOpen(true)
-
-    if (outcome.dangerTriggered) {
-      onTriggerDangerAlert(patient.id, utterance.trim())
+    const items: TranscriptEntry[] = [{ role: 'agent', text: res.reply, timestamp: nowTime }]
+    for (const esc of res.escalations ?? []) {
+      items.push({
+        role: 'system',
+        text: `Care team alert raised (${String(esc.tier ?? 'urgent')}): ${String(esc.name ?? esc.rule_id ?? '')}`,
+        timestamp: nowTime,
+      })
     }
-    if (outcome.escalationCreated) {
-      onCreateEscalation(patient.id, outcome.escalationCreated)
-    }
-    if (outcome.deliveredEscalationIds.length > 0) {
-      onMarkEscalationsDelivered(outcome.deliveredEscalationIds)
-    }
-    for (const medIndex of outcome.markedMedicineIndices) {
-      const med = patient.medicines[medIndex]
-      const pendingSlot = med?.timings.find((slot) => !med.takenSlots.includes(slot)) ?? med?.timings[0]
-      if (med && pendingSlot && !med.takenSlots.includes(pendingSlot)) {
-        onToggleMedicineSlot(patient.id, medIndex, pendingSlot)
-      }
-    }
-
-    speakText(outcome.reply, language, {
+    setTranscript((prev) => [...prev, ...items])
+    await speakReply(res.reply, res.language, {
+      speechMode,
+      audioB64,
       onStart: () => setSpeakingActive(true),
       onEnd: () => setSpeakingActive(false),
     })
+    if (res.end_call && patient) {
+      setActiveCallId(null)
+      await loadPatientRecord(patient.code)
+      onCallEnded()
+    }
+  }
+
+  const processTextUtterance = async (utterance: string, confidence: number | null = null) => {
+    if (!patient || !utterance.trim()) return
+    setChatOpen(true)
+    const callId = await ensureCallStarted()
+    if (!callId) return
+
+    const cleaned = utterance.trim()
+    const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    setTranscript((prev) => [...prev, { role: 'patient', text: cleaned, timestamp: nowTime }])
+    setTurnBusy(true)
+    setChatError(null)
+    try {
+      const res = await sendVoiceTurn(callId, {
+        text: cleaned,
+        language,
+        stt_confidence: confidence,
+      })
+      await appendAgentTurn(res)
+    } catch (err) {
+      setChatError(err instanceof Error ? err.message : 'Failed to send turn to backend')
+    } finally {
+      setTurnBusy(false)
+    }
   }
 
   const handleToggleMic = async () => {
     stopSpeaking()
     setChatOpen(true)
-    if (voice.isListening) {
-      const res = await voice.stop()
-      const spoken = (res.text || voice.liveText).trim()
-      if (spoken) {
-        processPatientUtterance(spoken)
-      }
-    } else {
+    const callId = await ensureCallStarted()
+    if (!callId) return
+
+    if (!voice.isListening) {
       await voice.start()
+      return
+    }
+
+    const res = await voice.stop()
+    if (res.source === 'gnani') {
+      if (!res.wavBlob || res.durationMs < 500 || res.peak < 0.008) {
+        setChatError('No clear speech detected. Tap the mic, speak clearly, then tap again.')
+        return
+      }
+      setTurnBusy(true)
+      setChatError(null)
+      try {
+        const audioReply = await sendVoiceAudio(callId, res.wavBlob, language)
+        const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        setTranscript((prev) => [
+          ...prev,
+          { role: 'patient', text: audioReply.transcript || '(unclear speech)', timestamp: nowTime },
+        ])
+        await appendAgentTurn(audioReply, audioReply.audio_b64)
+      } catch (err) {
+        setChatError(err instanceof Error ? err.message : 'Gnani speech request failed')
+      } finally {
+        setTurnBusy(false)
+      }
+      return
+    }
+
+    const spoken = (res.text || voice.liveText).trim()
+    if (spoken) {
+      await processTextUtterance(spoken, res.confidence)
     }
   }
 
-  const handleFinishSession = () => {
+  const handleFinishSession = async () => {
     if (!patient) return
     stopSpeaking()
-    const patientUtterances = transcript.filter((m) => m.role === 'patient').map((m) => m.text)
-    const missedDoses = patient.medicines.reduce(
-      (sum, med) => sum + Math.max(0, med.timings.length - med.takenSlots.length),
-      0,
-    )
-
-    onSaveSummary(patient.id, {
-      id: `sum-${Date.now()}`,
-      date: 'Today · Just now',
-      channel: 'app',
-      symptoms: patientUtterances[0] ?? 'Routine daily check-in',
-      missed: missedDoses > 0 ? `${missedDoses} dose(s) pending` : 'None',
-      questions: patientUtterances.join('; ') || 'None',
-      alerts: patient.status === 'Red flag' ? 'Red flag triggered' : 'No alerts',
-      transcript,
-    })
-
+    if (activeCallId) {
+      try {
+        await endVoiceCall(activeCallId, 'completed')
+      } catch {
+        // Already closed by emergency script
+      }
+      setActiveCallId(null)
+    }
     setChatOpen(false)
     setTranscript([])
-    setAgentState(createInitialAgentState(patient))
+    await loadPatientRecord(patient.code)
+    onCallEnded()
   }
 
   const statusText = speakingActive
     ? 'Agent Speaking...'
-    : voice.status === 'Idle'
-      ? t.readyPrompt
-      : voice.status
+    : turnBusy
+      ? 'Processing...'
+      : voice.status === 'Idle'
+        ? t.readyPrompt
+        : voice.status
 
   if (!patient) {
     return (
@@ -224,7 +255,7 @@ export function PatientAppView({
             </span>
             <div>
               <strong>{t.brandTitle}</strong>
-              <small>{t.brandSubtitle}</small>
+              <small>{capabilities?.hospital_name ?? t.brandSubtitle}</small>
             </div>
             <button
               type="button"
@@ -252,26 +283,12 @@ export function PatientAppView({
 
           <form className="patient-login-form" onSubmit={handleLogin}>
             <label className="field-label">
-              {t.caseNumberLabel}
+              {t.patientCodeLabel}
               <input
-                inputMode="numeric"
                 required
-                maxLength={6}
-                value={loginCase}
-                onChange={(e) => setLoginCase(e.target.value)}
-                placeholder="e.g. 1001"
-              />
-            </label>
-            <label className="field-label">
-              {t.pinLabel}
-              <input
-                inputMode="numeric"
-                type="password"
-                required
-                maxLength={4}
-                value={loginPin}
-                onChange={(e) => setLoginPin(e.target.value)}
-                placeholder="••••"
+                value={loginCode}
+                onChange={(e) => setLoginCode(e.target.value)}
+                placeholder="e.g. PT-20481"
               />
             </label>
             <label className="caregiver-toggle">
@@ -294,8 +311,8 @@ export function PatientAppView({
               </label>
             )}
             {loginError && <div className="inline-error-box">{loginError}</div>}
-            <button className="button button-primary login-button" type="submit">
-              {t.signInBtn} <ChevronRight size={18} />
+            <button className="button button-primary login-button" type="submit" disabled={loginLoading}>
+              {loginLoading ? 'Loading…' : t.signInBtn} <ChevronRight size={18} />
             </button>
           </form>
 
@@ -306,9 +323,20 @@ export function PatientAppView({
           <button type="button" className="login-switch" onClick={() => setHelpOpen((prev) => !prev)}>
             {t.helpPrompt}
           </button>
-          {helpOpen && (
+          {helpOpen && patients.length > 0 && (
             <div className="inline-note-box">
-              Demo credentials: Ravi (`1001 / 1234`), Sunita (`1002 / 2345`), Aman (`1003 / 3456`).
+              Enrolled patients:{' '}
+              {patients.map((p, i) => (
+                <button
+                  key={p.code}
+                  type="button"
+                  className="text-action"
+                  style={{ display: 'inline', marginRight: 8 }}
+                  onClick={() => setLoginCode(p.code)}
+                >
+                  {p.name} ({p.code}){i < patients.length - 1 ? ',' : ''}
+                </button>
+              ))}
             </div>
           )}
         </div>
@@ -316,9 +344,8 @@ export function PatientAppView({
     )
   }
 
-  const activePhase = getActivePhase(patient)
-  const totalSlots = patient.medicines.reduce((sum, med) => sum + med.timings.length, 0)
-  const completedSlots = patient.medicines.reduce((sum, med) => sum + med.takenSlots.length, 0)
+  const primaryEpisode = patient.episodes[0]
+  const openAlerts = patient.escalations.filter((e) => e.status === 'open')
 
   return (
     <main className="patient-stage">
@@ -333,7 +360,7 @@ export function PatientAppView({
                 .slice(0, 2)}
             </div>
             <div>
-              <span>{caregiverMode && caregiverName ? `${caregiverName} · CAREGIVER` : t.companionEyebrow}</span>
+              <span>{caregiverMode && caregiverName ? `${caregiverName} · CAREGIVER` : patient.code}</span>
               <strong>{patient.name}</strong>
             </div>
           </div>
@@ -352,7 +379,8 @@ export function PatientAppView({
               aria-label={t.signOut}
               onClick={() => {
                 stopSpeaking()
-                setLoggedInPatientId(null)
+                setPatient(null)
+                setActiveCallId(null)
                 setChatOpen(false)
               }}
             >
@@ -362,82 +390,34 @@ export function PatientAppView({
         </header>
 
         <div className="patient-scroll">
-          <div className="patient-day-card">
-            <div>
-              <span>{t.careJourney}</span>
-              <strong>
-                {t.dayLabel} {patient.day} <small>{t.ofLabel} {patient.tenure}</small>
-              </strong>
-            </div>
-            <span className="badge phase-badge">{activePhase.name}</span>
-            <div className="patient-progress">
-              <i style={{ width: `${Math.min(100, (patient.day / Math.max(1, patient.tenure)) * 100)}%` }} />
-            </div>
-          </div>
-
-          {latestDoctorReply && latestDoctorReply.doctorReply && (
-            <div className="doctor-reply">
-              <div className="reply-top">
-                <span className="reply-icon">
-                  <Volume2 size={16} />
-                </span>
-                <span>{t.doctorReplyTitle}</span>
-                <button
-                  type="button"
-                  className="icon-btn"
-                  aria-label="Dismiss reply"
-                  onClick={() =>
-                    setDismissedReplyIds((prev) => ({ ...prev, [latestDoctorReply.id]: true }))
-                  }
-                >
-                  <X size={15} />
-                </button>
+          {primaryEpisode && (
+            <div className="patient-day-card">
+              <div>
+                <span>{primaryEpisode.condition}</span>
+                <strong>
+                  {t.dayLabel} {primaryEpisode.day_number}
+                </strong>
               </div>
-              <p>“{latestDoctorReply.doctorReply}”</p>
-              <button
-                type="button"
-                className="reply-listen"
-                onClick={() => {
-                  onMarkEscalationsDelivered([latestDoctorReply.id])
-                  speakText(latestDoctorReply.doctorReply ?? '', language)
-                }}
-              >
-                <Volume2 size={15} /> {t.listenReply}
-              </button>
+              <span className="badge phase-badge">{primaryEpisode.phases[0] ?? primaryEpisode.anchor}</span>
+              <p style={{ fontSize: 12, marginTop: 8, opacity: 0.9 }}>{primaryEpisode.diagnosis}</p>
             </div>
           )}
 
-          <section className="patient-section">
-            <div className="patient-section-heading">
-              <div>
-                <span className="eyebrow">{t.madeForYou}</span>
-                <h2>{t.dailyTipsTitle}</h2>
+          {openAlerts.length > 0 && (
+            <div className="doctor-reply">
+              <div className="reply-top">
+                <span className="reply-icon">
+                  <AlertCircle size={16} />
+                </span>
+                <span>{t.doctorAlertsTitle}</span>
               </div>
-              <span className="sparkle-dot">
-                <Sparkles size={17} />
-              </span>
-            </div>
-            <div className="patient-tips">
-              {patient.tips.map((tip, i) => (
-                <div key={i}>
-                  <span>
-                    <CheckCircle2 size={16} />
-                  </span>
-                  <p>{tip}</p>
-                </div>
-              ))}
-              {patient.dangerSigns.map((sign) => (
-                <div className="tip-danger" key={sign.id}>
-                  <span>
-                    <AlertCircle size={16} />
-                  </span>
-                  <p>
-                    {sign.symptom}: {sign.emergencyInstruction}
-                  </p>
-                </div>
+              {openAlerts.slice(0, 2).map((esc) => (
+                <p key={esc.id} style={{ marginTop: 4 }}>
+                  {esc.tier.toUpperCase()}: {esc.name}
+                </p>
               ))}
             </div>
-          </section>
+          )}
 
           <section className="patient-section medicines-section">
             <div className="patient-section-heading">
@@ -445,82 +425,96 @@ export function PatientAppView({
                 <span className="eyebrow">{t.yourPlan}</span>
                 <h2>{t.todaysMedicines}</h2>
               </div>
-              <span className="medicine-count">
-                {completedSlots}/{totalSlots} {t.doneLabel}
-              </span>
             </div>
-            {patient.medicines.map((med, medIndex) =>
-              med.timings.map((slot) => {
-                const isTaken = med.takenSlots.includes(slot)
-                return (
-                  <article className="patient-medicine" key={`${med.id}-${slot}`}>
-                    <div className="medicine-time">
-                      <Clock3 size={15} />
-                      {slot}
-                    </div>
+            {patient.episodes.flatMap((ep) => ep.prescriptions).length === 0 ? (
+              <p className="small-copy">No active prescriptions recorded.</p>
+            ) : (
+              patient.episodes.flatMap((ep) =>
+                ep.prescriptions.map((rx, idx) => (
+                  <article className="patient-medicine" key={`${ep.plan_id}-${idx}`}>
                     <div className="patient-med-body">
                       <span className="patient-med-icon">
                         <Activity size={17} />
                       </span>
                       <div>
-                        <strong>
-                          {med.name} · {med.dose}
-                        </strong>
-                        <p>{med.purpose}</p>
+                        <strong>{rx}</strong>
+                        <p>{ep.condition}</p>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      className={`taken-button ${isTaken ? 'is-taken' : ''}`}
-                      onClick={() => onToggleMedicineSlot(patient.id, medIndex, slot)}
-                    >
-                      {isTaken ? (
-                        <>
-                          <Check size={17} /> {t.taken}
-                        </>
-                      ) : (
-                        <>
-                          {t.markTaken} <ChevronRight size={17} />
-                        </>
-                      )}
-                    </button>
                   </article>
-                )
-              }),
+                )),
+              )
             )}
           </section>
 
-          <section className="patient-section next-visit">
-            <CalendarDays size={18} />
-            <div>
-              <span>{t.nextVisit}</span>
-              <strong>
-                {new Date(`${patient.appointment}T00:00:00`).toLocaleDateString(
-                  language === 'hi' ? 'hi-IN' : 'en-IN',
-                  { day: 'numeric', month: 'long' },
-                )}
-              </strong>
+          <section className="patient-section">
+            <div className="patient-section-heading">
+              <div>
+                <span className="eyebrow">HISTORY</span>
+                <h2>{t.recentReadings}</h2>
+              </div>
             </div>
+            {patient.readings.length === 0 ? (
+              <p className="small-copy">No readings recorded yet. Start a voice check-in below.</p>
+            ) : (
+              <div className="patient-tips">
+                {patient.readings.slice(0, 5).map((r, idx) => (
+                  <div key={`${r.parameter}-${idx}`}>
+                    <span>
+                      <CheckCircle2 size={16} />
+                    </span>
+                    <p>
+                      <strong>{r.name}:</strong> {r.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
+
+          {patient.calls.length > 0 && (
+            <section className="patient-section">
+              <div className="patient-section-heading">
+                <div>
+                  <span className="eyebrow">CALL LOG</span>
+                  <h2>{t.recentCalls}</h2>
+                </div>
+              </div>
+              {patient.calls.slice(0, 3).map((call) => (
+                <div className="summary-card" key={call.id} style={{ marginBottom: 8 }}>
+                  <div className="summary-date">
+                    <span>
+                      <Clock3 size={12} style={{ display: 'inline', marginRight: 4 }} />
+                      {new Date(call.started_at).toLocaleString('en-IN')} · {call.turns} turns
+                    </span>
+                  </div>
+                  {call.summary && <p style={{ fontSize: 13, marginTop: 4 }}>{call.summary}</p>}
+                </div>
+              ))}
+            </section>
+          )}
         </div>
 
         <div className="patient-dock">
           <div className="pipeline-state">
             <span className={voice.isListening ? 'pipeline-live' : ''} />
             {statusText}
-            {voice.lastSource && (
-              <em className="source-pill">
-                {voice.lastSource === 'wispr' ? 'Wispr Flow' : 'Browser Speech'}
-              </em>
-            )}
+            <em className="source-pill">{speechMode.toUpperCase()}</em>
           </div>
-          <button type="button" className="talk-button" onClick={handleToggleMic}>
+          <button
+            type="button"
+            className="talk-button"
+            onClick={() => {
+              setChatOpen(true)
+              void ensureCallStarted()
+            }}
+          >
             <span className="mic-pulse">
               <Mic size={23} />
             </span>
             <span>
-              <strong>{voice.isListening ? 'Listening… Tap to send' : t.holdToTalk}</strong>
-              <small>{t.wisprSubtitle}</small>
+              <strong>{t.holdToTalk}</strong>
+              <small>{t.voiceSubtitle}</small>
             </span>
             <ChevronDown className={chatOpen ? 'rotate' : ''} size={18} />
           </button>
@@ -549,21 +543,24 @@ export function PatientAppView({
               <i />
               <span className={voice.isListening ? 'current' : ''}>Listening</span>
               <i />
-              <span className={voice.status.includes('Transcribing') ? 'current' : ''}>Wispr STT</span>
+              <span className={turnBusy ? 'current' : ''}>Rule Engine</span>
               <i />
               <span className={speakingActive ? 'current' : ''}>Speaking</span>
             </div>
 
+            {(chatError || voice.error) && <div className="inline-error-box">{chatError || voice.error}</div>}
+
             <div className="chat-messages">
               {transcript.map((m, i) => (
-                <div key={i} className={`chat-bubble ${m.role}`}>
+                <div key={i} className={`chat-bubble ${m.role === 'system' ? 'agent' : m.role}`}>
                   <span>{m.text}</span>
                   {m.role === 'agent' && (
                     <button
                       type="button"
                       aria-label="Replay message"
                       onClick={() =>
-                        speakText(m.text, language, {
+                        void speakReply(m.text, language, {
+                          speechMode,
                           onStart: () => setSpeakingActive(true),
                           onEnd: () => setSpeakingActive(false),
                         })
@@ -578,40 +575,49 @@ export function PatientAppView({
             </div>
 
             <div className="quick-questions">
-              <button type="button" onClick={() => processPatientUtterance(t.quickWhy)}>
+              <button type="button" disabled={turnBusy} onClick={() => void processTextUtterance(t.quickWhy)}>
                 {t.quickWhy}
               </button>
-              <button type="button" className="danger-quick" onClick={() => processPatientUtterance(t.quickDanger)}>
+              <button
+                type="button"
+                className="danger-quick"
+                disabled={turnBusy}
+                onClick={() => void processTextUtterance(t.quickDanger)}
+              >
                 {t.quickDanger}
               </button>
-              <button type="button" onClick={() => processPatientUtterance(t.quickScope)}>
-                {t.quickScope}
+              <button type="button" disabled={turnBusy} onClick={() => void processTextUtterance(t.quickFine)}>
+                {t.quickFine}
               </button>
-              <button type="button" onClick={handleToggleMic}>
-                <Mic size={13} /> {voice.isListening ? 'Stop mic' : 'Speak'}
-              </button>
+              {speechMode !== 'off' && (
+                <button type="button" disabled={turnBusy} onClick={() => void handleToggleMic()}>
+                  <Mic size={13} /> {voice.isListening ? 'Stop & send' : 'Speak'}
+                </button>
+              )}
             </div>
 
             <form
               className="drawer-text-row"
               onSubmit={(e) => {
                 e.preventDefault()
-                if (!typedQuery.trim()) return
-                processPatientUtterance(typedQuery)
+                if (!typedQuery.trim() || turnBusy) return
+                const msg = typedQuery
                 setTypedQuery('')
+                void processTextUtterance(msg)
               }}
             >
               <input
                 value={typedQuery}
                 onChange={(e) => setTypedQuery(e.target.value)}
-                placeholder="Optional: type a message…"
+                placeholder="Type your message…"
+                disabled={turnBusy}
               />
-              <button type="submit" className="icon-btn" aria-label="Send message">
+              <button type="submit" className="icon-btn" aria-label="Send message" disabled={turnBusy}>
                 <Send size={15} />
               </button>
             </form>
 
-            <button type="button" className="button button-primary save-checkin" onClick={handleFinishSession}>
+            <button type="button" className="button button-primary save-checkin" onClick={() => void handleFinishSession()}>
               <CheckCircle2 size={16} /> {t.endAndSave}
             </button>
           </div>
